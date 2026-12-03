@@ -53,7 +53,7 @@ export default function AdminPanel() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingEmail, setEditingEmail] = useState<string | null>(null);
-  const [editForm, setEditForm] = useState({ plan: "trial", trial_ends_at: "" });
+  const [editForm, setEditForm] = useState({ plan: "trial", trial_ends_at: "", crm_ends_at: "" });
   const [grantingUser, setGrantingUser] = useState<User | null>(null);
   const [grantDuration, setGrantDuration] = useState("1");
   const [grantProduct, setGrantProduct] = useState("api");
@@ -100,7 +100,7 @@ export default function AdminPanel() {
   const startEdit = (user: User) => {
     setGrantingUser(null);
     setEditingEmail(user.email);
-    setEditForm({ plan: user.plan, trial_ends_at: user.trial_ends_at.split("T")[0] });
+    setEditForm({ plan: user.plan, trial_ends_at: user.trial_ends_at.split("T")[0], crm_ends_at: user.crm_ends_at?.split("T")[0] || "" });
     setMsg("");
   };
 
@@ -120,7 +120,8 @@ export default function AdminPanel() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           plan: editForm.plan,
-          trial_ends_at: new Date(`${editForm.trial_ends_at}T23:59:59.999Z`).toISOString(),
+          trial_ends_at: new Date(`${editForm.trial_ends_at}T23:59:59.999`).toISOString(),
+          ...(editForm.crm_ends_at ? { crm_ends_at: new Date(`${editForm.crm_ends_at}T23:59:59.999`).toISOString() } : {}),
         }),
       });
       const data = await res.json();
@@ -186,6 +187,8 @@ export default function AdminPanel() {
       setGrantBusy(false);
     }
   };
+
+  const editingUser = users.find((user) => user.email === editingEmail);
 
   if (loading) return <div className="p-6">Loading users...</div>;
 
@@ -353,9 +356,16 @@ export default function AdminPanel() {
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium">Access Ends</label>
+              <label className="mb-1.5 block text-sm font-medium">API / platform access ends</label>
               <input type="date" className="field" value={editForm.trial_ends_at} onChange={(e) => setEditForm((f) => ({ ...f, trial_ends_at: e.target.value }))} />
             </div>
+            {editingUser?.crm_status === "active" && editingUser.crm_tier && (
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">CRM subscription ends</label>
+                <input type="date" required className="field" value={editForm.crm_ends_at} onChange={(e) => setEditForm((f) => ({ ...f, crm_ends_at: e.target.value }))} />
+                <p className="muted mt-1 text-xs">This date applies to CRM only. It does not change API or WhatsApp access.</p>
+              </div>
+            )}
           </div>
           <div className="mt-6 flex gap-3">
             <button onClick={save} className="btn-primary">Save</button>
