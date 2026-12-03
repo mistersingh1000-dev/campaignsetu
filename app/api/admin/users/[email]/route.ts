@@ -36,19 +36,6 @@ export async function PATCH(req: Request, { params }: any) {
   }
   const updates: Record<string, string> = {};
 
-  if (crm_ends_at !== undefined) {
-    const parsed = new Date(String(crm_ends_at));
-    if (!Number.isFinite(parsed.getTime()) || parsed.getTime() <= Date.now()) {
-      return NextResponse.json({ error: "invalid_crm_access_end" }, { status: 400 });
-    }
-    const existingUser = await findUser(db, email);
-    if (!existingUser) return NextResponse.json({ error: "user_not_found" }, { status: 404 });
-    if (existingUser.crm_status !== "active" || !existingUser.crm_tier) {
-      return NextResponse.json({ error: "active_crm_subscription_required" }, { status: 409 });
-    }
-    updates.crm_ends_at = parsed.toISOString();
-  }
-
   if (plan !== undefined) {
     const cleanPlan = String(plan).trim().toLowerCase();
     if (!ALLOWED_PLANS.has(cleanPlan)) {
@@ -80,6 +67,18 @@ export async function PATCH(req: Request, { params }: any) {
   }
 
   try {
+  if (crm_ends_at !== undefined) {
+    const parsed = new Date(String(crm_ends_at));
+    if (!Number.isFinite(parsed.getTime()) || parsed.getTime() <= Date.now()) {
+      return NextResponse.json({ error: "invalid_crm_access_end" }, { status: 400 });
+    }
+    const existingUser = await findUser(db, email);
+    if (!existingUser) return NextResponse.json({ error: "user_not_found" }, { status: 404 });
+    if (existingUser.crm_status !== "active" || !existingUser.crm_tier) {
+      return NextResponse.json({ error: "active_crm_subscription_required" }, { status: 409 });
+    }
+    updates.crm_ends_at = parsed.toISOString();
+  }
     const user = await updateUser(db, email, updates);
     if (!user) return NextResponse.json({ error: "user_not_found" }, { status: 404 });
     const { password_hash, wa_token, wa_registration_pin, ...safe } = user;
