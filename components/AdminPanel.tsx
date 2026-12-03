@@ -27,7 +27,8 @@ const PLAN_DURATIONS = [
   { value: "36", label: "3 Years" },
   { value: "60", label: "5 Years" },
   { value: "120", label: "10 Years" },
-  { value: "lifetime", label: "Lifetime" },
+  { value: "2037", label: "Through 31 Dec 2037" },
+  { value: "lifetime", label: "Lifetime · through 31 Dec 2050" },
 ] as const;
 
 function addMonthsClamped(base: Date, months: number): Date {
@@ -40,8 +41,13 @@ function addMonthsClamped(base: Date, months: number): Date {
   return out;
 }
 
+function localYearEnd(year: number): string {
+  return new Date(year, 11, 31, 23, 59, 59, 999).toISOString();
+}
+
 function paidAccessEnd(user: User, duration: string): string {
-  if (duration === "lifetime") return "2099-12-31T23:59:59.999Z";
+  if (duration === "lifetime") return localYearEnd(2050);
+  if (duration === "2037") return localYearEnd(2037);
 
   const now = new Date();
   const existing = new Date(user.trial_ends_at);
@@ -53,7 +59,7 @@ export default function AdminPanel() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingEmail, setEditingEmail] = useState<string | null>(null);
-  const [editForm, setEditForm] = useState({ plan: "trial", trial_ends_at: "" });
+  const [editForm, setEditForm] = useState({ plan: "trial", trial_ends_at: "", crm_ends_at: "" });
   const [grantingUser, setGrantingUser] = useState<User | null>(null);
   const [grantDuration, setGrantDuration] = useState("1");
   const [grantProduct, setGrantProduct] = useState("api");
@@ -100,7 +106,7 @@ export default function AdminPanel() {
   const startEdit = (user: User) => {
     setGrantingUser(null);
     setEditingEmail(user.email);
-    setEditForm({ plan: user.plan, trial_ends_at: user.trial_ends_at.split("T")[0] });
+    setEditForm({ plan: user.plan, trial_ends_at: user.trial_ends_at.split("T")[0], crm_ends_at: user.crm_ends_at?.split("T")[0] || "" });
     setMsg("");
   };
 
@@ -120,7 +126,8 @@ export default function AdminPanel() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           plan: editForm.plan,
-          trial_ends_at: new Date(`${editForm.trial_ends_at}T23:59:59.999Z`).toISOString(),
+          trial_ends_at: new Date(`${editForm.trial_ends_at}T23:59:59.999`).toISOString(),
+          ...(editForm.crm_ends_at ? { crm_ends_at: new Date(`${editForm.crm_ends_at}T23:59:59.999`).toISOString() } : {}),
         }),
       });
       const data = await res.json();
@@ -186,6 +193,8 @@ export default function AdminPanel() {
       setGrantBusy(false);
     }
   };
+
+  const editingUser = users.find((user) => user.email === editingEmail);
 
   if (loading) return <div className="p-6">Loading users...</div>;
 
@@ -353,9 +362,21 @@ export default function AdminPanel() {
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium">Access Ends</label>
+              <label className="mb-1.5 block text-sm font-medium">API / platform access ends</label>
               <input type="date" className="field" value={editForm.trial_ends_at} onChange={(e) => setEditForm((f) => ({ ...f, trial_ends_at: e.target.value }))} />
             </div>
+            {editingUser?.crm_status === "active" && editingUser.crm_tier && (
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">CRM subscription ends</label>
+                <select aria-label="CRM expiry preset" className="field mb-2" value="" onChange={(e) => setEditForm((f) => ({ ...f, crm_ends_at: e.target.value || f.crm_ends_at }))}>
+                  <option value="">Choose an expiry preset</option>
+                  <option value="2037-12-31">Through 31 Dec 2037</option>
+                  <option value="2050-12-31">Lifetime · through 31 Dec 2050</option>
+                </select>
+                <input type="date" required className="field" value={editForm.crm_ends_at} onChange={(e) => setEditForm((f) => ({ ...f, crm_ends_at: e.target.value }))} />
+                <p className="muted mt-1 text-xs">This date applies to CRM only. “Lifetime” is capped at 31 Dec 2050. API and WhatsApp access are separate.</p>
+              </div>
+            )}
           </div>
           <div className="mt-6 flex gap-3">
             <button onClick={save} className="btn-primary">Save</button>
