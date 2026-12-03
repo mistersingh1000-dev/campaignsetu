@@ -27,7 +27,8 @@ const PLAN_DURATIONS = [
   { value: "36", label: "3 Years" },
   { value: "60", label: "5 Years" },
   { value: "120", label: "10 Years" },
-  { value: "lifetime", label: "Lifetime" },
+  { value: "2037", label: "Through 31 Dec 2037" },
+  { value: "lifetime", label: "Lifetime · through 31 Dec 2050" },
 ] as const;
 
 function addMonthsClamped(base: Date, months: number): Date {
@@ -40,8 +41,13 @@ function addMonthsClamped(base: Date, months: number): Date {
   return out;
 }
 
+function localYearEnd(year: number): string {
+  return new Date(year, 11, 31, 23, 59, 59, 999).toISOString();
+}
+
 function paidAccessEnd(user: User, duration: string): string {
-  if (duration === "lifetime") return "2099-12-31T23:59:59.999Z";
+  if (duration === "lifetime") return localYearEnd(2050);
+  if (duration === "2037") return localYearEnd(2037);
 
   const now = new Date();
   const existing = new Date(user.trial_ends_at);
@@ -362,8 +368,13 @@ export default function AdminPanel() {
             {editingUser?.crm_status === "active" && editingUser.crm_tier && (
               <div>
                 <label className="mb-1.5 block text-sm font-medium">CRM subscription ends</label>
+                <select aria-label="CRM expiry preset" className="field mb-2" value="" onChange={(e) => setEditForm((f) => ({ ...f, crm_ends_at: e.target.value || f.crm_ends_at }))}>
+                  <option value="">Choose an expiry preset</option>
+                  <option value="2037-12-31">Through 31 Dec 2037</option>
+                  <option value="2050-12-31">Lifetime · through 31 Dec 2050</option>
+                </select>
                 <input type="date" required className="field" value={editForm.crm_ends_at} onChange={(e) => setEditForm((f) => ({ ...f, crm_ends_at: e.target.value }))} />
-                <p className="muted mt-1 text-xs">This date applies to CRM only. It does not change API or WhatsApp access.</p>
+                <p className="muted mt-1 text-xs">This date applies to CRM only. “Lifetime” is capped at 31 Dec 2050. API and WhatsApp access are separate.</p>
               </div>
             )}
           </div>
