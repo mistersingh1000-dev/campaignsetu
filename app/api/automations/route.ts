@@ -50,6 +50,19 @@ function cleanTags(value: unknown): string[] {
   ).slice(0, 10);
 }
 
+function cleanButtons(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const v of value) {
+    const t = String(v).trim().slice(0, 20);
+    if (!t || seen.has(t.toLowerCase())) continue;
+    seen.add(t.toLowerCase());
+    out.push(t);
+  }
+  return out.slice(0, 3);
+}
+
 export async function GET() {
   const ctx = await context(false);
   if (ctx.error) return ctx.error;
@@ -74,6 +87,7 @@ export async function POST(req: Request) {
   const keywords = cleanKeywords(body.keywords);
   const replyText = String(body.replyText || "").trim().slice(0, 4096);
   const addTags = cleanTags(body.addTags);
+  const buttons = cleanButtons(body.buttons);
   const priority = cleanPriority(body.priority);
 
   if (!name || !replyText || (triggerType === "keyword" && !keywords.length)) {
@@ -109,6 +123,7 @@ export async function POST(req: Request) {
       priority,
       actionType: "reply_text",
       replyText,
+      buttons,
       templateName: null,
       templateLanguage: null,
       addTags,
@@ -135,6 +150,7 @@ export async function PATCH(req: Request) {
   if (body.priority !== undefined) updates.priority = cleanPriority(body.priority);
   if (Array.isArray(body.keywords)) updates.keywords = cleanKeywords(body.keywords);
   if (Array.isArray(body.addTags)) updates.addTags = cleanTags(body.addTags);
+  if (Array.isArray(body.buttons)) updates.buttons = cleanButtons(body.buttons);
 
   if (updates.triggerType === "fallback") updates.keywords = [];
   if (!Object.keys(updates).length) return NextResponse.json({ error: "nothing_to_update" }, { status: 400 });
@@ -183,6 +199,7 @@ export async function PUT(req: Request) {
           triggerType: rule.triggerType,
           priority: rule.priority,
           replyText: rule.replyText,
+          buttons: rule.buttons || [],
           addTags: rule.addTags,
         }
       : null,
