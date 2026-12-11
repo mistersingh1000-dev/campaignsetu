@@ -408,3 +408,34 @@ body {
 .dash main .bg-emerald {
   background-color: #16a34a;
 }
+
+/* CRM design 2 — light sidebar, indigo accent */
+.dash[data-ui="2"] .dash-btn-primary,
+.dash[data-ui="2"] main .bg-emerald,
+.dash[data-ui="2"] main .bg-emerald-500 {
+  background-color: #4f46e5;
+}
+.dash[data-ui="2"] .dash-btn-primary:hover {
+  background-color: #4338ca;
+}
+.dash[data-ui="2"] main .text-emerald,
+.dash[data-ui="2"] main .text-emerald-600 {
+  color: #4f46e5;
+}
+.dark .dash[data-ui="2"] main .text-emerald,
+.dark .dash[data-ui="2"] main .dark\:text-emerald-300 {
+  color: #a5b4fc;
+}
+.dash[data-ui="2"] main .bg-emerald\/10 {
+  background-color: rgb(79 70 229 / 0.1);
+}
+.dash[data-ui="2"] main .dash-card {
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(79, 70, 229, 0.15);
+}
+.dash[data-ui="2"] {
+  background-color: #f7f7fb;
+}
+.dark .dash[data-ui="2"] {
+  background-color: #090b16;
+}
