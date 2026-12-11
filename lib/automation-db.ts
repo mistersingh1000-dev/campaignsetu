@@ -11,6 +11,8 @@ export type AutomationRule = {
   priority: number;
   actionType: "reply_text" | "reply_template";
   replyText: string | null;
+  /** Up to 3 WhatsApp quick-reply buttons sent with replyText (free-form, inside the service window). */
+  buttons?: string[];
   templateName: string | null;
   templateLanguage: string | null;
   addTags: string[];
@@ -31,6 +33,7 @@ function normalizeRule(data: any): AutomationRule {
     priority: Number.isFinite(Number(data?.priority)) ? Number(data.priority) : 100,
     actionType: data?.actionType === "reply_template" ? "reply_template" : "reply_text",
     addTags: Array.isArray(data?.addTags) ? data.addTags : [],
+    buttons: Array.isArray(data?.buttons) ? data.buttons.map((b: any) => String(b)).filter(Boolean).slice(0, 3) : [],
     runCount: Number(data?.runCount || 0),
     lastRunAt: data?.lastRunAt || null,
   } as AutomationRule;

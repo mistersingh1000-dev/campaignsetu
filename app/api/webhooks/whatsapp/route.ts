@@ -125,6 +125,9 @@ export async function POST(req: Request) {
             msg?.interactive?.list_reply?.title ||
             msg?.interactive?.button_reply?.title ||
             `[${msg?.type || "unsupported"} message]`;
+          const isButtonReply = Boolean(
+            msg?.interactive?.button_reply || msg?.interactive?.list_reply || msg?.button?.text
+          );
           const profileName = value?.contacts?.[0]?.profile?.name || null;
 
           const contact = await createContact(db, userId, from, profileName, {
@@ -173,6 +176,7 @@ export async function POST(req: Request) {
               contact,
               conversationId: id,
               inboundText: text,
+              isButtonReply,
             }).catch((e) => console.error("Automation error:", e?.message || e));
           }
         }

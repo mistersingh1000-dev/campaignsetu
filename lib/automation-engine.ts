@@ -67,13 +67,36 @@ async function sendRuleReply(args: {
   } else {
     const text = personalize(args.rule.replyText || "", args.contact).trim();
     if (!text) throw new Error("reply_text_missing");
-    payload = {
-      messaging_product: "whatsapp",
-      to,
-      type: "text",
-      text: { preview_url: false, body: text },
-    };
-    storedText = text;
+    const buttons = (args.rule.buttons || []).map((b) => String(b).trim().slice(0, 20)).filter(Boolean).slice(0, 3);
+    if (buttons.length) {
+      // Interactive reply buttons are non-template messages: allowed only inside
+      // the customer service window, which an inbound message always opens.
+      payload = {
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to,
+        type: "interactive",
+        interactive: {
+          type: "button",
+          body: { text: text.slice(0, 1024) },
+          action: {
+            buttons: buttons.map((title, i) => ({
+              type: "reply",
+              reply: { id: `rule_${args.rule.id}_${i}`.slice(0, 256), title },
+            })),
+          },
+        },
+      };
+      storedText = `${text.slice(0, 1024)}\n[Buttons: ${buttons.join(" | ")}]`;
+    } else {
+      payload = {
+        messaging_product: "whatsapp",
+        to,
+        type: "text",
+        text: { preview_url: false, body: text },
+      };
+      storedText = text;
+    }
   }
 
   const res = await fetch(
@@ -101,6 +124,8 @@ export async function runInboundAutomations(args: {
   contact: Contact;
   conversationId: string;
   inboundText: string;
+  /** True when the customer tapped one of our quick-reply buttons. */
+  isButtonReply?: boolean;
 }) {
   if (!accessState(args.owner).active) return { matched: 0, sent: 0, blocked: "access_expired" };
   if (args.contact.doNotMessage === true) return { matched: 0, sent: 0, blocked: "do_not_message" };
@@ -117,7 +142,9 @@ export async function runInboundAutomations(args: {
     .update(args.owner.email + "\0" + args.conversationId)
     .digest("hex");
   const throttleRef = args.db.collection("automation_reply_windows").doc(throttleId);
-  const acquired = await args.db.runTransaction(async tx => {
+  // A tapped button is an explicit next step in a flow the bot itself offered,
+  // so it skips the free-text cooldown (webhook retries are already de-duplicated).
+  const acquired = args.isButtonReply === true ? true : await args.db.runTransaction(async tx => {
     const previous = await tx.get(throttleRef);
     const last = Number(previous.data()?.lastReplyAttemptAt || 0);
     if (last > 0 && last <= now && now - last < coolDownMs) return false;
