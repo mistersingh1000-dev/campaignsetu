@@ -6,9 +6,13 @@ export async function middleware(req: NextRequest) {
 
   // Show the migration notice on the old CampaignSetu Vercel domain and
   // its project-scoped Vercel aliases, without affecting lasmediaagency.online.
+  // Branch preview deployments (VERCEL_ENV=preview) also use campaignsetu-*.vercel.app
+  // hosts; let them render so design changes can be reviewed before merging.
+  const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
   const isLegacyCampaignSetuHost =
-    hostname === "campaignsetu.vercel.app" ||
-    (hostname.startsWith("campaignsetu-") && hostname.endsWith(".vercel.app"));
+    !isPreviewDeployment &&
+    (hostname === "campaignsetu.vercel.app" ||
+      (hostname.startsWith("campaignsetu-") && hostname.endsWith(".vercel.app")));
 
   if (isLegacyCampaignSetuHost) {
     const url = req.nextUrl.clone();
