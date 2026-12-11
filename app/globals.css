@@ -365,3 +365,46 @@ body {
     min-width: 900px;
   }
 }
+
+/* ---------- CRM dashboard design system ---------- */
+@layer components {
+  .dash-card {
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-[#0d1424];
+  }
+  .dash-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#16a34a] px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#15803d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2;
+  }
+  .dash-btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10;
+  }
+  .dash-page {
+    @apply mx-auto w-full max-w-[1400px] px-4 py-6 md:px-8 md:py-8;
+  }
+}
+
+/* Unify older dashboard modules with the new CRM look */
+.dash main .rounded-\[28px\],
+.dash main .rounded-3xl {
+  border-radius: 0.875rem;
+}
+.dash main .bg-white.border,
+.dash main .border.bg-white {
+  border-color: rgb(226 232 240 / 0.8);
+}
+.dark .dash main .dark\:bg-white\/5,
+.dark .dash main .dark\:bg-white\/\[0\.03\],
+.dark .dash main .dark\:bg-white\/\[0\.025\] {
+  background-color: #0d1424;
+}
+.dash main .card {
+  background: #fff;
+  border-color: rgb(226 232 240 / 0.8);
+  border-radius: 0.875rem;
+}
+.dark .dash main .card {
+  background: #0d1424;
+  border-color: rgb(255 255 255 / 0.1);
+}
+.dash main .bg-emerald {
+  background-color: #16a34a;
+}
