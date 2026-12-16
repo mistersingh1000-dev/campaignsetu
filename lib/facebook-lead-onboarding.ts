@@ -100,14 +100,40 @@ export async function connectFacebookPage(db: Firestore, userId: string, page: C
   });
   if (!allowed) throw Error("page_workspace_conflict");
   const version = process.env.WHATSAPP_API_VERSION || "v26.0";
+  const subscribe = async (fields: string[]) => {
+    const response = await request(`https://graph.facebook.com/${version}/${page.id}/subscribed_apps`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ subscribed_fields: fields }), cache: "no-store" });
+    const result = await response.json().catch(() => ({}));
+    return response.ok && result.success === true;
+  };
   try {
-    const response = await request(`https://graph.facebook.com/${version}/${page.id}/subscribed_apps`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ subscribed_fields: ["leadgen"] }), cache: "no-store" });
-    const result = await response.json();
-    if (!response.ok || result.success !== true) throw Error("subscription_failed");
-    await ref.update({ status: "subscribed", updatedAt: new Date().toISOString() });
-    return { id: page.id, name: page.name, status: "subscribed" };
+    // Messenger + Instagram DMs need pages_messaging / instagram_manage_messages.
+    // When those are not granted yet, keep lead form capture working on its own.
+    const messaging = await subscribe(["leadgen", "messages", "messaging_postbacks"]);
+    if (!messaging && !(await subscribe(["leadgen"]))) throw Error("subscription_failed");
+    const instagram = messaging ? await linkInstagramAccount(db, userId, page.id, token, request) : null;
+    await ref.update({ status: "subscribed", messaging: messaging ? "subscribed" : "permission_missing", instagramId: instagram?.id || null, instagramUsername: instagram?.username || null, updatedAt: new Date().toISOString() });
+    return { id: page.id, name: page.name, status: "subscribed", messaging: messaging ? "subscribed" : "permission_missing", instagram: instagram?.username || null };
   } catch {
     await ref.update({ status: "subscription_failed" });
     throw Error("subscription_failed");
+  }
+}
+
+/** Records the Instagram professional account linked to a Page so Instagram DMs route to the same workspace. */
+export async function linkInstagramAccount(db: Firestore, userId: string, pageId: string, token: string, request: typeof fetch = fetch): Promise<{ id: string; username: string | null } | null> {
+  try {
+    const version = process.env.WHATSAPP_API_VERSION || "v26.0";
+    const response = await request(`https://graph.facebook.com/${version}/${pageId}?fields=instagram_business_account{id,username}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+    const data = await response.json().catch(() => ({}));
+    const ig = data?.instagram_business_account;
+    if (!response.ok || typeof ig?.id !== "string" || !/^\d+$/.test(ig.id)) return null;
+    const ref = db.collection("crm_instagram_accounts").doc(ig.id);
+    const existing = await ref.get();
+    if (existing.exists && existing.data()?.userId !== userId) return null;
+    const username = typeof ig.username === "string" ? ig.username.slice(0, 100) : null;
+    await ref.set({ userId, pageId, username, updatedAt: new Date().toISOString() });
+    return { id: ig.id, username };
+  } catch {
+    return null;
   }
 }

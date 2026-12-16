@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { getDb } from "@/lib/db";
 import { decryptCredential } from "@/lib/credential-crypto";
 import { saveLead } from "@/lib/crm-db";
+import { handleSocialMessage, parseSocialMessages } from "@/lib/social-inbox";
 export const runtime="nodejs";
 export async function GET(req:Request) {
  const p=new URL(req.url).searchParams;
@@ -18,6 +19,11 @@ export async function POST(req:Request) {
  if(actual.length!==expected.length||!timingSafeEqual(actual,expected))return NextResponse.json({error:"Invalid signature."},{status:401});
  const db=getDb();if(!db)return NextResponse.json({error:"Database unavailable."},{status:503});
  let body:any;try{body=JSON.parse(raw);}catch{return NextResponse.json({error:"Invalid payload."},{status:400});}
+ // Messenger (object "page") and Instagram Direct (object "instagram") messages.
+ // A failure on one message is logged and never blocks lead form capture.
+ for(const message of parseSocialMessages(body)){
+  try{await handleSocialMessage(db,message);}catch(e:any){console.error("Social message import failed",e?.message||e);}
+ }
  if(body.object!=="page")return NextResponse.json({ok:true});
  try {
   for(const entry of body.entry||[]) {

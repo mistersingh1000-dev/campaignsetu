@@ -5,7 +5,7 @@ import { assertCrmCount } from "./crm-plans";
 import { createHash } from "node:crypto";
 export const stages = ["New", "Contacted", "Qualified", "Proposal", "Won", "Lost"] as const;
 export type Stage = string;
-export type Lead = { id: string; userId: string; name: string; phone: string; email: string; source: string; stage: Stage; notes: string; followUpAt: string | null; value: number; createdAt: string; updatedAt: string; facebookLeadId?: string; tags?: string[]; customValues?: Record<string,string|number|boolean>; rowColor?: string; followUpDone?: boolean; activity?: {at:string;text:string}[]; intelligence?: FormAssessment; };
+export type Lead = { id: string; userId: string; name: string; phone: string; email: string; source: string; stage: Stage; notes: string; followUpAt: string | null; value: number; createdAt: string; updatedAt: string; facebookLeadId?: string; tags?: string[]; customValues?: Record<string,string|number|boolean>; rowColor?: string; followUpDone?: boolean; activity?: {at:string;text:string}[]; intelligence?: FormAssessment; socialChannel?: "messenger" | "instagram"; socialSenderId?: string; lastInboundAt?: string; };
 export function cleanLead(input: any, requireContact = true, settings: CrmSettings = defaultSettings) {
   const name = String(input.name || "").trim().slice(0,120);
   const phone = String(input.phone || "").replace(/[^+0-9]/g,"").slice(0,20);
@@ -26,10 +26,11 @@ export function cleanLead(input: any, requireContact = true, settings: CrmSettin
   const customValues=cleanCustomValues(input.customValues,settings.fields);
   return { tags, rowColor, source, customValues, followUpDone: input.followUpDone===true, name, phone, email, stage, notes: String(input.notes || "").slice(0,10000), followUpAt: due?.toISOString() || null, value };
 }
-export async function saveLead(db: Firestore, userId: string, input: any, facebookLeadId?: string, whatsAppPhone?: string) {
+export type SocialSender = { channel: "messenger" | "instagram"; senderId: string };
+export async function saveLead(db: Firestore, userId: string, input: any, facebookLeadId?: string, whatsAppPhone?: string, social?: SocialSender) {
   const config = await db.collection("crm_settings").doc(userId).get();
-  const fields = cleanLead(input, !facebookLeadId, (config.data() as CrmSettings) || defaultSettings);
-  const intelligence = facebookLeadId || whatsAppPhone ? assessLeadForm(input.formAnswers || {}, fields.name) : null;
+  const fields = cleanLead(input, !facebookLeadId && !social, (config.data() as CrmSettings) || defaultSettings);
+  const intelligence = facebookLeadId || whatsAppPhone || social ? assessLeadForm(input.formAnswers || {}, fields.name) : null;
   // Schedule an internal callback task for new Facebook leads using the deterministic triage score.
   // Never auto-send a message; opt-outs receive no follow-up task.
   if (facebookLeadId && intelligence && !fields.followUpAt && intelligence.intent !== "opt_out") {
@@ -38,6 +39,7 @@ export async function saveLead(db: Firestore, userId: string, input: any, facebo
   }
   const ref = facebookLeadId ? db.collection("crm_leads").doc(createHash("sha256").update(userId + ":" + facebookLeadId).digest("hex"))
     : whatsAppPhone ? db.collection("crm_leads").doc(createHash("sha256").update(userId + ":whatsapp:" + whatsAppPhone).digest("hex"))
+    : social ? db.collection("crm_leads").doc(createHash("sha256").update(userId + ":" + social.channel + ":" + social.senderId).digest("hex"))
     : db.collection("crm_leads").doc();
   const usageRef=db.collection("crm_usage").doc(userId);
   const usage=await usageRef.get();
@@ -48,7 +50,7 @@ export async function saveLead(db: Firestore, userId: string, input: any, facebo
     const count=counter.exists?Number(counter.data()?.leads)||0:initialCount;
     assertCrmCount(account.data() || {}, "leads", count);
     const now = new Date().toISOString();
-    const lead: Lead = { ...fields, id: ref.id, userId, source: facebookLeadId ? "Facebook Lead Ads" : whatsAppPhone ? "WhatsApp" : fields.source, createdAt: now, updatedAt: now, activity:[{at:now,text:"Lead created"}], ...(facebookLeadId ? {facebookLeadId} : {}), ...(intelligence ? {intelligence} : {}) };
+    const lead: Lead = { ...fields, id: ref.id, userId, source: facebookLeadId ? "Facebook Lead Ads" : whatsAppPhone ? "WhatsApp" : social ? (social.channel === "instagram" ? "Instagram DM" : "Facebook Messenger") : fields.source, createdAt: now, updatedAt: now, activity:[{at:now,text:"Lead created"}], ...(facebookLeadId ? {facebookLeadId} : {}), ...(social ? {socialChannel: social.channel, socialSenderId: social.senderId} : {}), ...(intelligence ? {intelligence} : {}) };
     tx.create(ref, lead);
     tx.set(usageRef,{leads:count+1,updatedAt:now},{merge:true});
     return lead;
