@@ -8,7 +8,7 @@ export async function GET() {
  try {
   const [connected,pending]=await Promise.all([c.db!.collection("crm_facebook_pages").where("userId","==",c.user!.email).get(),pendingFacebookPages(c.db!,c.user!.email)]);
   const candidates=await Promise.all(pending.map(async p=>{const existing=await c.db!.collection("crm_facebook_pages").doc(p.id).get();return {id:p.id,name:p.name,available:!existing.exists||existing.data()?.userId===c.user!.email};}));
-  return NextResponse.json({loginConfigured:oauthConfigured(),pages:connected.docs.map(d=>({id:d.id,name:d.data().name,status:d.data().status,lastLeadReceivedAt:d.data().lastLeadReceivedAt||null})),selectablePages:candidates},{headers:{"Cache-Control":"no-store"}});
+  return NextResponse.json({loginConfigured:oauthConfigured(),pages:connected.docs.map(d=>({id:d.id,name:d.data().name,status:d.data().status,lastLeadReceivedAt:d.data().lastLeadReceivedAt||null,messaging:d.data().messaging||null,instagramUsername:d.data().instagramUsername||null})),selectablePages:candidates},{headers:{"Cache-Control":"no-store"}});
  }catch{return NextResponse.json({error:"Unable to load Facebook Page connections."},{status:503});}
 }
 export async function POST(req:Request) {
