@@ -16,6 +16,7 @@ import {
 import { runInboundAutomations } from "@/lib/automation-engine";
 import { whatsappMessageAlreadyProcessed } from "@/lib/webhook-idempotency";
 import { saveWhatsAppLead } from "@/lib/crm-db";
+import { recordMessageUsage } from "@/lib/message-usage";
 
 import { digestCoexistenceChange } from "@/lib/coexistence-sync";
 
@@ -98,6 +99,12 @@ export async function POST(req: Request) {
           const normalizedStatus = String(status.status) as "sent" | "delivered" | "read" | "failed";
           if (["sent", "delivered", "read", "failed"].includes(normalizedStatus)) {
             await updateMessageStatus(db, status.id, normalizedStatus);
+          }
+          if (status?.pricing) {
+            // Usage metering must never block message status processing.
+            await recordMessageUsage(db, userId, status).catch((e) =>
+              console.error("Message usage metering failed", e?.message || e)
+            );
           }
           if (["delivered", "read", "failed"].includes(normalizedStatus)) {
             const campaignId = await updateCampaignRecipientByWaMessageId(

@@ -55,7 +55,7 @@ test('signed history webhook stores messages without inbound automation; unknown
  let automationCalls=0;
  const route=load('app/api/webhooks/whatsapp/route.ts',{
  'next/server':{NextResponse:{json:(body,init)=>new Response(JSON.stringify(body),{status:init?.status||200})}},
- '@/lib/db':{getDb:()=>db},'@/lib/chat-db':{},'@/lib/marketing-db':{},
+ '@/lib/db':{getDb:()=>db},'@/lib/chat-db':{},'@/lib/marketing-db':{},'@/lib/message-usage':{recordMessageUsage:async()=>false},
  '@/lib/automation-engine':{runInboundAutomations:async()=>{automationCalls++;}},
  '@/lib/crm-db':{saveWhatsAppLead:async()=>{throw Error('Unexpected CRM capture during history import');}},
  '@/lib/webhook-idempotency':{},'@/lib/coexistence-sync':api});

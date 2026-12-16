@@ -62,6 +62,7 @@ const groups: Group[] = [
     items: [
       { label: "Channels", href: "/dashboard/channels", icon: "whatsapp" },
       { label: "Subscription & Plans", href: "/dashboard/subscription", icon: "shield" },
+      { label: "Message Usage & Billing", href: "/dashboard/usage", icon: "report" },
       { label: "Support Tickets", href: "/dashboard/support", icon: "bot" },
       { label: "Settings", href: "/dashboard/settings", icon: "key" },
     ],
