@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { hashVerifyToken, signedByAny } from "@/lib/manual-connect";
 import { getDb } from "@/lib/db";
 import { decryptCredential } from "@/lib/credential-crypto";
 import { saveLead } from "@/lib/crm-db";
@@ -7,17 +7,39 @@ import { handleSocialMessage, parseSocialMessages } from "@/lib/social-inbox";
 export const runtime="nodejs";
 export async function GET(req:Request) {
  const p=new URL(req.url).searchParams;
+ const token=p.get("hub.verify_token")||"";
+ const ok=()=>new NextResponse(p.get("hub.challenge")||"");
+ const deny=()=>NextResponse.json({error:"Invalid verification token."},{status:403});
+ if(p.get("hub.mode")!=="subscribe"||!token)return deny();
  const expected=process.env.FACEBOOK_LEAD_WEBHOOK_TOKEN;
- return p.get("hub.mode")==="subscribe"&&expected&&p.get("hub.verify_token")===expected
- ?new NextResponse(p.get("hub.challenge")||""):NextResponse.json({error:"Invalid verification token."},{status:403});
+ if(expected&&token===expected)return ok();
+ // Manually connected customers use their own workspace verify token.
+ const db=getDb();
+ if(db){const match=await db.collection("users").where("wa_verify_hash","==",hashVerifyToken(token)).limit(1).get();if(!match.empty)return ok();}
+ return deny();
+}
+/** App Secrets of the workspaces that own the Pages / Instagram accounts in this payload. */
+async function ownerSecrets(db:any,raw:string):Promise<(string|null)[]>{
+ let body:any;try{body=JSON.parse(raw);}catch{return [];}
+ const secrets:(string|null)[]=[];
+ for(const entry of (body?.entry||[]).slice(0,5)){
+  const id=String(entry?.id||"");if(!/^\d+$/.test(id))continue;
+  let pageId=id;
+  if(body.object==="instagram"){const ig=await db.collection("crm_instagram_accounts").doc(id).get();if(!ig.exists)continue;pageId=String(ig.data()?.pageId||"");if(!pageId)continue;}
+  const page=await db.collection("crm_facebook_pages").doc(pageId).get();
+  if(page.exists)secrets.push(decryptCredential(page.data()?.appSecret||null));
+ }
+ return secrets;
 }
 export async function POST(req:Request) {
- const raw=await req.text(),secret=process.env.META_APP_SECRET;
- if(!secret)return NextResponse.json({error:"Meta security unavailable."},{status:503});
- const actual=Buffer.from(req.headers.get("x-hub-signature-256")||"");
- const expected=Buffer.from("sha256="+createHmac("sha256",secret).update(raw).digest("hex"));
- if(actual.length!==expected.length||!timingSafeEqual(actual,expected))return NextResponse.json({error:"Invalid signature."},{status:401});
- const db=getDb();if(!db)return NextResponse.json({error:"Database unavailable."},{status:503});
+ const raw=await req.text(),signature=req.headers.get("x-hub-signature-256");
+ if(!signature||!/^sha256=[a-f0-9]{64}$/.test(signature))return NextResponse.json({error:"Invalid signature."},{status:401});
+ const platformSigned=signedByAny(raw,signature,[process.env.META_APP_SECRET]);
+ const db=getDb();
+ if(!platformSigned){
+  if(!db||!signedByAny(raw,signature,await ownerSecrets(db,raw)))return NextResponse.json({error:"Invalid signature."},{status:401});
+ }
+ if(!db)return NextResponse.json({error:"Database unavailable."},{status:503});
  let body:any;try{body=JSON.parse(raw);}catch{return NextResponse.json({error:"Invalid payload."},{status:400});}
  // Messenger (object "page") and Instagram Direct (object "instagram") messages.
  // A failure on one message is logged and never blocks lead form capture.

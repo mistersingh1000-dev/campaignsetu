@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const compare = [
-  "Meta Embedded Signup onboarding",
+  "Manual API connect with setup guide",
   "Conversation inbox & contacts",
   "Bulk CSV contact import with consent tracking",
   "Meta-approved template campaigns",
@@ -28,7 +28,7 @@ export default function PricingPage() {
       <PageHeader
         eyebrow="Pricing"
         title={<>Choose your <span className="gradient-text">platform plan</span></>}
-        subtitle="Subscribe to the dashboard, Embedded Signup, CRM, campaigns and automation platform. Meta WhatsApp usage charges are separate and depend on the customer's own WhatsApp Business Account usage."
+        subtitle="Subscribe to the dashboard, manual API connect, CRM, campaigns and automation platform. Meta WhatsApp usage charges are separate and depend on the customer's own WhatsApp Business Account usage."
       />
       <section className="container-px pt-8">
         <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm" role="status">
@@ -40,7 +40,7 @@ export default function PricingPage() {
           <div>
             <h2 className="font-display text-xl font-semibold sm:text-2xl">Try the dashboard for 7 days</h2>
             <p className="muted mt-2 max-w-xl text-sm leading-relaxed">
-              Create an account, explore the dashboard and use Meta Embedded Signup when the platform's Meta app is configured. Real-message availability still depends on a valid Meta account, number, permissions and messaging rules.
+              Create an account, explore the dashboard and connect your own WhatsApp API with the step-by-step guide. Real-message availability still depends on a valid Meta account, number, permissions and messaging rules.
             </p>
           </div>
           <a href="/signup" className="btn-primary shrink-0">Start free trial</a>

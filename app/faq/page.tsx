@@ -6,7 +6,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 export const metadata: Metadata = {
   title: "FAQ — Social Automation & WhatsApp Business API Guide | LAS Media Agency",
   description:
-    "Step-by-step guide to connect Facebook and Instagram for automation on LAS Media Agency, plus answers about the WhatsApp Business API, Meta Embedded Signup, and CRM integration.",
+    "Step-by-step guide to connect Facebook and Instagram for automation on LAS Media Agency, plus answers about the WhatsApp Business API, manual API connect, and CRM integration.",
 };
 
 export default function FaqPage() {

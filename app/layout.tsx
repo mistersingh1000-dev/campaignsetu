@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   keywords: [
     "WhatsApp Business Platform",
     "WhatsApp Cloud API",
-    "Meta Embedded Signup",
+    "WhatsApp API manual connect",
     "Business messaging dashboard",
     "WhatsApp Webhooks",
     "WhatsApp Conversation Inbox",

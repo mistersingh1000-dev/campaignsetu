@@ -1,7 +1,7 @@
 export const launchFeatures = [
   {
-    title: "Meta Embedded Signup",
-    desc: "Customers connect their own Business Portfolio, WhatsApp Business Account and phone number through Meta's hosted onboarding popup.",
+    title: "Manual API Connect",
+    desc: "Customers connect their own WhatsApp Business Account with their own Meta app credentials, using a click-by-click setup guide.",
     icon: "spark",
   },
   {

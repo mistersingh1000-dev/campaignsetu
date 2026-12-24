@@ -23,7 +23,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="muted mt-4 max-w-sm text-sm leading-relaxed">
-              Independent business messaging software for businesses using the WhatsApp Business Platform. Customer onboarding uses Meta-hosted Embedded Signup.
+              Independent business messaging software for businesses using the WhatsApp Business Platform. Customers connect their own Meta app with a step-by-step guide.
             </p>
             <p className="muted mt-3 max-w-sm text-xs leading-relaxed">
               We never ask for your Facebook password, Facebook OTP, WhatsApp OTP, Meta access token, or card PIN over chat, email, or support messages.

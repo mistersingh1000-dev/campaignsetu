@@ -7,7 +7,7 @@ export const site = {
     "https://lasmediaagency.online",
   tagline: "Independent business messaging, onboarding and automation",
   description:
-    "Connect customer-owned WhatsApp Business Platform accounts through Meta Embedded Signup, manage conversations and contacts, run consented template campaigns, and automate inbound replies from one dashboard.",
+    "Connect customer-owned WhatsApp Business Platform accounts with your own Meta app credentials, capture Meta ad leads into a built-in CRM, manage conversations and contacts, run consented template campaigns, and automate inbound replies from one dashboard.",
   email: "codecraftm@gmail.com",
   phone: "+91 70097 32517",
   whatsapp: "917009732517",
@@ -25,7 +25,6 @@ export const nav = [
   { label: "API Pricing", href: "/pricing" },
   { label: "CRM Pricing", href: "/crm-pricing" },
   { label: "API Setup", href: "/api-setup" },
-  { label: "Embedded Signup", href: "/embedded-signup" },
   { label: "Dashboard", href: "/dashboard" },
   { label: "FAQ", href: "/faq" },
 ];
@@ -40,9 +39,9 @@ export const footerLinks = {
   ],
   Developers: [
     { label: "API Setup", href: "/api-setup" },
-    { label: "Embedded Signup", href: "/embedded-signup" },
-    { label: "API Documentation", href: "/api-setup#docs" },
-    { label: "Webhooks", href: "/api-setup#webhooks" },
+    { label: "Setup Guide", href: "/api-setup#app" },
+    { label: "API Documentation", href: "/api-setup#connect" },
+    { label: "Webhooks", href: "/api-setup#webhook" },
   ],
   Company: [
     { label: "Contact", href: "/contact" },
@@ -68,7 +67,7 @@ export type Plan = {
   cta: string;
 };
 
-const planCore = ["Embedded Signup", "Inbox & contacts", "Template campaigns", "Keyword chatbot"];
+const planCore = ["Manual API connect + guide", "Built-in lead CRM", "Inbox & contacts", "Template campaigns", "Keyword chatbot"];
 
 export const plans: Plan[] = [
   { id: "monthly", name: "Monthly", price: 499, per: "/month", features: planCore, cta: "Start now" },
@@ -91,7 +90,7 @@ export const plans: Plan[] = [
 ];
 
 export const features = [
-  { title: "Meta Embedded Signup", desc: "Customers connect their own Business Portfolio, WABA and number through Meta's hosted onboarding flow.", icon: "spark" },
+  { title: "Manual API Connect", desc: "Customers paste their own Phone Number ID, WABA ID, permanent token and App Secret, with a click-by-click setup guide.", icon: "spark" },
   { title: "Conversation Inbox", desc: "View inbound conversations and reply from the dashboard within applicable messaging rules.", icon: "inbox" },
   { title: "Contacts & Consent", desc: "Import and organize contacts with tags, marketing opt-in records and Do Not Message protection.", icon: "link" },
   { title: "Template Campaigns", desc: "Send Meta-approved WhatsApp templates to consented audiences or CRM tag segments.", icon: "send" },
@@ -110,17 +109,17 @@ export const signupSteps = [
   {
     n: 2,
     title: "Connect WhatsApp",
-    desc: "Tap Connect WhatsApp to open the official Meta Embedded Signup popup.",
+    desc: "Follow the setup guide: create your Meta app, add your number and generate a permanent System User token.",
   },
   {
     n: 3,
-    title: "Choose business assets",
-    desc: "Inside Meta, choose or create the correct Business Portfolio, WhatsApp Business Account and phone number.",
+    title: "Paste details in the dashboard",
+    desc: "Paste Phone Number ID, WABA ID, token and App Secret in Channels, then add the webhook URL and verify token to your Meta app.",
   },
   {
     n: 4,
     title: "Complete Meta verification",
-    desc: "Complete any OTP, business verification or eligibility step Meta requires for the selected account or number.",
+    desc: "Publish your Meta app (Live mode) so real messages and leads reach the CRM. Business verification raises Meta's messaging limits.",
   },
   {
     n: 5,
@@ -135,16 +134,16 @@ export const faqs = [
     a: "It is Meta's official programmatic WhatsApp interface for eligible businesses. Businesses can send and receive messages through approved integrations, subject to Meta's policies, permissions, templates and messaging rules.",
   },
   {
-    q: "How does Embedded Signup work?",
-    a: "Embedded Signup opens a Meta-hosted Facebook Login for Business flow. The customer chooses the relevant Business Portfolio, WhatsApp Business Account and number, and the platform completes the server-side connection after Meta returns the authorization result.",
+    q: "How do I connect my WhatsApp API?",
+    a: "Create your own Meta app, add your number, generate a permanent System User token, and paste the IDs, token and App Secret in Dashboard → Channels. The API Setup guide shows every click.",
   },
   {
-    q: "Does Embedded Signup guarantee instant API approval?",
-    a: "No. The onboarding popup can make account connection much faster, but Meta controls App Review, business verification, number eligibility and any additional approvals required for a specific account.",
+    q: "Do I need Meta approval?",
+    a: "For your own business number and Page, App Review is usually not needed, but your Meta app must be published (Live). Meta still controls business verification, number eligibility and messaging limits.",
   },
   {
     q: "Can I use an existing WhatsApp number?",
-    a: "It depends on the number's current WhatsApp setup and Meta's supported migration or coexistence options at the time you onboard it. Follow the current options Meta shows during Embedded Signup rather than deleting an existing account without confirming the migration path.",
+    a: "It depends on the number's current WhatsApp setup and Meta's supported migration or coexistence options at the time you onboard it. Talk to support before deleting an existing account without confirming the migration path.",
   },
   {
     q: "Can I send bulk or marketing messages?",
