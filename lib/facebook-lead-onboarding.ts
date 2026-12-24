@@ -137,3 +137,31 @@ export async function linkInstagramAccount(db: Firestore, userId: string, pageId
     return null;
   }
 }
+
+/**
+ * Manual Page connection with the customer's own Meta app: the customer pastes
+ * the Page ID, a Page access token and their App Secret. The token is checked
+ * against the Page, then the normal subscription flow runs and the App Secret
+ * is stored (encrypted) so webhooks signed by the customer's app are accepted.
+ */
+export async function connectFacebookPageManually(
+  db: Firestore,
+  userId: string,
+  input: { pageId: string; pageToken: string; appSecret: string },
+  request: typeof fetch = fetch
+) {
+  const version = process.env.WHATSAPP_API_VERSION || "v26.0";
+  // The customer may paste a System User token or a Page token. A System User
+  // (or user) token with Page access returns the Page's own token here.
+  const response = await request(`https://graph.facebook.com/${version}/${encodeURIComponent(input.pageId)}?fields=id,name,access_token`, {
+    headers: { Authorization: `Bearer ${input.pageToken}` },
+    cache: "no-store",
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || String(data?.id || "") !== input.pageId) throw Error("page_token_invalid");
+  const pageToken = typeof data.access_token === "string" && data.access_token ? data.access_token : input.pageToken;
+  const page: CandidatePage = { id: input.pageId, name: String(data.name || "Facebook Page"), encryptedToken: encryptCredential(pageToken) };
+  const connected = await connectFacebookPage(db, userId, page, request);
+  await db.collection("crm_facebook_pages").doc(page.id).update({ appSecret: encryptCredential(input.appSecret), connectionMode: "manual" });
+  return connected;
+}

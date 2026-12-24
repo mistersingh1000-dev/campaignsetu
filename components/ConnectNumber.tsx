@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import EmbeddedSignupButton from "./EmbeddedSignupButton";
+import ManualApiConnect from "./ManualApiConnect";
 import { Icon } from "./Icons";
 
 type Me = {
@@ -58,7 +58,7 @@ export default function ConnectNumber() {
             <Icon.whatsapp className="h-5 w-5" />
           </span>
           <div>
-            <p className="font-display text-sm font-semibold text-amber-200">Meta signup completed — activation pending</p>
+            <p className="font-display text-sm font-semibold text-amber-200">WhatsApp connected — activation pending</p>
             <p className="muted mt-1 text-sm leading-relaxed">
               Meta returned your WhatsApp Business Account and phone number, but the final Cloud API registration step is still completing. Do not start another signup for the same number.
             </p>
@@ -77,7 +77,7 @@ export default function ConnectNumber() {
           <div>
             <p className="font-display text-base font-semibold text-amber-200">WhatsApp API onboarding is locked</p>
             <p className="muted mt-1 max-w-2xl text-sm leading-relaxed">
-              Your 7-day trial or subscription has ended. Choose a subscription to start Meta Embedded Signup. Existing account data stays saved.
+              Your 7-day trial or subscription has ended. Choose a subscription to connect your WhatsApp API. Existing account data stays saved.
             </p>
           </div>
           <a href="/pricing" className="btn-primary shrink-0">Choose subscription</a>
@@ -89,29 +89,15 @@ export default function ConnectNumber() {
   return (
     <div className="mb-6 card p-6 sm:p-8">
       <div>
-        <p className="eyebrow">Official Meta onboarding</p>
-        <h3 className="font-display mt-3 text-xl font-semibold">Connect WhatsApp API</h3>
+        <p className="eyebrow">Manual API connect</p>
+        <h3 className="font-display mt-3 text-xl font-semibold">Apna WhatsApp API connect karein</h3>
         <p className="muted mt-2 max-w-3xl text-sm leading-relaxed">
-          Click Connect WhatsApp to open Meta's secure Embedded Signup popup. You can choose or create your Business Portfolio, WhatsApp Business Account and phone number inside Meta. No API token copying is required.
+          Apne Meta app se Phone Number ID, WhatsApp Business Account ID, permanent token aur App Secret paste karein. Kahan se milega, uski click-by-click guide{" "}
+          <a href="/api-setup" className="text-emerald hover:underline">yahan hai</a>.
         </p>
       </div>
-
       <div className="mt-5">
-        <EmbeddedSignupButton onConnected={load} />
-      </div>
-
-      <div className="mt-5 grid gap-3 sm:grid-cols-4">
-        {[
-          ["1", "Facebook login"],
-          ["2", "Business Portfolio"],
-          ["3", "WhatsApp account"],
-          ["4", "Phone number"],
-        ].map(([step, label]) => (
-          <div key={step} className="rounded-2xl border p-4" style={{ borderColor: "var(--line)" }}>
-            <span className="text-xs font-semibold text-emerald">STEP {step}</span>
-            <p className="mt-1 text-sm font-medium">{label}</p>
-          </div>
-        ))}
+        <ManualApiConnect onConnected={load} />
       </div>
     </div>
   );

@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/crm-pricing",
     "/api-setup",
-    "/embedded-signup",
     "/contact",
     "/faq",
     "/terms",

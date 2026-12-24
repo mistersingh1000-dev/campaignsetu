@@ -69,6 +69,9 @@ jobs:
       - name: Test Messenger and Instagram DM inbox and auto-reply
         run: node --test tests/social-inbox.test.cjs
 
+      - name: Test manual Meta API connect and customer-app webhooks
+        run: node --test tests/manual-connect.test.cjs
+
       - name: Test coexistence recovery
         run: node --test tests/coexistence-recovery.test.cjs
 

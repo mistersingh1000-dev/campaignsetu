@@ -1,4 +1,3 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import {
@@ -19,19 +18,11 @@ import { saveWhatsAppLead } from "@/lib/crm-db";
 import { recordMessageUsage } from "@/lib/message-usage";
 
 import { digestCoexistenceChange } from "@/lib/coexistence-sync";
+import { decryptCredential } from "@/lib/credential-crypto";
+import { hashVerifyToken, signedByAny } from "@/lib/manual-connect";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
-
-function validMetaSignature(rawBody: string, signature: string | null): boolean {
-  const appSecret = process.env.META_APP_SECRET;
-  if (!appSecret || !signature?.startsWith("sha256=")) return false;
-
-  const expected = `sha256=${createHmac("sha256", appSecret).update(rawBody).digest("hex")}`;
-  const a = Buffer.from(signature, "utf8");
-  const b = Buffer.from(expected, "utf8");
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 
 function isOptOut(text: string): boolean {
   const normalized = text.trim().toUpperCase().replace(/[.!]+$/g, "");
@@ -41,28 +32,53 @@ function isOptOut(text: string): boolean {
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const mode = searchParams.get("hub.mode");
-  const token = searchParams.get("hub.verify_token");
+  const token = searchParams.get("hub.verify_token") || "";
   const challenge = searchParams.get("hub.challenge");
+  if (mode !== "subscribe" || !token) return NextResponse.json({ error: "invalid_verify_token" }, { status: 403 });
 
   const expected = process.env.WHATSAPP_WEBHOOK_TOKEN;
-  if (mode === "subscribe" && expected && token === expected) {
-    return new NextResponse(challenge || "", { status: 200 });
+  if (expected && token === expected) return new NextResponse(challenge || "", { status: 200 });
+
+  // Manually connected customers verify with their own per-workspace token.
+  const db = getDb();
+  if (db) {
+    const match = await db.collection("users").where("wa_verify_hash", "==", hashVerifyToken(token)).limit(1).get();
+    if (!match.empty) {
+      await match.docs[0].ref.update({ wa_webhook_verified_at: new Date().toISOString() });
+      return new NextResponse(challenge || "", { status: 200 });
+    }
   }
   return NextResponse.json({ error: "invalid_verify_token" }, { status: 403 });
 }
 
 export async function POST(req: Request) {
   const rawBody = await req.text();
-  if (!process.env.META_APP_SECRET) {
-    console.error("Webhook received but META_APP_SECRET is not configured");
-    return NextResponse.json({ error: "webhook_security_not_configured" }, { status: 503 });
-  }
+  const signature = req.headers.get("x-hub-signature-256");
+  if (!signature || !/^sha256=[a-f0-9]{64}$/.test(signature)) return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
 
-  if (!validMetaSignature(rawBody, req.headers.get("x-hub-signature-256"))) {
-    return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
-  }
-
+  // Platform app webhooks are signed with META_APP_SECRET. Manually connected
+  // customers' own apps sign with their App Secret, found via the phone number.
+  const platformSigned = signedByAny(rawBody, signature, [process.env.META_APP_SECRET]);
   const db = getDb();
+  if (!platformSigned) {
+    if (!db) return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
+    let parsed: any = null;
+    try { parsed = JSON.parse(rawBody || "{}"); } catch { return NextResponse.json({ error: "invalid_signature" }, { status: 401 }); }
+    const phoneIds = new Set<string>();
+    for (const entry of parsed?.entry || []) for (const change of entry?.changes || []) {
+      const id = change?.value?.metadata?.phone_number_id;
+      if (id) phoneIds.add(String(id));
+    }
+    const secrets: (string | null)[] = [];
+    for (const id of Array.from(phoneIds).slice(0, 5)) {
+      const owners = await db.collection("users").where("phone_number_id", "==", id).limit(2).get();
+      for (const d of owners.docs) secrets.push(decryptCredential((d.data() as any).wa_app_secret || null));
+    }
+    if (!signedByAny(rawBody, signature, secrets)) {
+      return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
+    }
+  }
+
   if (!db) {
     console.error("Webhook received but database is not configured");
     return NextResponse.json({ error: "database_not_configured" }, { status: 503 });

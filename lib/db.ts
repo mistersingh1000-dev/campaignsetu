@@ -20,6 +20,12 @@ export type AppUser = {
   wa_registration_pin?: string | null;
   wa_registration_error?: string | null;
   wa_connected_at?: string | null;
+  // Manual API connection with the customer's own Meta app.
+  wa_connection_mode?: "manual" | "embedded" | null;
+  wa_app_secret?: string | null; // encrypted
+  wa_verify_token?: string | null; // encrypted, shown to the customer for their webhook setup
+  wa_verify_hash?: string | null;
+  wa_webhook_verified_at?: string | null;
   // Optional workspace/company profile fields.
   company_name?: string | null;
   company_phone?: string | null;

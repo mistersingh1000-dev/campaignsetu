@@ -106,16 +106,16 @@ export default function HomePage() {
 
       <section className="container-px py-16">
         <SectionHeading
-          eyebrow="Meta Embedded Signup"
-          title="A simpler customer onboarding flow"
-          subtitle="After your Meta Login for Business configuration and required permissions are approved, customers can connect their Business Portfolio and WhatsApp assets from inside the platform. The authorization window is hosted by Meta."
+          eyebrow="Manual API Connect"
+          title="Connect your own WhatsApp API in 6 parts"
+          subtitle="Create your Meta app, add your number, generate a permanent token and paste it in the dashboard. Leads and messages then flow into the built-in CRM with chatbot auto replies."
         />
         <div className="mt-12">
           <SignupFlow />
         </div>
         <div className="mt-8 text-center">
-          <Link href="/embedded-signup" className="btn-primary">
-            Open Embedded Signup <Icon.arrow className="h-4 w-4" />
+          <Link href="/api-setup" className="btn-primary">
+            Open setup guide <Icon.arrow className="h-4 w-4" />
           </Link>
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function HomePage() {
                 <Icon.inbox className="h-5 w-5 text-emerald" /> WhatsApp onboarding support
               </p>
               <p className="flex items-center gap-3">
-                <Icon.shield className="h-5 w-5 text-emerald" /> Meta-hosted Embedded Signup connection
+                <Icon.shield className="h-5 w-5 text-emerald" /> Manual API connect with setup guide
               </p>
               <p className="flex items-center gap-3">
                 <Icon.bolt className="h-5 w-5 text-emerald" /> Guided API and webhook setup

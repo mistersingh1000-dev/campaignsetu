@@ -82,7 +82,7 @@ export default function TrialBanner() {
         </p>
         {isTrial && (
           <p className="muted mt-1 text-xs">
-            Meta Embedded Signup and WhatsApp API onboarding are enabled during your trial.
+            Manual WhatsApp API connect and the CRM are enabled during your trial.
           </p>
         )}
       </div>
