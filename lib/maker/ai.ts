@@ -18,7 +18,7 @@ const OPENAI = "https://api.openai.com/v1";
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
 const isText = (f: AiFile) => f.mime === "text/plain";
 
-const CUT = "Code bahut lamba ho gaya aur poora nahi aaya. Pages ya features kam karke dobara banayein.";
+const CUT = "Jawaab bahut lamba ho gaya aur poora nahi aaya. Kaam thoda chhota karke dobara banayein.";
 const REFUSED = "AI ne ye banane se mana kar diya. Details badal kar dobara try karein.";
 
 function failure(provider: AiProvider, status: number, detail: string): AiError {
@@ -26,7 +26,7 @@ function failure(provider: AiProvider, status: number, detail: string): AiError 
   if (status === 402 || /insufficient_quota|credit balance|billing/i.test(detail)) return new AiError(`${name} API me credit nahi hai. Uske billing page par credit dalein, phir dobara try karein.`);
   if (status === 401 || /API_KEY_INVALID|API key not valid/i.test(detail)) return new AiError(`${name} ki key sahi nahi hai. Nayi key bana kar dobara jodein.`);
   if (status === 429) return new AiError(`${name} ki limit abhi puri ho gayi. Thodi der baad try karein, ya dusra AI chunein.`);
-  if (status === 403 || status === 404) return new AiError(`${name} ki is key se website banane wala model nahi chal raha. Uske account me model ki permission check karein.`);
+  if (status === 403 || status === 404) return new AiError(`${name} ki is key se zaroori model nahi chal raha. Uske account me model ki permission check karein.`);
   if (status >= 500) return new AiError(`${name} abhi busy hai. Thodi der baad try karein.`);
   return new AiError(`${name} ne request nahi li. Chhoti photo ya kam files ke saath try karein.`);
 }
@@ -165,7 +165,7 @@ export async function* askAi(provider: AiProvider, key: string, ask: AiRequest, 
   try {
     yield* ASK[provider](key, ask, signal, request);
   } catch (error) {
-    if (signal.aborted) throw new AiError("AI ne bahut zyada time laga diya. Pages ya features kam karke dobara banayein.", 504);
+    if (signal.aborted) throw new AiError("AI ne bahut zyada time laga diya. Kaam thoda chhota karke dobara banayein.", 504);
     throw known(provider, error);
   }
 }

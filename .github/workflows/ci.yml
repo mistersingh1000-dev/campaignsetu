@@ -95,6 +95,9 @@ jobs:
       - name: Test App Maker questions, texts and Google Play guide
         run: node --test tests/app-maker.test.cjs
 
+      - name: Test Prompt Maker questions, prompts and AI polish
+        run: node --test tests/prompt-maker.test.cjs
+
       - name: Test credential encryption key compatibility
         run: node --test tests/credential-crypto.test.cjs
 
