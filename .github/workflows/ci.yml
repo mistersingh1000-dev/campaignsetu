@@ -54,7 +54,7 @@ jobs:
       - name: Test Facebook customer onboarding
         run: node --test tests/facebook-onboarding.test.cjs
 
-      - name: Verify canonical domain and CampaignSetu branding
+      - name: Verify canonical domain and Las Media Agency branding
         run: node --test tests/domain-migration.test.cjs
       - name: Test WhatsApp connection diagnostics
         run: node --test tests/whatsapp-connection-health.test.cjs

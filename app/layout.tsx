@@ -13,8 +13,8 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
   title: {
-    default: "CampaignSetu | WhatsApp API & CRM",
-    template: "%s | CampaignSetu",
+    default: "Las Media Agency | WhatsApp API & CRM",
+    template: "%s | Las Media Agency",
   },
   description: site.description,
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: site.name }],
   openGraph: {
-    title: "CampaignSetu | WhatsApp API & CRM",
+    title: "Las Media Agency | WhatsApp API & CRM",
     description: site.description,
     url: site.domain,
     siteName: site.name,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CampaignSetu | WhatsApp API & CRM",
+    title: "Las Media Agency | WhatsApp API & CRM",
     description: site.description,
   },
   robots: { index: true, follow: true },

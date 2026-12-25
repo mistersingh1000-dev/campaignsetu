@@ -8,7 +8,7 @@ import { Icon } from "@/components/Icons";
 export const metadata: Metadata = {
   title: "Pricing — WhatsApp Cloud API Platform Plans",
   description:
-    "Platform subscription plans for CampaignSetu. Meta usage charges, if applicable, are separate from the platform subscription.",
+    "Platform subscription plans for Las Media Agency. Meta usage charges, if applicable, are separate from the platform subscription.",
 };
 
 const compare = [
@@ -50,7 +50,7 @@ export default function PricingPage() {
       <section className="container-px py-12">
         <PricingCards />
         <p className="muted mx-auto mt-8 max-w-2xl text-center text-xs">
-          Prices are for CampaignSetu platform access. Meta may bill WhatsApp Business Platform usage separately. Secure online payment activates automatically when Razorpay is configured; manual UPI with admin verification remains available as a fallback.
+          Prices are for Las Media Agency platform access. Meta may bill WhatsApp Business Platform usage separately. Secure online payment activates automatically when Razorpay is configured; manual UPI with admin verification remains available as a fallback.
         </p>
       </section>
 

@@ -155,7 +155,7 @@ body {
 }
 
 
-/* CampaignSetu CRM: touch-first layouts for phones and small tablets */
+/* Las Media Agency CRM: touch-first layouts for phones and small tablets */
 @media (max-width: 767px) {
   main.mx-auto.max-w-7xl {
     width: 100%;
