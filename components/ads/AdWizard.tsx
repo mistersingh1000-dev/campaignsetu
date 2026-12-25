@@ -23,7 +23,7 @@ const GOALS: { id: AdGoal; title: string; detail: string }[] = [
 const chip = (on: boolean) =>
   `min-h-[44px] rounded-xl border px-4 py-2 text-base font-medium ${on ? "border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200" : "border-slate-300 bg-white dark:border-white/20 dark:bg-white/5"}`;
 
-function Choice({ on, onClick, title, detail }: { on: boolean; onClick: () => void; title: string; detail?: string }) {
+export function Choice({ on, onClick, title, detail }: { on: boolean; onClick: () => void; title: string; detail?: string }) {
   return (
     <button type="button" aria-pressed={on} onClick={onClick} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-500/10" : "border-slate-300 bg-white dark:border-white/20 dark:bg-white/5"}`}>
       <span aria-hidden className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-emerald-600" : "border-slate-400"}`}>{on && <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />}</span>
@@ -267,7 +267,7 @@ function Total({ input, currency }: { input: AdDraftInput; currency: string }) {
   );
 }
 
-function CheckList({ checks, go }: { checks: AdCheck[]; go?: (step: AdStep) => void }) {
+export function CheckList<Step extends string>({ checks, go }: { checks: (Omit<AdCheck, "step"> & { step: Step })[]; go?: (step: Step) => void }) {
   return (
     <ul className="dash-card divide-y divide-slate-200 dark:divide-white/10">
       {checks.map((c) => (
