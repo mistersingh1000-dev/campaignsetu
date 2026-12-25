@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AnalyticsDashboard from "@/components/AnalyticsDashboard";
 
 export const metadata: Metadata = {
-  title: "Analytics — CampaignSetu",
+  title: "Analytics",
   description: "Your chat analytics and metrics",
 };
 

@@ -131,7 +131,7 @@ export const guideParts: GuidePart[] = [
   },
   {
     id: "connect",
-    title: "Part 4: CampaignSetu dashboard me paste karein",
+    title: "Part 4: Las Media Agency dashboard me paste karein",
     intro: "Ab saari cheezein hamare dashboard me daalni hain.",
     steps: [
       {

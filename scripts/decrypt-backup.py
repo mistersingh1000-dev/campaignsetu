@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decrypt a CampaignSetu runtime export. Requires: pip install cryptography."""
+"""Decrypt a Las Media Agency runtime export. Requires: pip install cryptography."""
 import argparse,base64,gzip,hashlib,json,os
 from pathlib import Path
 from cryptography.hazmat.primitives import hashes,serialization

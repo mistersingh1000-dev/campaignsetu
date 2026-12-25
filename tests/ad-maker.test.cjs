@@ -9,7 +9,7 @@ const meta=load('lib/meta-ads.ts',{'./ad-maker':maker});
 const store=load('lib/ad-store.ts',{'./ad-maker':maker,'./meta-ads':meta,'./credential-crypto':credential});
 const alerts=load('lib/lead-alerts.ts',{'./whatsapp-auth':{whatsappApiToken:u=>u.wa_token}});
 const OWNER='owner@x.com',TOKEN='SYSTEM_USER_TOKEN';
-const input={goal:'whatsapp',pageId:'55555',whatsappConfirmed:true,text:'Sharma Traders, Ludhiana. Naya stock aa gaya hai.',headline:'WhatsApp karein',imageWidth:1080,imageHeight:1080,locations:[{key:'1021',name:'Ludhiana',type:'city',radiusKm:25}],ageMin:20,ageMax:45,gender:'female',special:'none',dailyBudget:300,days:7,privacyUrl:'https://shop.in/privacy',askCity:true,question:'Kaunsi service?'};
+const input={goal:'whatsapp',platforms:['facebook','instagram'],pageId:'55555',whatsappConfirmed:true,text:'Sharma Traders, Ludhiana. Naya stock aa gaya hai.',headline:'WhatsApp karein',imageWidth:1080,imageHeight:1080,locations:[{key:'1021',name:'Ludhiana',type:'city',radiusKm:25}],ageMin:20,ageMax:45,gender:'female',special:'none',dailyBudget:300,days:7,privacyUrl:'https://shop.in/privacy',askCity:true,question:'Kaunsi service?'};
 const IMAGE='data:image/jpeg;base64,/9j/4AAQSkZJRg==';
 
 function metaServer(options={}){
@@ -47,12 +47,17 @@ test('checks turn green one by one and a full draft is ready',()=>{
  const none={connected:false,pages:[]};
  const empty=maker.adReadiness(maker.adChecks(maker.emptyDraft,none));
  assert.equal(empty.ready,false);assert.equal(empty.done,0);
- const page={id:'55555',name:'Shop',instagramId:null,instagramUsername:null,whatsappLinked:null,leadTermsAccepted:null,leadsInCrm:false};
+ const page={id:'55555',name:'Shop',instagramId:'777',instagramUsername:null,whatsappLinked:null,leadTermsAccepted:null,leadsInCrm:false};
  const c={connected:true,accountStatus:1,currency:'INR',minDailyBudget:90,hasPayment:true,missingPermissions:[],pages:[page]};
  const clean=maker.cleanAdDraft(input);
  const failed=(d,x=c)=>maker.adChecks(d,x).filter(k=>k.must&&!k.ok).map(k=>k.id);
  assert.deepEqual(failed(clean),[]);
  assert.deepEqual(failed({...clean,whatsappConfirmed:false}),['whatsapp']);
+ assert.deepEqual(failed({...clean,platforms:[]}),['platforms']);
+ assert.deepEqual(failed({...clean,platforms:undefined}),['platforms'],'drafts from before this question');
+ const noInstagram={...c,pages:[{...page,instagramId:null}]};
+ assert.deepEqual(failed(clean,noInstagram),['instagram']);
+ assert.deepEqual(failed({...clean,platforms:['facebook']},noInstagram),[]);
  assert.deepEqual(failed(clean,{...c,pages:[{...page,whatsappLinked:false}]}),['whatsapp'],'Meta says no number: a tick cannot override it');
  assert.deepEqual(failed({...clean,goal:'leads'}),['leads_crm']);
  assert.deepEqual(failed({...clean,goal:'leads',privacyUrl:'http://x.in'},{...c,pages:[{...page,leadsInCrm:true}]}),['privacy']);
@@ -81,13 +86,23 @@ test('WhatsApp ad is built paused with the chosen audience and budget; token sta
  const campaign=server.posts('/campaigns')[0].body,set=server.posts('/adsets')[0].body,creative=server.posts('/adcreatives')[0].body.object_story_spec;
  assert.equal(campaign.status,'PAUSED');assert.equal(campaign.objective,'OUTCOME_ENGAGEMENT');assert.equal(campaign.is_adset_budget_sharing_enabled,false);
  assert.equal(set.daily_budget,30000);assert.equal(set.destination_type,'WHATSAPP');assert.equal(set.optimization_goal,'CONVERSATIONS');
- assert.deepEqual(set.targeting,{geo_locations:{cities:[{key:'1021',radius:25,distance_unit:'kilometer'}]},age_min:20,age_max:45,genders:[2],targeting_automation:{advantage_audience:0}});
+ assert.deepEqual(set.targeting,{geo_locations:{cities:[{key:'1021',radius:25,distance_unit:'kilometer'}]},publisher_platforms:['facebook','instagram'],age_min:20,age_max:45,genders:[2],targeting_automation:{advantage_audience:0}});
  assert.equal(creative.page_id,'55555');assert.equal(creative.instagram_user_id,'777');
  assert.equal(creative.link_data.call_to_action.type,'WHATSAPP_MESSAGE');assert.equal(creative.link_data.image_hash,'abc');
  assert.ok(!server.calls.some(c=>c.body&&c.body.status==='ACTIVE'&&/^22$/.test(c.path)),'nothing may start by itself');
  await assert.rejects(store.publishAd(db,OWNER,id,server.request),/pehle hi ban chuka/);
  await assert.rejects(store.updateAd(db,OWNER,id,{input}),/copy/);
  await assert.rejects(store.deleteAd(db,OWNER,id),/delete nahi/);
+});
+
+test('the ad runs only on the chosen platform',async()=>{
+ for(const [platforms,instagram] of [[['facebook'],undefined],[['instagram'],'777']]){
+  const server=metaServer(),{db,id}=await setup(server,{platforms});
+  await store.publishAd(db,OWNER,id,server.request);
+  assert.deepEqual(server.posts('/adsets')[0].body.targeting.publisher_platforms,platforms);
+  assert.equal(server.posts('/adcreatives')[0].body.object_story_spec.instagram_user_id,instagram);
+ }
+ assert.deepEqual(maker.cleanAdDraft({platforms:['instagram','threads','facebook']}).platforms,['facebook','instagram']);
 });
 
 test('lead ad creates a form with the Page token and links it to the ad',async()=>{

@@ -54,7 +54,7 @@ jobs:
       - name: Test Facebook customer onboarding
         run: node --test tests/facebook-onboarding.test.cjs
 
-      - name: Verify canonical domain and CampaignSetu branding
+      - name: Verify canonical domain and Las Media Agency branding
         run: node --test tests/domain-migration.test.cjs
       - name: Test WhatsApp connection diagnostics
         run: node --test tests/whatsapp-connection-health.test.cjs
@@ -76,6 +76,15 @@ jobs:
 
       - name: Test Website Maker questions, AI build, uploads and publishing guide
         run: node --test tests/website-maker.test.cjs
+
+      - name: Test shared Google sign-in
+        run: node --test tests/google-oauth.test.cjs
+
+      - name: Test Google and YouTube Ad Maker
+        run: node --test tests/google-ads.test.cjs
+
+      - name: Test Google Maps listing checks and storage
+        run: node --test tests/maps-listing.test.cjs
 
       - name: Test credential encryption key compatibility
         run: node --test tests/credential-crypto.test.cjs
