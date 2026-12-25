@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { CopyButton } from "@/components/apps/shared";
+import { SuggestedTools } from "@/components/video/VideoTools";
 import AiConnect from "@/components/maker/AiConnect";
 import { ghostButton, hintClass, inputClass, linkClass, makerApi, primaryButton, Problem } from "@/components/maker/shared";
 import { aiProvider, type AiProvider } from "@/lib/maker/ai-providers";
@@ -77,12 +78,12 @@ export default function PromptResult({ prompt, onPrompt, auto, onAuto, onAnswers
         </div>
       </section>
 
-      <section>
+      {prompt.brief.use === "video" ? <SuggestedTools brief={prompt.brief} /> : <section>
         <h2 className="font-semibold">Copy karke yahan paste karein</h2>
         <div className="mt-2 flex flex-wrap gap-2">
           {promptTools(prompt.brief).map((t) => <a key={t.id} href={t.url} target="_blank" rel="noopener noreferrer" className={`${ghostButton} flex-1 !px-3`}>{t.label}</a>)}
         </div>
-      </section>
+      </section>}
 
       {provider && (
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); void improve(change); }}>
