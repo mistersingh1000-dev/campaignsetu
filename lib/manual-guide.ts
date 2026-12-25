@@ -250,6 +250,46 @@ export const guideParts: GuidePart[] = [
       },
     ],
   },
+  {
+    id: "social",
+    title: "Part 8: Post, reel aur story daalne ke liye Page aur Instagram jodein",
+    intro: "Social Media Manager se post aur bulk upload karna hai tabhi ye part karein. Ek hi baar ka kaam hai.",
+    steps: [
+      {
+        title: "Instagram ko Facebook Page se jodein",
+        points: [
+          "Instagram app → Settings → Account type → Professional account (Business ya Creator) chunein.",
+          "Facebook Page → Settings → Linked accounts → Instagram me apna account jodein.",
+        ],
+      },
+      {
+        title: "System user ko Page aur Instagram dein",
+        link: { label: "business.facebook.com/settings/system-users", href: "https://business.facebook.com/settings/system-users" },
+        points: [
+          "Part 3 wala system user kholein → \"Assign assets\".",
+          "\"Pages\" me apna Page \"Full control\" ke saath dein. \"Instagram accounts\" dikhe to usme apna account bhi dein.",
+        ],
+      },
+      {
+        title: "Post karne wala token banayein",
+        points: [
+          "\"Generate token\" dabayein, app chunein, expiration \"Never\".",
+          "Pehle wali saari permissions ke saath ye bhi tick karein: pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management.",
+          "Facebook reel par cover lagana ho to ye bhi: pages_manage_engagement, pages_read_user_content.",
+          "Koi permission list me na dikhe to App dashboard → \"Use cases\" me \"Manage everything on your Page\" aur \"Instagram\" wale use case jodein.",
+        ],
+        copy: "Post karne wala token",
+      },
+      {
+        title: "Dashboard me jodein",
+        link: { label: "lasmediaagency.online/dashboard/social", href: "/dashboard/social" },
+        points: [
+          "\"Social Media Manager\" → \"Accounts\" me token paste karein → \"Page aur Instagram jodein\".",
+          "YouTube ke liye token nahi chahiye: \"Google se sign in karke YouTube jodein\" dabayein.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const guideFaq = [
