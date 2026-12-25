@@ -91,6 +91,7 @@ export default function AiChatbot() {
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-3">
+            {s.packs.length === 0 && <p className="muted text-sm sm:col-span-3">AI credits jald hi khareed sakenge. Tab tak apni AI key use karein.</p>}
             {s.packs.map((p) => (
               <Link key={p.id} href={`/checkout?plan=${p.id}`} className="rounded-2xl border p-4 hover:border-emerald" style={{ borderColor: "var(--line)" }}>
                 <p className="font-semibold">{p.credits.toLocaleString("en-IN")} credits</p>

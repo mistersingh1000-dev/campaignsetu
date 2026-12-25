@@ -4,7 +4,7 @@ import { COOKIE_NAME, verifySession } from "@/lib/auth";
 import { findUser, getDb } from "@/lib/db";
 import { AI_CHAT_PROVIDERS, AiChatError, callAiChat, creditBalance, getAiChatSettings, isProvider, platformAi, saveAiChatSettings, systemPrompt } from "@/lib/ai-chat";
 import { getAiKey, listAiKeys, removeAiKey, storeAiKey } from "@/lib/ai-keys";
-import { AI_CREDIT_PACKS } from "@/lib/ai-credit-packs";
+import { AI_CREDIT_PACKS, creditSalesOpen } from "@/lib/ai-credit-packs";
 
 export const runtime = "nodejs";
 
@@ -23,7 +23,8 @@ async function state(db: NonNullable<ReturnType<typeof getDb>>, userId: string) 
     balance,
     platformAvailable: Boolean(platformAi()),
     providers: AI_CHAT_PROVIDERS,
-    packs: AI_CREDIT_PACKS.map(({ id, name, credits, price }) => ({ id, name, credits, price })),
+    // Packs are listed only while credits are on sale.
+    packs: creditSalesOpen() ? AI_CREDIT_PACKS.map(({ id, name, credits, price }) => ({ id, name, credits, price })) : [],
   };
 }
 
