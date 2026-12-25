@@ -39,36 +39,22 @@ export default function FaqPage() {
               using your LAS Media Agency account (Admin or Customer account with Social Access).
             </li>
             <li>
-              <strong>Open Social Publisher:</strong> Go to{" "}
+              <strong>Create your token:</strong> Follow{" "}
+              <Link href="/api-setup#social" className="font-medium text-emerald-600 underline">Part 8 of the setup guide</Link>{" "}
+              to link Instagram to your Facebook Page and create a permanent token in your own Meta app.
+            </li>
+            <li>
+              <strong>Open Social Media Manager:</strong> Go to{" "}
               <Link href="/dashboard/social" className="font-medium text-emerald-600 underline">
-                Social Publisher (/dashboard/social)
+                Social Media Manager (/dashboard/social)
               </Link>{" "}
               from the dashboard sidebar.
             </li>
             <li>
-              <strong>Click Connect:</strong> Under <strong>All-in-One Social &amp; Messaging Connections</strong>, click{" "}
-              <strong>Connect Facebook Pages</strong> (or <strong>Connect Instagram Business</strong>).
+              <strong>Connect:</strong> Under <strong>Accounts</strong>, paste the token. Every Page on that token and its Instagram account are added.
             </li>
             <li>
-              <strong>Log in with Facebook:</strong> In the <strong>Facebook Login for Business</strong> popup, log in or continue with the Facebook account that has Admin access to your Business Portfolio, Facebook Page, and linked Instagram Business account.
-            </li>
-            <li>
-              <strong>Select Business Portfolio:</strong> Choose your Business Portfolio and click <strong>Continue</strong>.
-            </li>
-            <li>
-              <strong>Select Facebook Pages:</strong> Choose <strong>Opt in to current Pages only</strong> (or{" "}
-              <strong>Opt in to all current and future Pages</strong>), select your Pages, and click <strong>Continue</strong>.
-            </li>
-            <li>
-              <strong>Select Instagram Accounts:</strong> Choose{" "}
-              <strong>Opt in to all current and future Instagram accounts</strong> (or select specific accounts) and click{" "}
-              <strong>Continue</strong>.
-            </li>
-            <li>
-              <strong>Review &amp; Save:</strong> On the <strong>Review LAS Media Agency&apos;s access request</strong> screen, review all permissions and click <strong>Save</strong>, then click <strong>Got it</strong>.
-            </li>
-            <li>
-              <strong>Verify Connection:</strong> You will be redirected back to <code>/dashboard/social</code>, where your Facebook Pages and Instagram Business account will show as <strong>Connected</strong> and ready to publish from <strong>Create &amp; Publish Post</strong>.
+              <strong>Post:</strong> Create a post, reel or story, or use bulk upload, and choose to publish now or on a schedule.
             </li>
           </ol>
         </div>

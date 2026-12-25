@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { crmRequestContext } from "@/lib/crm-request-context";
+import { googleConfigured, googleConnection } from "@/lib/google-oauth";
 import { socialConfigStatus } from "@/lib/social-accounts";
+import { connectMetaAccounts, savedMetaTokens } from "@/lib/social-connect";
+import { socialAllowed, socialRoute } from "@/lib/social-request";
+import { storageReady } from "@/lib/social-uploads";
 
 export const runtime = "nodejs";
 
@@ -25,17 +29,27 @@ export async function GET() {
       };
     });
     const userData = userSnap.data() || {};
-    const isAdmin = [process.env.ADMIN_EMAIL || "", ...(process.env.ADMIN_EMAILS || "").split(",")].map((s) => s.trim().toLowerCase()).filter(Boolean).includes(c.user!.email.toLowerCase());
-    const socialEnabled = Boolean(isAdmin || userData.social_publisher_enabled);
+    const youtube = await googleConnection(c.db!, c.user!.email, "youtube");
     return NextResponse.json({
       config: socialConfigStatus(),
       whatsappConnected: Boolean(userData.whatsappConnected || userData.phoneNumberId),
-      socialEnabled,
+      socialEnabled: socialAllowed(c.user!),
+      storageReady: storageReady(),
+      youtube: { available: googleConfigured(), ...youtube },
+      canReuseToken: (await savedMetaTokens(c.db!, c.user!)).length > 0,
       accounts,
     }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: "Unable to load social accounts." }, { status: 503 });
   }
+}
+
+/** Links Facebook Pages and Instagram with the customer's own permanent token. */
+export async function POST(req: Request) {
+  return socialRoute(req, async ({ db, user }) => {
+    const input = await req.json().catch(() => ({}));
+    return { pages: await connectMetaAccounts(db, user, String(input.token || "").trim()) };
+  });
 }
 
 export async function DELETE(req: Request) {

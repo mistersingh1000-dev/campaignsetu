@@ -52,7 +52,7 @@ const groups: Group[] = [
     title: "Growth",
     items: [
       { label: "Ad Maker", href: "/dashboard/ad-maker", icon: "facebook" },
-      { label: "Social Publisher", href: "/dashboard/social", icon: "send" },
+      { label: "Social Media Manager", href: "/dashboard/social", icon: "send" },
       { label: "Media Library", href: "/dashboard/media", icon: "report" },
       { label: "Save Money", href: "/dashboard/save-money", icon: "shield" },
     ],

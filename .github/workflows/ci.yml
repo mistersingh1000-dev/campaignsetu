@@ -30,7 +30,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -76,6 +76,9 @@ jobs:
 
       - name: Test shared Google sign-in
         run: node --test tests/google-oauth.test.cjs
+
+      - name: Test social posting, scheduling and bulk upload
+        run: node --test tests/social-publisher.test.cjs
 
       - name: Test credential encryption key compatibility
         run: node --test tests/credential-crypto.test.cjs
