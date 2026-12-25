@@ -204,7 +204,7 @@ export function adChecks(d: AdDraftInput, c: AdConnection): AdCheck[] {
     { id: "days", step: "budget", must: false, ok: d.days >= 4, label: "Kam se kam 4 din", help: "Meta ko sahi log dhundhne me 3-4 din lagte hain." },
   );
   if (c.connected) {
-    checks.push({ id: "payment", step: "budget", must: false, ok: c.hasPayment === true, label: "Ad account me payment method", help: "Ads Manager → Billing me card, UPI ya balance jodein. Iske bina ad chalu nahi hoga." });
+    checks.push({ id: "payment", step: "budget", must: false, ok: c.hasPayment === true, label: "Ad account me payment method", help: "Meta Ads Manager → Billing me card, UPI ya balance check karein. Payment na ho to ad nahi chalega." });
   }
   return checks;
 }

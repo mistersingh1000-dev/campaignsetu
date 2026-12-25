@@ -248,7 +248,7 @@ function BudgetStep({ input, edit, info }: StepProps) {
       </div>
       <div>
         <h3 className="font-semibold">Kitne din?</h3>
-        <div className="mt-2 grid grid-cols-4 gap-2">{[3, 7, 15, 30].map((n) => <button key={n} type="button" aria-pressed={input.days === n} className={chip(input.days === n)} onClick={() => edit({ days: n })}>{n}</button>)}</div>
+        <div className="mt-2 grid grid-cols-4 gap-2">{[5, 7, 15, 30].map((n) => <button key={n} type="button" aria-pressed={input.days === n} className={chip(input.days === n)} onClick={() => edit({ days: n })}>{n}</button>)}</div>
         <label className="mt-3 block text-sm font-medium">Ya din chunein<select className={inputClass} value={input.days} onChange={(e) => edit({ days: Number(e.target.value) })}>{Array.from({ length: MAX_DAYS - MIN_DAYS + 1 }, (_, i) => i + MIN_DAYS).map((n) => <option key={n} value={n}>{n} din</option>)}</select></label>
       </div>
       <Total input={input} currency={currency} />
@@ -267,18 +267,18 @@ function Total({ input, currency }: { input: AdDraftInput; currency: string }) {
   );
 }
 
-function CheckList({ checks, go }: { checks: AdCheck[]; go: (step: AdStep) => void }) {
+function CheckList({ checks, go }: { checks: AdCheck[]; go?: (step: AdStep) => void }) {
   return (
     <ul className="dash-card divide-y divide-slate-200 dark:divide-white/10">
       {checks.map((c) => (
         <li key={c.id}>
-          <button type="button" disabled={c.ok} onClick={() => go(c.step)} className="flex min-h-[52px] w-full items-start gap-3 px-4 py-3 text-left">
+          <button type="button" disabled={c.ok || !go} onClick={() => go?.(c.step)} className="flex min-h-[52px] w-full items-start gap-3 px-4 py-3 text-left">
             <span aria-hidden className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-bold ${c.ok ? "bg-emerald-600 text-white" : c.must ? "border-2 border-slate-400" : "border-2 border-amber-400 text-amber-600"}`}>{c.ok ? "✓" : c.must ? "" : "!"}</span>
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{c.label}<span className="sr-only">{c.ok ? ": ho gaya" : ": baaki hai"}</span>{!c.must && !c.ok && <span className="font-normal text-slate-600 dark:text-slate-400"> (salaah)</span>}</span>
               {!c.ok && <span className={`block ${hintClass}`}>{c.help}</span>}
             </span>
-            {!c.ok && <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">Theek karein</span>}
+            {!c.ok && go && <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">Theek karein</span>}
           </button>
         </li>
       ))}
@@ -487,7 +487,7 @@ export default function AdWizard({ id }: { id: string }) {
       )}
 
       {step !== "review" && here.length > 0 && input.goal && (
-        <div className="mt-6"><h2 className="mb-2 font-semibold">Is step me baaki</h2><CheckList checks={here} go={go} /></div>
+        <div className="mt-6"><h2 className="mb-2 font-semibold">Is step me baaki</h2><CheckList checks={here} /></div>
       )}
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-[#0d1424]">
