@@ -2,6 +2,7 @@ import type { Firestore } from "firebase-admin/firestore";
 import { createHash } from "node:crypto";
 import type { AppUser } from "./db";
 import { whatsappApiToken } from "./whatsapp-auth";
+import { forwardLeadToWebhook } from "./lead-webhooks";
 
 /**
  * Sends every new enquiry to the business owner's own WhatsApp.
@@ -83,6 +84,8 @@ export async function saveAlertSettings(db: Firestore, user: AppUser, input: { e
  * the lead. eventId makes a retried webhook send only one alert.
  */
 export async function sendLeadAlert(db: Firestore, userId: string, eventId: string, alert: LeadAlert, request: typeof fetch = fetch): Promise<"sent" | "off" | "duplicate" | "failed"> {
+  // Third-party add-ons (Zapier, Pabbly, Make, Sheets…) get every new lead too.
+  await forwardLeadToWebhook(db, userId, eventId, alert, request);
   try {
     const settings = await getAlertSettings(db, userId);
     if (!settings.enabled || !settings.phone) return "off";

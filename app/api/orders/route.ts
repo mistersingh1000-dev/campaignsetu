@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { creditPack } from "@/lib/ai-credit-packs";
 import { cookies } from "next/headers";
 import { COOKIE_NAME, verifySession } from "@/lib/auth";
 import { getDb, findUser } from "@/lib/db";
@@ -54,7 +55,7 @@ export async function POST(req: Request) {
 
   const plan = plans.find((p) => p.id === planId);
   const months = planMonths(planId);
-  if (!plan || !months) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
+  if (!plan || (!months && !creditPack(planId))) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
   if (!/^[A-Za-z0-9_-]{6,64}$/.test(reference)) {
     return NextResponse.json(
       { error: "bad_reference", message: "Enter the transaction / UTR number exactly as shown in your payment app." },

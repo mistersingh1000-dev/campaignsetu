@@ -10,6 +10,7 @@ function setup(rules=[rule]){
  const inbox=load("lib/social-inbox.ts",{
   "@/lib/crm-db":crm,
   "@/lib/lead-alerts":{sendLeadAlert:async()=>"off"},
+  "@/lib/ai-chat":{aiChatbotReply:async()=>({text:null,blocked:"ai_disabled"}),reserveAiReply:async()=>true},
   "@/lib/credential-crypto":{decryptCredential:()=>"page-token"},
   "@/lib/automation-db":{listEnabledAutomationRules:async()=>rules,markAutomationRun:async(_,r)=>{runs.push(r.id);}},
   "@/lib/automation-engine":{matchAutomationRule:(rs,t)=>rs.find(r=>r.keywords.some(k=>t.toLowerCase().includes(k)))||null},
