@@ -1,5 +1,15 @@
 import type { Config } from "tailwindcss";
 
+/** Colour that changes between day (light) and night (dark). Values live in app/globals.css. */
+const themed = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
+/**
+ * Text shades that must stay readable on both backgrounds. A class such as
+ * text-amber-300 is a dark amber by day and a light amber at night.
+ */
+const readable = (name: string) =>
+  Object.fromEntries([200, 300, 400, 600, 700].map((shade) => [shade, themed(`text-${name}`)]));
+
 const config: Config = {
   darkMode: "class",
   content: [
@@ -10,22 +20,58 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // WhatsApp-grounded palette
+        // Brand green: deep on white by day, bright on black at night
         emerald: {
-          DEFAULT: "#25D366",
-          deep: "#1FAE54",
-          dark: "#075E54",
-          glow: "#25D36633",
+          DEFAULT: themed("brand"),
+          50: "#f0fdf4",
+          100: "#dcfce7",
+          200: "#bbf7d0",
+          300: "#86efac",
+          400: "#4ade80",
+          500: "#16a34a",
+          600: "#15803d",
+          700: "#166534",
+          800: "#14532d",
+          900: "#0f3d22",
+          950: "#062413",
         },
-        tick: "#34B7F1", // read-receipt blue — the signature accent
+        // Neutral greys with a green tint
+        slate: {
+          50: "#f4f9f6",
+          100: "#eaf2ed",
+          200: "#dbe7e0",
+          300: "#c2d2c8",
+          400: "#93a79b",
+          500: "#64786c",
+          600: "#4a5c51",
+          700: "#34443b",
+          800: "#1f2d25",
+          900: "#0f1c15",
+          950: "#07100b",
+        },
+        tick: "#0d9488",
         ink: {
           DEFAULT: "#0A0F0D",
           soft: "#0E1512",
-          surface: "#111A16",
-          line: "#1E2A24",
         },
-        cream: "#F6F8F5",
+        page: themed("page"),
+        surface: themed("surface-rgb"),
+        line: "var(--line)",
       },
+      textColor: {
+        slate: {
+          200: themed("text-slate-strong"),
+          300: themed("text-slate-strong"),
+          400: themed("text-slate"),
+          500: themed("text-slate"),
+          600: themed("text-slate-strong"),
+        },
+        emerald: { DEFAULT: themed("text-emerald"), ...readable("emerald") },
+        amber: readable("amber"),
+        red: readable("red"),
+        sky: readable("sky"),
+      },
+      opacity: { 12: "0.12" },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
@@ -35,14 +81,14 @@ const config: Config = {
         "4xl": "2rem",
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(37,211,102,.18), 0 18px 60px -20px rgba(37,211,102,.45)",
-        card: "0 1px 0 0 rgba(255,255,255,.04) inset, 0 24px 60px -32px rgba(0,0,0,.6)",
+        glow: "0 0 0 1px rgb(var(--brand) / .18), 0 18px 60px -20px rgb(var(--brand) / .45)",
+        card: "0 1px 0 0 rgba(255,255,255,.04) inset, 0 24px 60px -32px rgb(var(--shadow) / .6)",
       },
       backgroundImage: {
         "grid-dark":
           "linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px)",
         "radial-glow":
-          "radial-gradient(60% 60% at 50% 0%, rgba(37,211,102,.18), transparent 70%)",
+          "radial-gradient(60% 60% at 50% 0%, rgb(var(--brand) / .16), transparent 70%)",
       },
       keyframes: {
         "fade-up": {

@@ -11,7 +11,7 @@ export default function SignupFlow() {
           <Reveal key={s.n} delay={i * 90}>
             <li className="card relative h-full p-5">
               <div className="flex items-center gap-3 lg:flex-col lg:items-start">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#2ee06f] to-[#075E54] font-display text-lg font-bold text-white shadow-glow">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-800 font-display text-lg font-bold text-white shadow-glow">
                   {s.n}
                 </span>
                 <h3 className="font-display text-[15px] font-semibold lg:mt-3">{s.title}</h3>

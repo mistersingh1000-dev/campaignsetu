@@ -108,7 +108,7 @@ export default function SocialChannelsHub() {
           <h2 className="text-xl font-bold">All-in-One Social &amp; Messaging Connections</h2>
           <p className="muted mt-1 text-sm">Connect Facebook, Instagram, Twitter (X), and WhatsApp from one place.</p>
         </div>
-        <Link href="/dashboard/social" className="rounded-xl bg-[#16a66a] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+        <Link href="/dashboard/social" className="rounded-xl bg-emerald px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
           Open Social Publisher →
         </Link>
       </div>
@@ -152,11 +152,11 @@ export default function SocialChannelsHub() {
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {card.key === "whatsapp" ? (
-                  <Link href="/dashboard/campaigns" className="rounded-xl border px-4 py-2 text-sm font-semibold hover:bg-white/5" style={{ borderColor: "var(--line)" }}>
+                  <Link href="/dashboard/campaigns" className="rounded-xl border px-4 py-2 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5" style={{ borderColor: "var(--line)" }}>
                     WhatsApp Broadcasts →
                   </Link>
                 ) : card.configured ? (
-                  <a href={card.connectHref} className="rounded-xl bg-[#16a66a] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+                  <a href={card.connectHref} className="rounded-xl bg-emerald px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
                     {card.items.length > 0 ? `Add / Reconnect ${card.title}` : `Connect ${card.title}`}
                   </a>
                 ) : (

@@ -11,7 +11,7 @@ export default function GooglePreview({ channel, input, logo }: { channel: Googl
   const phone = cleanPhone(input.phone);
   if (channel === "search") {
     return (
-      <figure className="mx-auto w-full max-w-sm rounded-xl border border-slate-200 bg-white p-4 text-slate-900">
+      <figure className="on-light mx-auto w-full max-w-sm rounded-xl border border-slate-200 bg-white p-4 text-slate-900">
         <p className="text-xs font-bold">Sponsored</p>
         <p className="mt-2 truncate text-sm text-slate-700">{host}</p>
         <p className="mt-1 break-words text-lg leading-snug text-[#1a0dab]">{input.headlines.slice(0, 3).join(" | ") || "Aapki headline yahan dikhegi"}</p>
@@ -22,7 +22,7 @@ export default function GooglePreview({ channel, input, logo }: { channel: Googl
     );
   }
   return (
-    <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-900">
+    <figure className="on-light mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-900">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {input.videoId ? <img src={`https://i.ytimg.com/vi/${input.videoId}/hqdefault.jpg`} alt={input.videoTitle || "Video"} className="block aspect-video w-full bg-slate-900 object-cover" /> : <div className="grid aspect-video place-items-center bg-slate-100 text-sm text-slate-500">Video yahan dikhegi</div>}
       <div className="flex gap-3 p-3">

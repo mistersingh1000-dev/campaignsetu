@@ -276,7 +276,7 @@ export default function AdminPanel() {
                   : { text: "Connected", cls: "text-emerald" };
 
               return (
-                <tr key={user.id} className="border-b border-line hover:bg-white/[0.03]">
+                <tr key={user.id} className="border-b border-line hover:bg-black/5 dark:hover:bg-white/[0.03]">
                   <td className="px-4 py-3 text-sm">{user.name || "—"}</td>
                   <td className="px-4 py-3 text-sm font-mono">{user.email}</td>
                   <td className="px-4 py-3 text-sm">

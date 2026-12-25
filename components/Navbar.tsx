@@ -30,7 +30,7 @@ export default function Navbar() {
       >
         <nav className="container-px flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#2ee06f] to-[#075E54] text-ink shadow-glow">
+            <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 text-ink shadow-glow">
               <Icon.inbox className="h-5 w-5 text-white" />
             </span>
             <span className="font-display text-[15px] font-bold leading-tight">

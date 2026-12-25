@@ -31,7 +31,7 @@ function LoginInner() {
   return (
     <div className="w-full max-w-md">
       <div className="mb-6 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[#2ee06f] to-[#075E54] shadow-glow">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-800 shadow-glow">
           <Icon.whatsapp className="h-6 w-6 text-white" />
         </span>
         <h1 className="mt-4 font-display text-2xl font-bold">Welcome back</h1>
@@ -62,9 +62,9 @@ function LoginInner() {
         )}
 
         <div className="flex items-center gap-3 py-1">
-          <span className="h-px flex-1 bg-white/10" />
+          <span className="h-px flex-1 bg-black/10 dark:bg-white/10" />
           <span className="muted text-xs">New customer?</span>
-          <span className="h-px flex-1 bg-white/10" />
+          <span className="h-px flex-1 bg-black/10 dark:bg-white/10" />
         </div>
 
         <Link href="/signup" className="btn-ghost block w-full text-center">

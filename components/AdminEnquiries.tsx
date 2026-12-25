@@ -80,7 +80,7 @@ export default function AdminEnquiries() {
                       className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-medium ${
                         r.status === "new"
                           ? "bg-emerald/20 text-emerald"
-                          : "bg-white/10 muted"
+                          : "bg-black/10 dark:bg-white/10 muted"
                       }`}
                     >
                       {r.status}

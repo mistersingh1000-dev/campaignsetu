@@ -77,7 +77,7 @@ export default function AnalyticsDashboard() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Conversations" value={a.totalConversations} icon="inbox" accent="bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300" foot={`${perConversation} messages per conversation`} />
         <Stat label="Contacts" value={a.totalContacts} icon="link" accent="bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-300" />
-        <Stat label="Messages" value={a.totalMessages} icon="doubleTick" accent="bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-300" />
+        <Stat label="Messages" value={a.totalMessages} icon="doubleTick" accent="bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-300" />
         <Stat
           label="Unread conversations"
           value={<span className={a.unreadConversations > 0 ? "text-amber-600 dark:text-amber-300" : ""}>{a.unreadConversations}</span>}

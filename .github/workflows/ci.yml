@@ -98,5 +98,8 @@ jobs:
       - name: Test CRM billing, quotas and support tickets
         run: node --test tests/crm-subscriptions.test.cjs tests/admin-plan-grants.test.cjs
 
+      - name: Test day and night theme
+        run: node --test tests/theme.test.cjs
+
       - name: Build
         run: npm run build

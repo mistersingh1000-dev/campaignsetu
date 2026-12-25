@@ -207,7 +207,7 @@ function AudienceStep({ input, edit, info }: StepProps) {
             <li key={l.type + l.key} className="flex items-center gap-3 rounded-xl border border-slate-300 py-2 pl-4 pr-2 dark:border-white/20">
               <span className="min-w-0 flex-1 truncate font-medium">{l.name}</span>
               {l.type === "city" && (
-                <select aria-label={`${l.name} ke aas paas kitne km`} className="min-h-[44px] rounded-lg border border-slate-300 bg-transparent px-2 text-base dark:border-white/20 dark:bg-[#0d1424]" value={l.radiusKm} onChange={(e) => edit({ locations: input.locations.map((x) => (x === l ? { ...x, radiusKm: Number(e.target.value) } : x)) })}>
+                <select aria-label={`${l.name} ke aas paas kitne km`} className="min-h-[44px] rounded-lg border border-slate-300 bg-transparent px-2 text-base dark:border-white/20 dark:bg-surface" value={l.radiusKm} onChange={(e) => edit({ locations: input.locations.map((x) => (x === l ? { ...x, radiusKm: Number(e.target.value) } : x)) })}>
                   {[17, 25, 40, 60, 80].filter((km) => !restricted || km >= 25).map((km) => <option key={km} value={km}>+{km} km</option>)}
                 </select>
               )}
@@ -458,7 +458,7 @@ export default function AdWizard({ id }: { id: string }) {
           {adSteps.map((s) => (
             <li key={s.id}>
               <button type="button" aria-label={`${s.label}${stepDone(s.id) ? ", pura" : ""}`} aria-current={s.id === step ? "step" : undefined} onClick={() => go(s.id)} className="flex min-h-[44px] w-full flex-col justify-center">
-                <span className={`block h-2 w-full rounded-full ${stepDone(s.id) ? "bg-emerald-600" : "bg-slate-300 dark:bg-white/20"} ${s.id === step ? "ring-2 ring-emerald-600 ring-offset-2 dark:ring-offset-[#070b14]" : ""}`} />
+                <span className={`block h-2 w-full rounded-full ${stepDone(s.id) ? "bg-emerald-600" : "bg-slate-300 dark:bg-white/20"} ${s.id === step ? "ring-2 ring-emerald-600 ring-offset-2 dark:ring-offset-page" : ""}`} />
               </button>
             </li>
           ))}
@@ -515,7 +515,7 @@ export default function AdWizard({ id }: { id: string }) {
         <div className="mt-6"><h2 className="mb-2 font-semibold">Is step me baaki</h2><CheckList checks={here} /></div>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-[#0d1424]">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-surface">
         <div className="mx-auto flex max-w-2xl gap-3 px-4 py-3">
           {index > 0 && <button type="button" className={ghostButton} onClick={() => go(adSteps[index - 1].id)}>Peeche</button>}
           {step === "review"

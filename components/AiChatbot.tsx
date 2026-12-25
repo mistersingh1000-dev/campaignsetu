@@ -46,7 +46,7 @@ export default function AiChatbot() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[28px] bg-gradient-to-r from-[#0d9f67] to-[#10b981] p-7 text-white shadow-xl">
+      <div className="rounded-[28px] bg-gradient-to-r from-emerald-700 to-emerald-600 p-7 text-white shadow-xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">AI Chatbot</p>
         <h1 className="mt-2 text-3xl font-bold">Har message ka AI se jawab</h1>
         <p className="mt-2 max-w-3xl text-white/85">Jab koi keyword rule match nahi hota, AI aapke business ki jaankari padh kar WhatsApp, Messenger aur Instagram par khud jawab deta hai. Keyword rules pehle chalte hain.</p>

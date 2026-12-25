@@ -87,7 +87,7 @@ export default function AdminUsage() {
           <section className="grid gap-3 sm:grid-cols-3">
             <p className="rounded-xl bg-slate-500/10 p-4"><strong className="text-xl">{money(data.totals.metaCost)}</strong><span className="block text-sm">Meta cost</span></p>
             <p className="rounded-xl bg-emerald/10 p-4"><strong className="text-xl">{money(data.totals.customerCharge)}</strong><span className="block text-sm">Charge to customers</span></p>
-            <p className="rounded-xl bg-indigo-500/10 p-4"><strong className="text-xl">{money(data.totals.margin)}</strong><span className="block text-sm">Your margin</span></p>
+            <p className="rounded-xl bg-emerald-500/10 p-4"><strong className="text-xl">{money(data.totals.margin)}</strong><span className="block text-sm">Your margin</span></p>
           </section>
 
           <section className="overflow-x-auto rounded-2xl border p-5 dark:border-white/15">

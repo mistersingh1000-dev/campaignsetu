@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeroChat from "@/components/HeroChat";
 import FeaturesGrid from "@/components/FeaturesGrid";
+import ServicesGrid from "@/components/ServicesGrid";
 import SignupFlow from "@/components/SignupFlow";
 import PricingCards from "@/components/PricingCards";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -32,17 +33,17 @@ export default function HomePage() {
             <Reveal>
               <span className="eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
-                All-in-One Business Growth & Social Automation
+                All-in-One Digital Growth Platform
               </span>
             </Reveal>
             <Reveal delay={80}>
               <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                All-in-One Integration: <span className="gradient-text">Meta WhatsApp API, CRM &amp; Social Media</span>
+                Grow your whole business <span className="gradient-text">from one place</span>
               </h1>
             </Reveal>
             <Reveal delay={160}>
               <p className="muted mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
-                Connect Facebook, Instagram, Twitter (X), and Meta-approved WhatsApp Business API in one place. Manage your complete CRM setup, automate customer conversations, and publish social posts across all channels from a single dashboard.
+                WhatsApp API, CRM, Facebook and Instagram ads, Google Maps listing, social media posting and Android app building work together in a single dashboard. Google and YouTube ads, websites and prompt engineering are being added to it.
               </p>
             </Reveal>
             <Reveal delay={240}>
@@ -85,6 +86,17 @@ export default function HomePage() {
             <span>Conversation inbox</span>
             <span>Account analytics</span>
           </div>
+        </div>
+      </section>
+
+      <section id="services" className="container-px py-16">
+        <SectionHeading
+          eyebrow="All-in-one services"
+          title={<>Everything your business needs, <span className="gradient-text">in one dashboard</span></>}
+          subtitle="Ads, listings, social media, websites, apps and customer messages. Services marked Coming soon are still being built."
+        />
+        <div className="mt-12">
+          <ServicesGrid />
         </div>
       </section>
 

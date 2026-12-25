@@ -7,21 +7,21 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-200 py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto bg-slate-900/80 border border-slate-800 rounded-2xl p-8 sm:p-12 shadow-xl">
-        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+    <main className="min-h-screen py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto bg-surface border border-line rounded-2xl p-8 sm:p-12 shadow-xl">
+        <h1 className="text-3xl sm:text-4xl font-bold mb-2">
           Privacy Policy
         </h1>
-        <p className="text-sm text-slate-400 mb-8">
+        <p className="text-sm muted mb-8">
           Effective Date: November 18, 2026 | Platform: Las Media Agency (lasmediaagency.online)
         </p>
 
-        <div className="space-y-6 text-slate-300 leading-relaxed">
+        <div className="space-y-6 muted leading-relaxed">
           <section>
-            <h2 className="text-xl font-semibold text-white mb-2">1. Introduction</h2>
+            <h2 className="text-xl font-semibold mb-2">1. Introduction</h2>
             <p>
               Las Media Agency (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the CRM platform accessible at{' '}
-              <a href="https://lasmediaagency.online" className="text-cyan-400 underline">
+              <a href="https://lasmediaagency.online" className="text-emerald underline">
                 https://lasmediaagency.online
               </a>
               . This Privacy Policy explains how we collect, use, store, and protect your information when you use our website, CRM services, and Meta API integrations.
@@ -29,13 +29,13 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-white mb-2">
+            <h2 className="text-xl font-semibold mb-2">
               2. Meta Platform &amp; WhatsApp Business Data Usage
             </h2>
             <p>
               When you connect your Facebook Page, Instagram Business Account, or WhatsApp Business Account (WABA) by entering your own Meta app credentials (manual API connect) or through Facebook login, we access and process only the data strictly required to operate your CRM features:
             </p>
-            <ul className="list-disc pl-6 mt-2 space-y-1 text-slate-300">
+            <ul className="list-disc pl-6 mt-2 space-y-1">
               <li>Business Portfolio IDs, Page IDs, Instagram Business IDs, and WhatsApp Business Account IDs.</li>
               <li>Connected business phone numbers and approved WhatsApp message templates.</li>
               <li>Page and user access tokens required to publish scheduled posts, retrieve Facebook Lead Ads, and send or receive WhatsApp customer messages.</li>
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-white mb-2">3. How We Use Your Information</h2>
+            <h2 className="text-xl font-semibold mb-2">3. How We Use Your Information</h2>
             <ul className="list-disc pl-6 space-y-1">
               <li>To enable automated WhatsApp notifications, template messaging, and unified inbox support.</li>
               <li>To cross-publish and schedule content across your authorized Facebook Pages and Instagram Business accounts.</li>
@@ -56,14 +56,14 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-white mb-2">4. Data Security &amp; Retention</h2>
+            <h2 className="text-xl font-semibold mb-2">4. Data Security &amp; Retention</h2>
             <p>
               All access tokens, credentials, and customer records are encrypted in transit (HTTPS/TLS) and stored securely. We retain your business data only for as long as your Las Media Agency account remains active or as needed to provide our services.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-white mb-2">
+            <h2 className="text-xl font-semibold mb-2">
               5. User Data Deletion Instructions
             </h2>
             <p>
@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
               <li>Removing the app you connected with <strong>Las Media Agency</strong> from your Facebook Account Settings under <em>Settings &amp; Privacy &gt; Settings &gt; Business Integrations</em>.</li>
               <li>
                 Emailing us at{' '}
-                <a href="mailto:support@lasmediaagency.online" className="text-cyan-400 underline">
+                <a href="mailto:support@lasmediaagency.online" className="text-emerald underline">
                   support@lasmediaagency.online
                 </a>{' '}
                 with the subject line <strong>&ldquo;Data Deletion Request&rdquo;</strong>. All associated tokens and records will be permanently deleted within 48 hours.
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-white mb-2">6. Contact Us</h2>
+            <h2 className="text-xl font-semibold mb-2">6. Contact Us</h2>
             <p>
               If you have any questions about this Privacy Policy or our data practices, contact us at:
               <br />
@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
               Ludhiana, Punjab, India
               <br />
               Email:{' '}
-              <a href="mailto:support@lasmediaagency.online" className="text-cyan-400 underline">
+              <a href="mailto:support@lasmediaagency.online" className="text-emerald underline">
                 support@lasmediaagency.online
               </a>
             </p>
