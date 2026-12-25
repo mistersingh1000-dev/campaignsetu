@@ -32,7 +32,7 @@ export default function ChannelsPage() {
 
         <div className="rounded-3xl border p-6" style={{ borderColor: "var(--line)" }}>
           <p className="text-lg font-bold">Setup kaise karein</p>
-          <p className="muted mt-1 text-sm">6 parts, lagbhag 20-30 minute. Har click guide me likha hai.</p>
+          <p className="muted mt-1 text-sm">{guideParts.length} parts, lagbhag 20-30 minute. Har click guide me likha hai.</p>
           <ol className="mt-4 space-y-2 text-sm">
             {guideParts.map((p) => (
               <li key={p.id}><Link href={`/api-setup#${p.id}`} className="hover:text-emerald hover:underline">{p.title}</Link></li>

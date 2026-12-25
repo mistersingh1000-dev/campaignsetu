@@ -15,6 +15,7 @@ import {
 import { runInboundAutomations } from "@/lib/automation-engine";
 import { whatsappMessageAlreadyProcessed } from "@/lib/webhook-idempotency";
 import { saveWhatsAppLead } from "@/lib/crm-db";
+import { sendLeadAlert } from "@/lib/lead-alerts";
 import { recordMessageUsage } from "@/lib/message-usage";
 
 import { digestCoexistenceChange } from "@/lib/coexistence-sync";
@@ -191,6 +192,8 @@ export async function POST(req: Request) {
             // A CRM quota/expiry error must not block the customer inbox.
             await saveWhatsAppLead(db,userId,{name:profileName,phone:from,firstMessage:text})
               .catch(e=>console.warn("WhatsApp CRM capture skipped:", e?.code||e?.message||"unavailable"));
+            // Only the first message of a new customer alerts the owner; the rest is in the Inbox.
+            if (!existing.exists) await sendLeadAlert(db, userId, `whatsapp:${from}`, { source: "WhatsApp message", name: profileName || "WhatsApp customer", phone: from, details: text });
             // Automation failures must not make Meta retry the whole webhook;
             // log them and keep the inbound message safely stored.
             await runInboundAutomations({

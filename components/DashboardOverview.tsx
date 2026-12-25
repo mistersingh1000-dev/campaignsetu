@@ -101,6 +101,7 @@ export default function DashboardOverview() {
     { label: "Connect WhatsApp number", done: Boolean(a?.connectedToWhatsApp), href: "/dashboard/channels" },
     { label: "Add or import contacts", done: (a?.totalContacts || 0) > 0, href: "/dashboard/contacts" },
     { label: "Capture your first lead", done: leads.length > 0, href: "/dashboard/lead-crm" },
+    { label: "Create a Facebook or Instagram ad", done: false, href: "/dashboard/ad-maker" },
     { label: "Set up a chatbot rule", done: false, href: "/dashboard/automations" },
   ];
   const doneCount = checklist.filter((c) => c.done).length;

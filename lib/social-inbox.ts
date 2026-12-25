@@ -6,6 +6,7 @@ import { listEnabledAutomationRules, markAutomationRun } from "@/lib/automation-
 import { matchAutomationRule } from "@/lib/automation-engine";
 import { accessState } from "@/lib/entitlements";
 import { assessLeadForm } from "@/lib/lead-qualification";
+import { sendLeadAlert } from "@/lib/lead-alerts";
 
 /**
  * Facebook Messenger and Instagram Direct messages into the CRM.
@@ -147,7 +148,9 @@ export async function handleSocialMessage(
       undefined,
       undefined,
       { channel: m.channel, senderId: m.senderId }
-    ); } catch (e: any) {
+    );
+      await sendLeadAlert(db, owner.userId, `${m.channel}:${m.senderId}`, { source: m.channel === "instagram" ? "Instagram message" : "Messenger message", name, details: m.text });
+    } catch (e: any) {
       // CRM plan expired or lead limit reached: nothing is stored or sent.
       if (e?.name === "CrmPlanError") return { stored: false, replied: false, blocked: e.code || "crm_plan" };
       throw e;

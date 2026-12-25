@@ -58,7 +58,7 @@ test('signed history webhook stores messages without inbound automation; unknown
  '@/lib/db':{getDb:()=>db},'@/lib/chat-db':{},'@/lib/marketing-db':{},'@/lib/message-usage':{recordMessageUsage:async()=>false},
  '@/lib/automation-engine':{runInboundAutomations:async()=>{automationCalls++;}},
  '@/lib/crm-db':{saveWhatsAppLead:async()=>{throw Error('Unexpected CRM capture during history import');}},
- '@/lib/webhook-idempotency':{},'@/lib/coexistence-sync':api,'@/lib/credential-crypto':require('./test-helpers.cjs').load('lib/credential-crypto.ts'),'@/lib/manual-connect':require('./test-helpers.cjs').load('lib/manual-connect.ts')});
+ '@/lib/lead-alerts':{},'@/lib/webhook-idempotency':{},'@/lib/coexistence-sync':api,'@/lib/credential-crypto':require('./test-helpers.cjs').load('lib/credential-crypto.ts'),'@/lib/manual-connect':require('./test-helpers.cjs').load('lib/manual-connect.ts')});
  const payload={entry:[{id:'123',changes:[{field:'history',value:{metadata:{phone_number_id:'456',display_phone_number:msg.from},history:[{threads:[{id:msg.to,messages:[msg]}]}]}}]}]};
  const request=(body,valid=true)=>{const raw=JSON.stringify(body);return new Request('https://example.com/api/webhooks/whatsapp',{method:'POST',body:raw,headers:{'x-hub-signature-256':valid?'sha256='+crypto.createHmac('sha256',process.env.META_APP_SECRET).update(raw).digest('hex'):'sha256=bad'}});};
  assert.equal((await route.POST(request(payload,false))).status,401);

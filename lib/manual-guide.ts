@@ -214,6 +214,42 @@ export const guideParts: GuidePart[] = [
       },
     ],
   },
+  {
+    id: "ads",
+    title: "Part 7: Ad account jodein (phone se ad banane ke liye)",
+    intro: "Facebook aur Instagram ads chalane hain tabhi ye part karein. Ek baar jodne ke baad ad phone se ban jaata hai.",
+    steps: [
+      {
+        title: "System user ko ad account dein",
+        link: { label: "business.facebook.com/settings/system-users", href: "https://business.facebook.com/settings/system-users" },
+        points: [
+          "Part 3 wala system user kholein → \"Assign assets\".",
+          "\"Ad accounts\" me apna ad account chunein aur \"Full control\" (Manage ad account) on karein.",
+          "\"Pages\" me apna Page bhi \"Full control\" ke saath diya hona chahiye.",
+          "App dashboard me \"Marketing API\" use case / product juda hona chahiye. Na ho to \"Add use case\" se jodein.",
+        ],
+      },
+      {
+        title: "Ads permission wala token banayein",
+        points: [
+          "Wahin \"Generate token\" dabayein, app chunein, expiration \"Never\".",
+          "Part 3 wali saari permissions ke saath ye bhi tick karein: ads_management, ads_read, pages_manage_ads.",
+          "Naya token copy karein. Purana token bhi chalta rahega.",
+        ],
+        copy: "Ads wala token",
+      },
+      {
+        title: "Ad account ID copy karke connect karein",
+        link: { label: "lasmediaagency.online/dashboard/ad-maker", href: "/dashboard/ad-maker" },
+        points: [
+          "Meta Ads Manager kholein. Upar account ke naam ke saath bracket me lamba number likha hota hai, wahi ad account ID hai.",
+          "Ads Manager → Billing me payment method (card, UPI ya balance) jodein.",
+          "Dashboard me \"Ad Maker\" → \"Meta ad account\" me ID aur token paste karein → \"Ad account connect karein\".",
+          "WhatsApp wale ad ke liye: Facebook Page → Settings → Linked accounts → WhatsApp me apna number jodein.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const guideFaq = [
