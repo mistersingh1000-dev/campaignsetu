@@ -70,7 +70,7 @@ export default function WebsiteChatWidget() {
     <div className="fixed bottom-5 right-5 z-[60]">
       {open && <section className="mb-3 flex h-[min(520px,75vh)] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-[var(--surface)] shadow-2xl">
         <header className="flex items-center justify-between bg-emerald p-4 text-black">
-          <div><p className="font-semibold">CampaignSetu Support</p><p className="text-xs opacity-75">Send us a message</p></div>
+          <div><p className="font-semibold">Las Media Agency Support</p><p className="text-xs opacity-75">Send us a message</p></div>
           <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full px-2 py-1 text-xl">×</button>
         </header>
         <div className="flex-1 space-y-3 overflow-y-auto p-3">

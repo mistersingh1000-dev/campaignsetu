@@ -13,6 +13,7 @@ export async function GET(req: Request) {
   if (!visitorId) return NextResponse.json({ error: "bad_request" }, { status: 400 });
   const db = getDb();
   if (!db) return NextResponse.json({ error: "unavailable" }, { status: 503 });
+  // Stored chats are keyed with this prefix; changing it would orphan them.
   const id = `campaignsetu_${visitorId}`;
   const session = await db.collection("website_chat_sessions").doc(id).get();
   if (!session.exists) return NextResponse.json({ messages: [] });

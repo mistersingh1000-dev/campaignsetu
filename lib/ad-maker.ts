@@ -7,6 +7,7 @@
  */
 
 export type AdGoal = "whatsapp" | "leads" | "engagement";
+export type AdPlatform = "facebook" | "instagram";
 export type AdGender = "all" | "male" | "female";
 export type AdSpecial = "none" | "credit" | "employment" | "housing" | "political";
 export type AdStep = "goal" | "page" | "creative" | "audience" | "budget" | "review";
@@ -16,6 +17,8 @@ export type AdLocation = { key: string; name: string; type: "city" | "region" | 
 
 export type AdDraftInput = {
   goal: AdGoal | "";
+  /** Where the ad runs. Drafts saved before this question existed have no value. */
+  platforms: AdPlatform[];
   pageId: string;
   whatsappConfirmed: boolean;
   text: string;
@@ -80,7 +83,7 @@ export const MAX_DAYS = 90;
 export const MAX_DAILY = 100000;
 
 export const emptyDraft: AdDraftInput = {
-  goal: "", pageId: "", whatsappConfirmed: false, text: "", headline: "", imageWidth: 0, imageHeight: 0,
+  goal: "", platforms: [], pageId: "", whatsappConfirmed: false, text: "", headline: "", imageWidth: 0, imageHeight: 0,
   locations: [], ageMin: 18, ageMax: 65, gender: "all", special: "", dailyBudget: 0, days: 7,
   privacyUrl: "", askEmail: false, askCity: true, question: "",
 };
@@ -117,6 +120,7 @@ export function cleanAdDraft(input: any): AdDraftInput {
   }
   return {
     goal: pick<AdGoal | "">(d.goal, ["", "whatsapp", "leads", "engagement"], ""),
+    platforms: (["facebook", "instagram"] as const).filter((p) => Array.isArray(d.platforms) && d.platforms.includes(p)),
     pageId: /^\d{5,30}$/.test(String(d.pageId || "")) ? String(d.pageId) : "",
     whatsappConfirmed: d.whatsappConfirmed === true,
     text: String(d.text || "").slice(0, TEXT_MAX),
@@ -160,6 +164,7 @@ export function adChecks(d: AdDraftInput, c: AdConnection): AdCheck[] {
   const missing = c.missingPermissions || [];
   const checks: AdCheck[] = [
     { id: "goal", step: "goal", must: true, ok: Boolean(d.goal), label: "Ad ka maksad chuna", help: "WhatsApp message, lead form ya engagement me se ek chunein." },
+    { id: "platforms", step: "goal", must: true, ok: Boolean(d.platforms?.length), label: "Facebook ya Instagram chuna", help: "Ad kahan chalana hai: Facebook, Instagram ya dono." },
     { id: "account", step: "page", must: true, ok: c.connected && c.tokenValid !== false, label: "Meta ad account connected", help: c.connected ? "Meta token ab kaam nahi kar raha. Naya token daal kar dobara connect karein." : "Upar \"Connections\" me ad account connect karein." },
     { id: "page", step: "page", must: true, ok: Boolean(page), label: "Facebook Page chuna", help: "Jis Page ke naam se ad chalega use chunein." },
   ];
@@ -168,6 +173,12 @@ export function adChecks(d: AdDraftInput, c: AdConnection): AdCheck[] {
       { id: "account_active", step: "page", must: true, ok: c.accountStatus === 1, label: "Ad account active hai", help: "Meta ne ad account rok rakha hai (disabled ya payment baaki). Ads Manager me account status dekhein." },
       { id: "permissions", step: "page", must: true, ok: missing.length === 0, label: "Token me ads ki permission hai", help: `Token me ye permission nahi hai: ${missing.join(", ")}. Naya token banate waqt inhe tick karein.` },
     );
+  }
+  if (page && d.platforms?.includes("instagram")) {
+    checks.push({
+      id: "instagram", step: "page", must: true, ok: Boolean(page.instagramId), label: "Instagram account Page se juda hai",
+      help: "Facebook Page → Settings → Linked accounts → Instagram me account jodein, ya pehle step me sirf Facebook chunein.",
+    });
   }
   if (d.goal === "whatsapp" && page) {
     checks.push({

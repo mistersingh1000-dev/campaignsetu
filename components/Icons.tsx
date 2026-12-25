@@ -69,6 +69,9 @@ export const Icon = {
   play: (p: IconProps) => (
     <svg {...base(p)}><rect x="3" y="5" width="18" height="14" rx="4" /><path d="m10 9 5 3-5 3V9z" /></svg>
   ),
+  pin: (p: IconProps) => (
+    <svg {...base(p)}><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+  ),
   menu: (p: IconProps) => (
     <svg {...base(p)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
   ),

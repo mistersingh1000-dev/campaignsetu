@@ -1,7 +1,6 @@
 export const site = {
-  name: "CampaignSetu",
-  shortName: "CampaignSetu",
-  agencyName: "Las Media and Ads",
+  name: "Las Media Agency",
+  shortName: "LAS",
   domain:
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://lasmediaagency.online",
@@ -11,7 +10,7 @@ export const site = {
   email: "codecraftm@gmail.com",
   phone: "+91 70097 32517",
   whatsapp: "917009732517",
-  whatsappMessage: "Hi, I am interested in the CampaignSetu platform.",
+  whatsappMessage: "Hi, I am interested in the Las Media Agency platform.",
 
   // Owner-selected manual UPI payments, activated only after administrator verification.
   upiId: "9501216365@mbk",
@@ -104,7 +103,7 @@ export const signupSteps = [
   {
     n: 1,
     title: "Create your account",
-    desc: "Register for CampaignSetu and start the 7-day platform trial.",
+    desc: "Register for Las Media Agency and start the 7-day platform trial.",
   },
   {
     n: 2,
@@ -147,7 +146,7 @@ export const faqs = [
   },
   {
     q: "Can I send bulk or marketing messages?",
-    a: "Business-initiated messaging must follow Meta's current opt-in, template, category and policy requirements. CampaignSetu automatically excludes contacts without recorded marketing opt-in and contacts marked Do Not Message from campaigns.",
+    a: "Business-initiated messaging must follow Meta's current opt-in, template, category and policy requirements. Las Media Agency automatically excludes contacts without recorded marketing opt-in and contacts marked Do Not Message from campaigns.",
   },
   {
     q: "How does the chatbot work?",
@@ -155,7 +154,7 @@ export const faqs = [
   },
   {
     q: "Are Meta messaging charges included in the platform price?",
-    a: "No. The prices shown are for CampaignSetu platform access. WhatsApp Business Platform usage charges billed by Meta are separate and depend on the customer's own account activity and Meta's current pricing.",
+    a: "No. The prices shown are for Las Media Agency platform access. WhatsApp Business Platform usage charges billed by Meta are separate and depend on the customer's own account activity and Meta's current pricing.",
   },
   {
     q: "How are subscriptions activated?",
