@@ -121,7 +121,7 @@ export function activationEmail(o: {
       <p style="margin:0 0 12px;line-height:1.6">
         Your payment is confirmed and your <b>${escapeHtml(o.planName)}</b> plan is now active.
       </p>
-      <p style="margin:0 0 16px;line-height:1.6">Valid until <b>${until}</b>.</p>
+      ${o.validUntil ? `<p style="margin:0 0 16px;line-height:1.6">Valid until <b>${until}</b>.</p>` : `<p style="margin:0 0 16px;line-height:1.6">Your AI credits are added to your account and never expire.</p>`}
       <p style="margin:0;line-height:1.6">Thanks for choosing us.</p>`),
   };
 }

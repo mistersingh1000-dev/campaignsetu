@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { COOKIE_NAME, verifySession } from "@/lib/auth";
 import { findUser, getDb } from "@/lib/db";
 import { purchasablePlans as plans, planMonths } from "@/lib/billing-catalog";
+import { creditPack } from "@/lib/ai-credit-packs";
 import { crmPurchaseAllowed } from "@/lib/crm-plans";
 import { consumeRateLimit } from "@/lib/rate-limit";
 import {
@@ -82,7 +83,8 @@ export async function POST(req: Request) {
   const { planId } = await req.json().catch(() => ({}));
   const plan = plans.find((p) => p.id === String(planId || ""));
   const months = plan ? planMonths(plan.id) : 0;
-  if (!plan || !months) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
+  // AI credit packs are one-time top-ups, not time-based plans.
+  if (!plan || (!months && !creditPack(plan.id))) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
 
   try { crmPurchaseAllowed(ctx.user, plan.id); } catch(e:any) { return NextResponse.json({error:e.message},{status:409}); }
 

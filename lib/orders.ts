@@ -1,5 +1,6 @@
 // Manual UPI orders: customer pays by QR, admin approves in the dashboard.
 import { crmActivation, crmOffer } from "./crm-plans";
+import { creditPack } from "./ai-credit-packs";
 import type { Firestore } from "firebase-admin/firestore";
 
 export type OrderStatus = "pending" | "approved" | "rejected";
@@ -134,6 +135,20 @@ export async function approveOrderAndExtend(
 
     const user = userSnap.data() as any;
     const now = new Date();
+
+    // AI credit pack: add credits; the subscription is unchanged.
+    const pack = creditPack(order.planId);
+    if (pack) {
+      const owner = String(order.userId).trim().toLowerCase();
+      const walletRef = db.collection("ai_credit_wallets").doc(owner);
+      const balance = Number((await tx.get(walletRef)).data()?.balance || 0) + pack.credits;
+      const decidedAt = now.toISOString();
+      tx.set(walletRef, { userId: owner, balance, updatedAt: decidedAt }, { merge: true });
+      tx.set(db.collection("ai_credit_ledger").doc(`order_${id}`), { userId: owner, amount: pack.credits, reason: `Purchased ${pack.name} (UPI)`, balanceAfter: balance, createdAt: decidedAt });
+      tx.update(orderRef, { status: "approved", decidedAt, decidedBy });
+      return { order: { ...order, status: "approved", decidedAt, decidedBy }, validUntil: "" };
+    }
+
     const crm = crmOffer(order.planId) ? crmActivation(user, order.planId, now) : null;
     const currentExpiry = new Date(user?.trial_ends_at || 0);
     const base = currentExpiry > now ? currentExpiry : now;
