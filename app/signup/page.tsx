@@ -48,7 +48,7 @@ function SignupForm() {
       <div>
         <span className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-emerald" /> 7-day free trial</span>
         <h1 className="mt-5 font-display text-4xl font-bold leading-tight sm:text-5xl">
-          Grow with <span className="gradient-text">CampaignSetu CRM</span> — free for 7 days
+          Grow with <span className="gradient-text">Las Media Agency CRM</span> — free for 7 days
         </h1>
         <p className="muted mt-5 max-w-md text-base leading-relaxed">
           Create your account and explore all available Pro CRM features within Pro limits for 7 days. No payment or card required; no automatic charge. Facebook and WhatsApp integrations depend on Meta approval and eligibility.

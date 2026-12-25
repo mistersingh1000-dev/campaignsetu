@@ -4,13 +4,13 @@ import { COOKIE_NAME, verifySession } from "@/lib/auth";
 export async function middleware(req: NextRequest) {
   const hostname = req.headers.get("host")?.split(":")[0]?.toLowerCase() ?? "";
 
-  // Show the migration notice on the old CampaignSetu Vercel domain and
+  // Show the migration notice on the old Las Media Agency Vercel domain and
   // its project-scoped Vercel aliases, without affecting lasmediaagency.online.
-  const isLegacyCampaignSetuHost =
+  const isLegacyHost =
     hostname === "campaignsetu.vercel.app" ||
     (hostname.startsWith("campaignsetu-") && hostname.endsWith(".vercel.app"));
 
-  if (isLegacyCampaignSetuHost) {
+  if (isLegacyHost) {
     const url = req.nextUrl.clone();
     url.pathname = "/moved";
     url.search = "";
@@ -56,7 +56,7 @@ export async function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-// Run on public page routes too, so legacy CampaignSetu URLs cannot expose
+// Run on public page routes too, so legacy Las Media Agency URLs cannot expose
 // the old public website. Keep APIs out of the catch-all so webhooks/login work.
 export const config = {
   matcher: [
