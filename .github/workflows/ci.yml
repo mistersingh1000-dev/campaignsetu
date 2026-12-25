@@ -80,6 +80,9 @@ jobs:
       - name: Test social posting, scheduling and bulk upload
         run: node --test tests/social-publisher.test.cjs
 
+      - name: Test Google and YouTube Ad Maker
+        run: node --test tests/google-ads.test.cjs
+
       - name: Test Google Maps listing checks and storage
         run: node --test tests/maps-listing.test.cjs
 

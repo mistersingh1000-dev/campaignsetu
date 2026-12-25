@@ -52,6 +52,8 @@ const groups: Group[] = [
     title: "Growth",
     items: [
       { label: "Ad Maker", href: "/dashboard/ad-maker", icon: "facebook" },
+      { label: "Google Ads", href: "/dashboard/google-ads", icon: "search" },
+      { label: "YouTube Ads", href: "/dashboard/youtube-ads", icon: "play" },
       { label: "Google Maps", href: "/dashboard/google-maps", icon: "pin" },
       { label: "Social Media Manager", href: "/dashboard/social", icon: "send" },
       { label: "Media Library", href: "/dashboard/media", icon: "report" },
@@ -312,7 +314,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       </div>
 
       {/* The ad steps, listing steps and post screens keep their own buttons at the bottom of the screen. */}
-      {!/^\/dashboard\/(ad-maker|google-maps|social)\/./.test(pathname) && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-[#0d1424]/95">
+      {!/^\/dashboard\/(ad-maker|google-ads|youtube-ads|google-maps|social)\/./.test(pathname) && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-[#0d1424]/95">
         <span className="px-2 text-slate-500">Design:</span>
         {(["1", "2"] as const).map((v) => (
           <button
