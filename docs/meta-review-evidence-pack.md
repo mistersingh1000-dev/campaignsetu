@@ -1,11 +1,11 @@
-# CampaignSetu Meta review evidence pack
+# Las Media Agency Meta review evidence pack
 
 Prepared 2026-11-01. This is a preparation record, not a completed screencast or an approval claim. Production code baseline: f001ae283472883ac39d7100fc79bd546022d618.
 
 ## Review state verified in the Meta dashboard
 
-- App: CampaignSetu, 28981912631492578. Review draft: 28981929714824203.
-- Business portfolio: Ludhiana ad service, 27709918332000578. Business verification is for CODE CRAFT MARKETING and remains In review. Do not substitute CampaignSetu as a registered legal company.
+- App: 28981912631492578 (display name in Meta is CampaignSetu until renamed in App Settings; the site brand is Las Media Agency). Review draft: 28981929714824203.
+- Business portfolio: Ludhiana ad service, 27709918332000578. Business verification is for CODE CRAFT MARKETING and remains In review. Do not substitute Las Media Agency as a registered legal company.
 - Data controller confirmed by the owner and saved in the draft: Manpreet Singh, India.
 - Owner confirms no national-security disclosure during the preceding 12 months and no written public-authority request process. Keep No and None of the above; do not claim an unimplemented policy.
 - Both WhatsApp permission descriptions are saved. Messaging and management API-test requirements display Completed; this is not proof of live delivery.
@@ -41,7 +41,7 @@ The Meta Data handling and Reviewer instructions sections both passed validation
 1. Use an isolated customer workspace and authorized test Page; hide passwords, cookies, tokens and unrelated business assets.
 2. Show Lead CRM and its Facebook connection explanation before authorization.
 3. Show Meta Login for Business, the four requested Page permissions and the customer's deliberate Page selection. Permission grants require the account owner's confirmation.
-4. Return to CampaignSetu, select the authorized Page and show Subscribed.
+4. Return to Las Media Agency, select the authorized Page and show Subscribed.
 5. Use Meta's actual lead-testing tool for an accessible Instant Form. Record the generated lead's time/ID privately. A generic dashboard webhook payload is not a real lead-retrieval test.
 6. Show exactly one matching lead in the correct customer CRM with Facebook Lead Ads as its source; repeat delivery to demonstrate deduplication only if supported and safe.
 7. Demonstrate pipeline, note and follow-up updates on that test lead. Do not expose real customer information.
@@ -71,6 +71,6 @@ Genuine Facebook and WhatsApp recordings; real Instant Form import; real mobile-
 
 ## Canonical domain update (2026-11-05)
 
-CampaignSetu is live at `https://lasmediaagency.online` on the existing Vercel project. The existing Business Portfolio and legal entity are unchanged by this domain migration. Meta developer account must confirm the saved site, privacy, OAuth callback `https://lasmediaagency.online/api/crm/facebook/callback`, WhatsApp callback `https://lasmediaagency.online/api/webhooks/whatsapp`, and Facebook lead callback `https://lasmediaagency.online/api/webhooks/facebook-leads`. Correct webhook GET security rejections and production HTTP 200 alone are not successful Meta verification.
+Las Media Agency is live at `https://lasmediaagency.online` on the existing Vercel project. The existing Business Portfolio and legal entity are unchanged by this domain migration. Meta developer account must confirm the saved site, privacy, OAuth callback `https://lasmediaagency.online/api/crm/facebook/callback`, WhatsApp callback `https://lasmediaagency.online/api/webhooks/whatsapp`, and Facebook lead callback `https://lasmediaagency.online/api/webhooks/facebook-leads`. Correct webhook GET security rejections and production HTTP 200 alone are not successful Meta verification.
 
 Actual signed events, mobile-to-CRM echoes/history, real Facebook test leads, payment authorization, App Review and publication still require independent evidence. Do not fabricate Meta approval, screencasts, live payment, or phone onboarding. Preserve old callbacks until successful new subscriptions.

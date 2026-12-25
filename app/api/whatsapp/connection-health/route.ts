@@ -72,6 +72,6 @@ export async function GET() {
   }else {
     result.steps.push("A verified WABA ID is missing from the saved connection.");
   }
-  result.steps.push("Send one consented test message from another number, verify it appears in CampaignSetu Inbox, then reply from the Business App and panel.");
+  result.steps.push("Send one consented test message from another number, verify it appears in Las Media Agency Inbox, then reply from the Business App and panel.");
   return NextResponse.json(result,{headers:{"Cache-Control":"no-store"}});
 }

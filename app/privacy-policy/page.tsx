@@ -1,8 +1,8 @@
 import React from 'react';
 
 export const metadata = {
-  title: 'Privacy Policy | CampaignSetu - Las Media Agency',
-  description: 'Privacy Policy and Meta API Data Usage guidelines for CampaignSetu CRM by Las Media Agency.',
+  title: 'Privacy Policy',
+  description: 'Privacy Policy and Meta API Data Usage guidelines for the Las Media Agency CRM.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -13,15 +13,14 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-slate-400 mb-8">
-          Effective Date: November 18, 2026 | Platform: CampaignSetu (lasmediaagency.online)
+          Effective Date: November 18, 2026 | Platform: Las Media Agency (lasmediaagency.online)
         </p>
 
         <div className="space-y-6 text-slate-300 leading-relaxed">
           <section>
             <h2 className="text-xl font-semibold text-white mb-2">1. Introduction</h2>
             <p>
-              Las Media Agency (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the{' '}
-              <strong>CampaignSetu</strong> CRM platform accessible at{' '}
+              Las Media Agency (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the CRM platform accessible at{' '}
               <a href="https://lasmediaagency.online" className="text-cyan-400 underline">
                 https://lasmediaagency.online
               </a>
@@ -59,7 +58,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-xl font-semibold text-white mb-2">4. Data Security &amp; Retention</h2>
             <p>
-              All access tokens, credentials, and customer records are encrypted in transit (HTTPS/TLS) and stored securely. We retain your business data only for as long as your CampaignSetu account remains active or as needed to provide our services.
+              All access tokens, credentials, and customer records are encrypted in transit (HTTPS/TLS) and stored securely. We retain your business data only for as long as your Las Media Agency account remains active or as needed to provide our services.
             </p>
           </section>
 
@@ -71,8 +70,8 @@ export default function PrivacyPolicyPage() {
               You have full control over your connected Meta accounts and data. You can revoke permissions or request complete deletion of your data at any time by:
             </p>
             <ol className="list-decimal pl-6 mt-2 space-y-1">
-              <li>Disconnecting your Facebook, Instagram, or WhatsApp integration from your CampaignSetu CRM Settings dashboard.</li>
-              <li>Removing the <strong>CampaignSetu</strong> app from your Facebook Account Settings under <em>Settings &amp; Privacy &gt; Settings &gt; Business Integrations</em>.</li>
+              <li>Disconnecting your Facebook, Instagram, or WhatsApp integration from your Las Media Agency CRM Settings dashboard.</li>
+              <li>Removing the app you connected with <strong>Las Media Agency</strong> from your Facebook Account Settings under <em>Settings &amp; Privacy &gt; Settings &gt; Business Integrations</em>.</li>
               <li>
                 Emailing us at{' '}
                 <a href="mailto:support@lasmediaagency.online" className="text-cyan-400 underline">

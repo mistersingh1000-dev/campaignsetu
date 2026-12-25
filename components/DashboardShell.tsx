@@ -164,7 +164,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           <Icon.whatsapp className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <p className={`font-display text-[15px] font-bold leading-tight ${light ? "text-slate-900 dark:text-white" : "text-white"}`}>CampaignSetu</p>
+          <p className={`font-display text-[15px] font-bold leading-tight ${light ? "text-slate-900 dark:text-white" : "text-white"}`}>Las Media Agency</p>
           <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">CRM · Messaging</p>
         </div>
       </div>

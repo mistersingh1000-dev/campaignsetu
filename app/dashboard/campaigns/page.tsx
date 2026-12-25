@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CampaignManager from "@/components/CampaignManager";
 
 export const metadata: Metadata = {
-  title: "Campaigns — CampaignSetu",
+  title: "Campaigns",
   description: "Send approved WhatsApp template campaigns to consented contacts.",
 };
 

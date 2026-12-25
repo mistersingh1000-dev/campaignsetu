@@ -3,8 +3,8 @@ import type { Firestore } from "firebase-admin/firestore";
 import { decryptCredential, encryptCredential } from "./credential-crypto";
 
 export type SocialPlatform = "facebook" | "instagram" | "twitter" | "whatsapp";
-export const SOCIAL_META_STATE_COOKIE = "campaignsetu_social_meta_state";
-export const SOCIAL_TWITTER_STATE_COOKIE = "campaignsetu_social_x_state";
+export const SOCIAL_META_STATE_COOKIE = "las_social_meta_state";
+export const SOCIAL_TWITTER_STATE_COOKIE = "las_social_x_state";
 const STATE_TTL_MS = 15 * 60 * 1000;
 const hash = (v: string) => createHash("sha256").update(v).digest("hex");
 
