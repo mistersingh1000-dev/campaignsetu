@@ -71,6 +71,9 @@ jobs:
       - name: Test manual Meta API connect and customer-app webhooks
         run: node --test tests/manual-connect.test.cjs
 
+      - name: Test AI chatbot, AI credits and lead webhook add-on
+        run: node --test tests/ai-chatbot.test.cjs
+
       - name: Test Ad Maker checks, Meta publishing and lead alerts
         run: node --test tests/ad-maker.test.cjs
 
