@@ -4,7 +4,7 @@ function setup(rules){
  const db=new DB(),sent=[];
  const owner={email:"owner@example.com",phone_number_id:"123",plan:"free",wa_registered:true};
  const contact={id:"c1",phone:"919000000000",name:"Aman",doNotMessage:false,tags:[]};
- const api=load("lib/automation-engine.ts",{
+ const api=load("lib/automation-engine.ts",{"@/lib/ai-chat":{aiChatbotReply:async()=>({text:null,blocked:"ai_disabled"}),reserveAiReply:async()=>true},
   "@/lib/chat-db":{addMessage:async(...a)=>{sent.push(a);},updateContactForUser:async()=>{}},
   "@/lib/entitlements":{accessState:()=>({active:true})},
   "@/lib/whatsapp-auth":{whatsappApiToken:()=>"test-placeholder"},

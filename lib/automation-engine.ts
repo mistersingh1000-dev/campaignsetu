@@ -10,6 +10,7 @@ import {
   markAutomationRun,
   type AutomationRule,
 } from "@/lib/automation-db";
+import { aiChatbotReply, reserveAiReply } from "@/lib/ai-chat";
 
 function keywordMatches(rule: AutomationRule, text: string): boolean {
   if (rule.triggerType !== "keyword") return false;
@@ -118,6 +119,25 @@ async function sendRuleReply(args: {
   return { waMessageId: data?.messages?.[0]?.id || null, storedText };
 }
 
+/** No keyword rule matched: let the AI chatbot answer, when the customer turned it on. */
+async function aiFallbackReply(args: { db: Firestore; owner: AppUser; contact: Contact; conversationId: string; inboundText: string }) {
+  const token = whatsappApiToken(args.owner);
+  if (!token || !args.owner.phone_number_id || args.owner.wa_registered === false) return { matched: 0, sent: 0, blocked: "whatsapp_not_ready" };
+  const ai = await aiChatbotReply(args.db, args.owner.email, args.owner.company_name || args.owner.name || "", args.inboundText, fetch, () => reserveAiReply(args.db, args.owner.email, "wa:" + args.conversationId));
+  if (!ai.text) return { matched: 0, sent: 0, blocked: ai.blocked };
+  const version = process.env.WHATSAPP_API_VERSION || "v26.0";
+  const res = await fetch(`https://graph.facebook.com/${version}/${encodeURIComponent(args.owner.phone_number_id)}/messages`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ messaging_product: "whatsapp", to: args.contact.phone.replace(/\D/g, ""), type: "text", text: { preview_url: false, body: ai.text } }),
+    cache: "no-store",
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.error?.message || "Meta rejected the AI reply.");
+  await addMessage(args.db, args.owner.email, args.conversationId, "user", ai.text, data?.messages?.[0]?.id || null);
+  return { matched: 0, sent: 1, ai: true };
+}
+
 export async function runInboundAutomations(args: {
   db: Firestore;
   owner: AppUser;
@@ -132,7 +152,7 @@ export async function runInboundAutomations(args: {
 
   const rules = await listEnabledAutomationRules(args.db, args.owner.email);
   const rule = matchAutomationRule(rules, args.inboundText);
-  if (!rule) return { matched: 0, sent: 0 };
+  if (!rule) return aiFallbackReply(args);
 
   // One automatic reply at most every ten minutes for each owner/conversation.
   // The reservation is atomic across concurrent Vercel instances. When Meta's
