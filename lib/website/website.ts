@@ -91,23 +91,28 @@ const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Runs inside the sandboxed preview: opens other pages of the site and jumps to sections. */
 const PREVIEW_SCRIPT = `document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/^[a-z]+:|^\\/\\//i.test(h)){if(/^https?:/i.test(h))a.target="_blank";return}e.preventDefault();var p=h.split("#");if(p[0])parent.postMessage({makerPage:p[0].replace(/^\\.?\\//,"").split("?")[0]},"*");else if(p[1]){var t=document.getElementById(p[1]);if(t)t.scrollIntoView({behavior:"smooth"})}else scrollTo({top:0,behavior:"smooth"})});`;
 
+/** Saved settings are blocked in the locked frame and would stop the website's own script. */
+const PREVIEW_STORAGE = `["localStorage","sessionStorage"].forEach(function(n){try{window[n]}catch(e){var d={};Object.defineProperty(window,n,{value:{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}}}})}});`;
+
 /** One self-contained page for a sandboxed iframe. pictures maps "images/x.jpg" to a data URL. */
 export function previewPage(files: CodeFile[], pictures: Record<string, string>, path = "index.html"): string {
   const page = files.find((f) => f.path === path)?.content || "";
   const file = (name: string) => files.find((f) => f.path === name.replace(/^\.?\//, "").split("?")[0]);
+  const scripts: string[] = [];
   let html = page
     .replace(/<link\b[^>]*href=["']([^"']+\.css[^"']*)["'][^>]*>/gi, (tag, href) => {
       const css = file(href);
       return css ? `<style>${css.content.replace(/<\/style/gi, "<\\/style")}</style>` : tag;
     })
-    .replace(/<script\b([^>]*)\bsrc=["']([^"']+)["']([^>]*)>\s*<\/script>/gi, (tag, _before, src) => {
+    .replace(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi, (tag, src) => {
       const js = file(src);
       if (!js) return tag;
-      // Keeps the order of a deferred script: inline code would otherwise run before the page exists.
-      return `<script type="module">${js.content.replace(/<\/script/gi, "<\\/script")}</script>`;
+      // Inline code can't be deferred, so it moves to the end of the page.
+      scripts.push(`<script>${js.content.replace(/<\/script/gi, "<\\/script")}</script>`);
+      return "";
     });
   for (const [name, url] of Object.entries(pictures)) html = html.replace(new RegExp(`(?:\\.?/)?${escapeRegExp(name)}`, "g"), () => url);
-  const helper = `<script>${PREVIEW_SCRIPT}</script>`;
+  const helper = `<script>${PREVIEW_STORAGE}${PREVIEW_SCRIPT}</script>${scripts.join("")}`;
   return /<\/body>/i.test(html) ? html.replace(/<\/body>/i, () => `${helper}</body>`) : html + helper;
 }
 

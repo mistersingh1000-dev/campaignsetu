@@ -39,6 +39,9 @@ export const Icon = {
   bot: (p: IconProps) => (
     <svg {...base(p)}><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 8V4M9 13h.01M15 13h.01M2 13h2M20 13h2" /></svg>
   ),
+  globe: (p: IconProps) => (
+    <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>
+  ),
   webhook: (p: IconProps) => (
     <svg {...base(p)}><path d="M9 7a3 3 0 1 1 4.5 2.6L11 14" /><path d="M7 14a3 3 0 1 0 3 3h6" /><path d="M16 11a3 3 0 1 1-1.5 5.6" /></svg>
   ),
