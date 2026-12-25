@@ -43,7 +43,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={160}>
               <p className="muted mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
-                WhatsApp API, CRM, Facebook and Instagram ads, Google Maps listing, social media posting and Android app building work together in a single dashboard. Google and YouTube ads, websites and prompt engineering are being added to it.
+                WhatsApp API, CRM, Facebook and Instagram ads, Google Maps listing, social media posting, website building and Android app building work together in a single dashboard. You can prepare Google and YouTube ads now and publish them once Google sign-in opens.
               </p>
             </Reveal>
             <Reveal delay={240}>
@@ -93,7 +93,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="All-in-one services"
           title={<>Everything your business needs, <span className="gradient-text">in one dashboard</span></>}
-          subtitle="Ads, listings, social media, websites, apps and customer messages. Services marked Coming soon are still being built."
+          subtitle="Ads, listings, social media, websites, apps and customer messages. Google and YouTube ads can be saved as drafts for now. Coming soon means we are still building it."
         />
         <div className="mt-12">
           <ServicesGrid />
