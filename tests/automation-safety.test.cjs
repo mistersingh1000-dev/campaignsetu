@@ -5,7 +5,7 @@ function setup(){
  const rule={id:"rule1",name:"Hello",triggerType:"keyword",keywords:["hello"],matchMode:"contains",priority:10,replyText:"Hi {{name}}",actionType:"reply_text",addTags:[]};
  const owner={email:"owner@example.com",phone_number_id:"123",plan:"free",wa_registered:true};
  const contact={id:"contact1",phone:"15550000000",name:"Guest",doNotMessage:false,tags:[]};
- const api=load("lib/automation-engine.ts",{
+ const api=load("lib/automation-engine.ts",{"@/lib/ai-chat":{aiChatbotReply:async()=>({text:null,blocked:"ai_disabled"}),reserveAiReply:async()=>true},
   "@/lib/chat-db":{addMessage:async(...args)=>{sent.push(args);},updateContactForUser:async()=>{}},
   "@/lib/entitlements":{accessState:()=>({active:true})},
   "@/lib/whatsapp-auth":{whatsappApiToken:()=>"test-placeholder"},

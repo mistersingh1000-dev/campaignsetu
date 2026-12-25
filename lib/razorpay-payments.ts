@@ -1,4 +1,5 @@
 import { crmActivation, crmOffer } from "./crm-plans";
+import { creditPack } from "./ai-credit-packs";
 import type { Firestore } from "firebase-admin/firestore";
 
 export type RazorpayOrderRecord = {
@@ -62,6 +63,20 @@ export async function activateRazorpayOrder(
 
     const user = userSnap.data() as any;
     const now = new Date();
+
+    // AI credit pack: add credits to the wallet; the subscription is unchanged.
+    const pack = creditPack(order.planId);
+    if (pack) {
+      const walletRef = db.collection("ai_credit_wallets").doc(String(order.userId).trim().toLowerCase());
+      const wallet = await tx.get(walletRef);
+      const balance = Number(wallet.data()?.balance || 0) + pack.credits;
+      const paidAt = now.toISOString();
+      tx.set(walletRef, { userId: String(order.userId).trim().toLowerCase(), balance, updatedAt: paidAt }, { merge: true });
+      tx.set(db.collection("ai_credit_ledger").doc(`razorpay_${orderId}`), { userId: String(order.userId).trim().toLowerCase(), amount: pack.credits, reason: `Purchased ${pack.name}`, balanceAfter: balance, createdAt: paidAt });
+      tx.update(orderRef, { status: "paid", paymentId, paidAt, validUntil: null, activationSource: source });
+      return { record: { ...order, status: "paid", paymentId, paidAt, validUntil: null, activationSource: source }, validUntil: "", alreadyPaid: false };
+    }
+
     const crm = crmOffer(order.planId) ? crmActivation(user, order.planId, now) : null;
     const currentExpiry = new Date(user?.trial_ends_at || 0);
     const base = currentExpiry > now ? new Date(currentExpiry) : now;
