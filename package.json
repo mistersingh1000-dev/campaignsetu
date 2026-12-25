@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "next": "^15.5.18",
     "react": "^19.2.2",
     "react-dom": "^19.2.2",
