@@ -21,7 +21,6 @@ jobs:
       CREDENTIAL_ENCRYPTION_KEY: ci-build-only-encryption-secret-not-for-production
       NEXT_PUBLIC_SITE_URL: https://example.com
       NEXT_PUBLIC_META_APP_ID: "1234567890"
-      NEXT_PUBLIC_META_CONFIG_ID: "1234567890"
       NEXT_PUBLIC_META_GRAPH_VERSION: v26.0
       WHATSAPP_API_VERSION: v26.0
     steps:
@@ -75,11 +74,8 @@ jobs:
       - name: Test Ad Maker checks, Meta publishing and lead alerts
         run: node --test tests/ad-maker.test.cjs
 
-      - name: Test coexistence recovery
-        run: node --test tests/coexistence-recovery.test.cjs
-
-      - name: Test coexistence synchronization and key compatibility
-        run: node --test tests/coexistence-sync.test.cjs tests/credential-crypto.test.cjs
+      - name: Test credential encryption key compatibility
+        run: node --test tests/credential-crypto.test.cjs
 
       - name: Test CRM billing, quotas and support tickets
         run: node --test tests/crm-subscriptions.test.cjs tests/admin-plan-grants.test.cjs

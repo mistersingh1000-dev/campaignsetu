@@ -14,14 +14,14 @@ export type AppUser = {
   waba_id: string | null;
   phone_number_id: string | null;
   wa_token: string | null;
-  // Embedded Signup activation state. Optional for older user documents.
+  // WhatsApp activation state. Optional for older user documents.
   wa_registered?: boolean;
   // Server-generated Cloud API two-step registration PIN, encrypted at rest.
   wa_registration_pin?: string | null;
   wa_registration_error?: string | null;
   wa_connected_at?: string | null;
   // Manual API connection with the customer's own Meta app.
-  wa_connection_mode?: "manual" | "embedded" | null;
+  wa_connection_mode?: "manual" | null;
   wa_app_secret?: string | null; // encrypted
   wa_verify_token?: string | null; // encrypted, shown to the customer for their webhook setup
   wa_verify_hash?: string | null;

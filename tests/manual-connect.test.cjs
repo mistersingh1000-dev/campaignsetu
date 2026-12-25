@@ -25,7 +25,7 @@ function whatsappRoute(db,calls){
  return load('app/api/webhooks/whatsapp/route.ts',{
   'next/server':nextServer,'@/lib/db':{getDb:()=>db},'@/lib/chat-db':{upsertConversation:async()=>{},addMessage:async()=>{},updateMessageStatus:async()=>{}},'@/lib/marketing-db':{},
   '@/lib/message-usage':{recordMessageUsage:async()=>false},'@/lib/automation-engine':{runInboundAutomations:async()=>{calls.push('auto');}},
-  '@/lib/crm-db':{saveWhatsAppLead:async()=>{}},'@/lib/lead-alerts':{sendLeadAlert:async()=>'off'},'@/lib/webhook-idempotency':{},'@/lib/coexistence-sync':{digestCoexistenceChange:()=>({kind:'none'})},
+  '@/lib/crm-db':{saveWhatsAppLead:async()=>{}},'@/lib/lead-alerts':{sendLeadAlert:async()=>'off'},'@/lib/webhook-idempotency':{},
   '@/lib/credential-crypto':credential,'@/lib/manual-connect':manual});
 }
 
