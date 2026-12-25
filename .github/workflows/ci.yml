@@ -77,6 +77,9 @@ jobs:
       - name: Test Google Maps listing checks and storage
         run: node --test tests/maps-listing.test.cjs
 
+      - name: Test App Maker questions, texts and Google Play guide
+        run: node --test tests/app-maker.test.cjs
+
       - name: Test credential encryption key compatibility
         run: node --test tests/credential-crypto.test.cjs
 

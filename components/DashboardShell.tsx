@@ -53,6 +53,7 @@ const groups: Group[] = [
     items: [
       { label: "Ad Maker", href: "/dashboard/ad-maker", icon: "facebook" },
       { label: "Google Maps", href: "/dashboard/google-maps", icon: "pin" },
+      { label: "App Maker", href: "/dashboard/app-maker", icon: "phone" },
       { label: "Social Publisher", href: "/dashboard/social", icon: "send" },
       { label: "Media Library", href: "/dashboard/media", icon: "report" },
       { label: "Save Money", href: "/dashboard/save-money", icon: "shield" },
@@ -311,8 +312,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         <main className="min-h-[calc(100vh-3.5rem)]">{children}</main>
       </div>
 
-      {/* The ad and listing steps keep their own buttons at the bottom of the screen. */}
-      {!pathname.startsWith("/dashboard/ad-maker/") && !pathname.startsWith("/dashboard/google-maps/") && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-[#0d1424]/95">
+      {/* The ad, listing and app steps keep their own buttons at the bottom of the screen. */}
+      {!pathname.startsWith("/dashboard/ad-maker/") && !pathname.startsWith("/dashboard/google-maps/") && !pathname.startsWith("/dashboard/app-maker/") && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-[#0d1424]/95">
         <span className="px-2 text-slate-500">Design:</span>
         {(["1", "2"] as const).map((v) => (
           <button
