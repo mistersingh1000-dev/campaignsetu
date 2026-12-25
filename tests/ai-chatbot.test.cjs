@@ -84,3 +84,13 @@ test('Razorpay payment for an AI credit pack adds credits once and leaves the pl
  assert.equal((await pay.activateRazorpayOrder(db,'order_9','pay_1','browser')).alreadyPaid,true);
  assert.equal(db.map.get('ai_credit_wallets/'+U).balance,500);
 });
+
+test('credit packs are on sale only after prices are confirmed and the platform AI key is set',()=>{
+ const packs=load('lib/ai-credit-packs.ts');
+ for(const k of ['AI_CREDITS_SALE_ENABLED','AI_PLATFORM_PROVIDER','AI_PLATFORM_API_KEY'])delete process.env[k];
+ assert.equal(packs.creditSalesOpen(),false);
+ process.env.AI_PLATFORM_PROVIDER='gemini';process.env.AI_PLATFORM_API_KEY='k';
+ assert.equal(packs.creditSalesOpen(),false,'key alone does not open sales');
+ process.env.AI_CREDITS_SALE_ENABLED='true';assert.equal(packs.creditSalesOpen(),true);
+ for(const k of ['AI_CREDITS_SALE_ENABLED','AI_PLATFORM_PROVIDER','AI_PLATFORM_API_KEY'])delete process.env[k];
+});

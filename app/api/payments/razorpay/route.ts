@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { COOKIE_NAME, verifySession } from "@/lib/auth";
 import { findUser, getDb } from "@/lib/db";
 import { purchasablePlans as plans, planMonths } from "@/lib/billing-catalog";
-import { creditPack } from "@/lib/ai-credit-packs";
+import { creditPack, creditSalesOpen } from "@/lib/ai-credit-packs";
 import { crmPurchaseAllowed } from "@/lib/crm-plans";
 import { consumeRateLimit } from "@/lib/rate-limit";
 import {
@@ -85,6 +85,7 @@ export async function POST(req: Request) {
   const months = plan ? planMonths(plan.id) : 0;
   // AI credit packs are one-time top-ups, not time-based plans.
   if (!plan || (!months && !creditPack(plan.id))) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
+  if (creditPack(plan.id) && !creditSalesOpen()) return NextResponse.json({ error: "credits_not_on_sale", message: "AI credits abhi bikri ke liye chalu nahi hain." }, { status: 409 });
 
   try { crmPurchaseAllowed(ctx.user, plan.id); } catch(e:any) { return NextResponse.json({error:e.message},{status:409}); }
 
