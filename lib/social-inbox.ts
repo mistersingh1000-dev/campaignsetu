@@ -7,6 +7,7 @@ import { matchAutomationRule } from "@/lib/automation-engine";
 import { accessState } from "@/lib/entitlements";
 import { assessLeadForm } from "@/lib/lead-qualification";
 import { sendLeadAlert } from "@/lib/lead-alerts";
+import { aiChatbotReply, reserveAiReply } from "@/lib/ai-chat";
 
 /**
  * Facebook Messenger and Instagram Direct messages into the CRM.
@@ -181,13 +182,22 @@ export async function handleSocialMessage(
 
   const rules = (await listEnabledAutomationRules(db, owner.userId)).filter((r) => r.actionType === "reply_text" && r.replyText);
   const rule = matchAutomationRule(rules, m.text);
-  if (!rule) return { stored: true, replied: false, blocked: "no_rule" };
-  if (!(await reserveReplyWindow(db, owner.userId, m, now))) return { stored: true, replied: false, blocked: "cooldown" };
-
-  const text = String(rule.replyText).replace(/\{\{name\}\}/gi, lead?.name || "there").replace(/\{\{phone\}\}/gi, "").slice(0, 1000);
-  const message: any = { text };
-  const buttons = (rule.buttons || []).filter(Boolean).slice(0, 3);
-  if (buttons.length) message.quick_replies = buttons.map((b) => ({ content_type: "text", title: b.slice(0, 20), payload: b.slice(0, 1000) }));
+  let text: string, ruleName: string;
+  const message: any = {};
+  if (!rule) {
+    // No keyword rule: the AI chatbot answers when the customer turned it on.
+    const ai = await aiChatbotReply(db, owner.userId, String((account as any).company_name || (account as any).name || ""), m.text, request, () => reserveAiReply(db, owner.userId, `${m.channel}:${m.senderId}`, now));
+    if (!ai.text) return { stored: true, replied: false, blocked: ai.blocked === "ai_disabled" ? "no_rule" : ai.blocked };
+    text = ai.text;
+    ruleName = "AI chatbot";
+  } else {
+    if (!(await reserveReplyWindow(db, owner.userId, m, now))) return { stored: true, replied: false, blocked: "cooldown" };
+    text = String(rule.replyText).replace(/\{\{name\}\}/gi, lead?.name || "there").replace(/\{\{phone\}\}/gi, "").slice(0, 1000);
+    ruleName = rule.name;
+    const buttons = (rule.buttons || []).filter(Boolean).slice(0, 3);
+    if (buttons.length) message.quick_replies = buttons.map((b) => ({ content_type: "text", title: b.slice(0, 20), payload: b.slice(0, 1000) }));
+  }
+  message.text = text;
 
   const version = process.env.WHATSAPP_API_VERSION || "v26.0";
   const res = await request(`https://graph.facebook.com/${version}/${owner.pageId}/messages`, {
@@ -197,10 +207,10 @@ export async function handleSocialMessage(
     cache: "no-store",
   });
   if (!res.ok) {
-    await appendActivity(`${label} auto-reply failed (${rule.name})`);
+    await appendActivity(`${label} auto-reply failed (${ruleName})`);
     return { stored: true, replied: false, blocked: "send_failed" };
   }
-  await appendActivity(`${label} auto-reply sent (${rule.name}): ${text}`);
-  await markAutomationRun(db, rule).catch(() => {});
+  await appendActivity(`${label} auto-reply sent (${ruleName}): ${text}`);
+  if (rule) await markAutomationRun(db, rule).catch(() => {});
   return { stored: true, replied: true };
 }

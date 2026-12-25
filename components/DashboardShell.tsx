@@ -46,6 +46,7 @@ const groups: Group[] = [
       { label: "Campaigns", href: "/dashboard/campaigns", icon: "send" },
       { label: "Templates", href: "/dashboard/templates", icon: "doubleTick" },
       { label: "Automation", href: "/dashboard/automations", icon: "bolt" },
+      { label: "AI Chatbot", href: "/dashboard/ai-chatbot", icon: "bot" },
     ],
   },
   {
@@ -65,6 +66,7 @@ const groups: Group[] = [
     title: "Workspace",
     items: [
       { label: "Channels", href: "/dashboard/channels", icon: "whatsapp" },
+      { label: "Add-ons & Connections", href: "/dashboard/add-ons", icon: "link" },
       { label: "Subscription & Plans", href: "/dashboard/subscription", icon: "shield" },
       { label: "Message Usage & Billing", href: "/dashboard/usage", icon: "report" },
       { label: "Support Tickets", href: "/dashboard/support", icon: "bot" },
