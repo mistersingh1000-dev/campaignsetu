@@ -20,14 +20,14 @@ const gemini=(answer,status=200)=>{const bodies=[];return {bodies,request:async(
 test('every purpose makes a complete prompt from the request alone, and with every answer',()=>{
  for(const use of pb.PROMPT_USES){
   const bare=clean({use:use.id,idea:use.example});
-  assert.deepEqual(pb.promptMissing(bare),[],use.id);
+  assert.deepEqual(pb.promptMissing(bare).map(m=>m.step),use.id==='video'?['video_kind','budget']:[],use.id);
   const full={use:use.id,idea:use.example};
-  for(const f of pb.promptSteps(bare)[2].fields)full[f.id]=f.kind==='one'?f.options[0].id:f.kind==='many'?f.options.map(o=>o.id):`words for ${f.id}`;
+  for(const f of pb.promptSteps(bare).filter(s=>s.id!=="use"&&s.id!=="idea").flatMap(s=>s.fields))full[f.id]=f.kind==='one'?f.options[0].id:f.kind==='many'?f.options.map(o=>o.id):`words for ${f.id}`;
   const cleaned=clean(full);
   for(const b of [bare,cleaned])for(const words of [pb.makePrompt(b),pb.polishRequest(b)]){
    assert.ok(words.includes(use.example),use.id);assert.doesNotMatch(words,/undefined|null|\[object/,use.id);
   }
-  for(const f of pb.promptSteps(bare)[2].fields)if(f.kind==='text'||f.kind==='area')assert.ok(pb.makePrompt(cleaned).includes(`words for ${f.id}`),`${use.id} ${f.id}`);
+  for(const f of pb.promptSteps(cleaned).find(s=>s.id==='details').fields)if(f.kind==='text'||f.kind==='area')assert.ok(pb.makePrompt(cleaned).includes(`words for ${f.id}`),`${use.id} ${f.id}`);
   for(const t of pb.promptTools(bare))assert.match(t.url,/^https:\/\//);
  }
 });

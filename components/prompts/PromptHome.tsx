@@ -6,6 +6,9 @@ import { choiceClass, ghostButton, hintClass, makerApi, Problem } from "@/compon
 import { PROMPT_USES, promptUse } from "@/lib/maker/prompt-brief";
 import type { SavedPrompt } from "@/lib/maker/prompt-store";
 
+/** Video prompts open in the AI Video section, which also suggests the tool. */
+const sectionOf = (use: unknown) => (use === "video" ? "/dashboard/ai-video" : "/dashboard/prompt-maker");
+
 function SavedCard({ prompt, busy, onDelete }: { prompt: SavedPrompt; busy: boolean; onDelete: () => void }) {
   const [sure, setSure] = useState(false);
   return (
@@ -21,7 +24,7 @@ function SavedCard({ prompt, busy, onDelete }: { prompt: SavedPrompt; busy: bool
           </>
         ) : (
           <>
-            <Link href={`/dashboard/prompt-maker/${prompt.id}`} className={`${ghostButton} flex-1`}>Kholein</Link>
+            <Link href={`${sectionOf(prompt.brief.use)}/${prompt.id}`} className={`${ghostButton} flex-1`}>Kholein</Link>
             <button type="button" aria-label={`${prompt.name} delete karein`} className={ghostButton} onClick={() => setSure(true)}>Delete</button>
           </>
         )}
@@ -30,7 +33,8 @@ function SavedCard({ prompt, busy, onDelete }: { prompt: SavedPrompt; busy: bool
   );
 }
 
-export default function PromptHome() {
+/** The customer's saved prompts. video = only those for videos. */
+export function SavedPrompts({ title, video = false }: { title: string; video?: boolean }) {
   const [prompts, setPrompts] = useState<SavedPrompt[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -50,6 +54,18 @@ export default function PromptHome() {
     }
   }
 
+  const shown = video ? prompts.filter((p) => p.brief.use === "video") : prompts;
+  if (!error && shown.length === 0) return null;
+  return (
+    <section>
+      {error && <Problem>{error}</Problem>}
+      {shown.length > 0 && <h2 className="mb-3 text-lg font-bold">{title}</h2>}
+      <ul className="space-y-3">{shown.map((p) => <SavedCard key={p.id} prompt={p} busy={busy} onDelete={() => void remove(p.id)} />)}</ul>
+    </section>
+  );
+}
+
+export default function PromptHome() {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-8 px-4 pb-24 pt-6">
       <section>
@@ -58,7 +74,7 @@ export default function PromptHome() {
         <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {PROMPT_USES.map((use) => (
             <li key={use.id}>
-              <Link href={`/dashboard/prompt-maker/new?use=${use.id}`} className={`${choiceClass(false)} block h-full min-h-[92px] p-3.5 hover:border-emerald-600`}>
+              <Link href={`${sectionOf(use.id)}/new?use=${use.id}`} className={`${choiceClass(false)} block h-full min-h-[92px] p-3.5 hover:border-emerald-600`}>
                 <span className="block font-semibold">{use.label}</span>
                 <span className={`mt-0.5 block ${hintClass}`}>{use.detail}</span>
               </Link>
@@ -66,13 +82,7 @@ export default function PromptHome() {
           ))}
         </ul>
       </section>
-      {error && <Problem>{error}</Problem>}
-      {prompts.length > 0 && (
-        <section>
-          <h2 className="mb-3 text-lg font-bold">Aapke prompt</h2>
-          <ul className="space-y-3">{prompts.map((p) => <SavedCard key={p.id} prompt={p} busy={busy} onDelete={() => void remove(p.id)} />)}</ul>
-        </section>
-      )}
+      <SavedPrompts title="Aapke prompt" />
     </div>
   );
 }

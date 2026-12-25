@@ -98,6 +98,9 @@ jobs:
       - name: Test Prompt Maker questions, prompts and AI polish
         run: node --test tests/prompt-maker.test.cjs
 
+      - name: Test AI Video questions, tool suggestions and reference video
+        run: node --test tests/ai-video.test.cjs
+
       - name: Test credential encryption key compatibility
         run: node --test tests/credential-crypto.test.cjs
 

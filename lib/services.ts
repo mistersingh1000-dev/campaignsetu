@@ -19,5 +19,6 @@ export const services: Service[] = [
   { title: "Website Development", desc: "Answer a few questions and get a website for your business.", icon: "globe", live: true, href: "/dashboard/website-maker" },
   { title: "Mobile App Development", desc: "Plan and build a mobile app, one step at a time.", icon: "bolt", live: true, href: "/dashboard/app-maker" },
   { title: "Android App Publishing", desc: "Guided steps to test your app and publish it on Google Play.", icon: "shield", live: true, href: "/dashboard/app-maker" },
+  { title: "AI Video Creation", desc: "Say what video you want, get the prompt and the right AI tool with its price.", icon: "play", live: true, href: "/dashboard/ai-video" },
   { title: "Prompt Engineering", desc: "Turn a simple idea into a professional AI prompt.", icon: "bot", live: true, href: "/dashboard/prompt-maker" },
 ];

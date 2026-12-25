@@ -4,7 +4,7 @@ import { aiProvider, type AiProvider } from "./ai-providers";
 /** Calls the customer's own ChatGPT, Claude or Gemini account and streams the answer back. */
 
 export type AiFile = { name: string; mime: string; data: string };
-export type AiRequest = { system: string; prompt: string; files: AiFile[] };
+export type AiRequest = { system: string; prompt: string; files: AiFile[]; /** Public YouTube link. Only Gemini can watch it. */ video?: string };
 
 export class AiError extends Error {
   constructor(message: string, public status = 502) {
@@ -137,6 +137,7 @@ async function* askGemini(key: string, ask: AiRequest, signal: AbortSignal, requ
       role: "user",
       parts: [
         ...ask.files.filter((f) => !isText(f)).flatMap((f) => [{ text: `Attached file: ${f.name}` }, { inline_data: { mime_type: f.mime, data: f.data } }]),
+        ...(ask.video ? [{ file_data: { file_uri: ask.video } }] : []),
         { text: withTexts(ask) },
       ],
     }],
