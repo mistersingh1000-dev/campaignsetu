@@ -74,6 +74,9 @@ jobs:
       - name: Test Ad Maker checks, Meta publishing and lead alerts
         run: node --test tests/ad-maker.test.cjs
 
+      - name: Test shared Google sign-in
+        run: node --test tests/google-oauth.test.cjs
+
       - name: Test credential encryption key compatibility
         run: node --test tests/credential-crypto.test.cjs
 
