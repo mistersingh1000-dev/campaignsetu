@@ -25,7 +25,7 @@ function whatsappRoute(db,calls){
  return load('app/api/webhooks/whatsapp/route.ts',{
   'next/server':nextServer,'@/lib/db':{getDb:()=>db},'@/lib/chat-db':{upsertConversation:async()=>{},addMessage:async()=>{},updateMessageStatus:async()=>{}},'@/lib/marketing-db':{},
   '@/lib/message-usage':{recordMessageUsage:async()=>false},'@/lib/automation-engine':{runInboundAutomations:async()=>{calls.push('auto');}},
-  '@/lib/crm-db':{saveWhatsAppLead:async()=>{}},'@/lib/webhook-idempotency':{},
+  '@/lib/crm-db':{saveWhatsAppLead:async()=>{}},'@/lib/lead-alerts':{sendLeadAlert:async()=>'off'},'@/lib/webhook-idempotency':{},
   '@/lib/credential-crypto':credential,'@/lib/manual-connect':manual});
 }
 
@@ -79,7 +79,7 @@ test('facebook-leads webhook accepts the Page owner app secret',async()=>{
  process.env.META_APP_SECRET='platform-secret';
  const db=new DB();
  db.map.set('crm_facebook_pages/555',{userId:'owner@x.com',appSecret:credential.encryptCredential('d'.repeat(32))});
- const route=load('app/api/webhooks/facebook-leads/route.ts',{'next/server':nextServer,'@/lib/db':{getDb:()=>db},'@/lib/credential-crypto':credential,'@/lib/crm-db':{saveLead:async()=>{}},'@/lib/social-inbox':{parseSocialMessages:()=>[],handleSocialMessage:async()=>{}},'@/lib/manual-connect':manual});
+ const route=load('app/api/webhooks/facebook-leads/route.ts',{'next/server':nextServer,'@/lib/db':{getDb:()=>db},'@/lib/credential-crypto':credential,'@/lib/crm-db':{saveLead:async()=>{}},'@/lib/lead-alerts':{sendLeadAlert:async()=>'off'},'@/lib/social-inbox':{parseSocialMessages:()=>[],handleSocialMessage:async()=>{}},'@/lib/manual-connect':manual});
  const body=JSON.stringify({object:'page',entry:[{id:'555',changes:[]}]});
  const req=sig=>new Request('https://example.com/x',{method:'POST',body,headers:{'x-hub-signature-256':sig}});
  assert.equal((await route.POST(req(sign(body,'d'.repeat(32))))).status,200);

@@ -3,6 +3,7 @@ import { hashVerifyToken, signedByAny } from "@/lib/manual-connect";
 import { getDb } from "@/lib/db";
 import { decryptCredential } from "@/lib/credential-crypto";
 import { saveLead } from "@/lib/crm-db";
+import { sendLeadAlert } from "@/lib/lead-alerts";
 import { handleSocialMessage, parseSocialMessages } from "@/lib/social-inbox";
 export const runtime="nodejs";
 export async function GET(req:Request) {
@@ -67,6 +68,7 @@ export async function POST(req:Request) {
     const fields:Record<string,string>={};
     for(const field of lead.field_data)if(typeof field.name==="string"&&Array.isArray(field.values))fields[field.name]=String(field.values[0]||"");
     await saveLead(db,owner.userId,{name:fields.full_name||[fields.first_name,fields.last_name].filter(Boolean).join(" ")||"Facebook lead",phone:fields.phone_number||"",email:fields.email||"",notes:"Form: "+String(lead.form_id||"")+"\n"+lead.field_data.map((f:any)=>String(f.name)+": "+(Array.isArray(f.values)?f.values.join(", "):"")).join("\n") ,formAnswers:fields},id);
+    await sendLeadAlert(db,owner.userId,"leadgen:"+id,{source:"Facebook/Instagram lead form",name:fields.full_name||[fields.first_name,fields.last_name].filter(Boolean).join(" ")||"Facebook lead",phone:fields.phone_number,details:Object.entries(fields).filter(([k])=>!["full_name","first_name","last_name","phone_number"].includes(k)).map(([,v])=>v).join(", ")});
     await mapping.ref.update({lastLeadReceivedAt:new Date().toISOString()});
    }
   }

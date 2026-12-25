@@ -40,6 +40,7 @@ test("Facebook webhook rejects unsigned requests before accessing the database",
   "@/lib/db":{getDb:()=>{throw Error("Must not access database");}},
   "@/lib/credential-crypto":{decryptCredential:()=>{throw Error("Must not decrypt");}},
   "@/lib/crm-db":{saveLead:()=>{throw Error("Must not save");}},
+  "@/lib/lead-alerts":{sendLeadAlert:()=>{throw Error("Must not alert");}},
   "@/lib/social-inbox":{parseSocialMessages:()=>{throw Error("Must not parse");},handleSocialMessage:()=>{throw Error("Must not handle");}},
   "@/lib/manual-connect":require("./test-helpers.cjs").load("lib/manual-connect.ts"),
  };
