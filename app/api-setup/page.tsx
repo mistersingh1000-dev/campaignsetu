@@ -7,7 +7,7 @@ import { beforeYouStart, guideFaq, guideParts } from "@/lib/manual-guide";
 export const metadata: Metadata = {
   title: "WhatsApp API Setup Guide — Manual Connect, Step by Step",
   description:
-    "Click-by-click guide: create your own Meta app, add your WhatsApp number, generate a permanent token, paste it into CampaignSetu, set up webhooks and publish the app.",
+    "Click-by-click guide: create your own Meta app, add your WhatsApp number, generate a permanent token, paste it into Las Media Agency, set up webhooks and publish the app.",
 };
 
 export default function ApiSetupPage() {

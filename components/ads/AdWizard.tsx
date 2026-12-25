@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   adChecks, adReadiness, adSteps, adTextIdeas, emptyDraft, formatMoney, HEADLINE_MAX, isRestricted, MAX_DAYS, MAX_LOCATIONS, MIN_DAYS, QUESTION_MAX, TEXT_MAX,
-  type AdCheck, type AdDraftInput, type AdGoal, type AdLocation, type AdStep,
+  type AdCheck, type AdDraftInput, type AdGoal, type AdLocation, type AdPlatform, type AdStep,
 } from "@/lib/ad-maker";
 import AdPreview from "./AdPreview";
 import { prepareImage } from "./image";
@@ -19,6 +19,8 @@ const GOALS: { id: AdGoal; title: string; detail: string }[] = [
   { id: "leads", title: "Lead form", detail: "Customer Facebook ya Instagram par hi naam aur number bharta hai. Lead aapke CRM me aati hai." },
   { id: "engagement", title: "Engagement", detail: "Post par zyada like, comment aur share. Business ki pehchaan badhane ke liye." },
 ];
+
+const PLATFORMS: { id: AdPlatform; title: string }[] = [{ id: "facebook", title: "Facebook" }, { id: "instagram", title: "Instagram" }];
 
 const chip = (on: boolean) =>
   `min-h-[44px] rounded-xl border px-4 py-2 text-base font-medium ${on ? "border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200" : "border-slate-300 bg-white dark:border-white/20 dark:bg-white/5"}`;
@@ -71,7 +73,7 @@ function PageStep({ input, edit, info, refresh }: StepProps & { refresh: () => P
     <div className="space-y-5">
       <div className="space-y-3">
         {connection.pages.map((p) => (
-          <Choice key={p.id} on={p.id === input.pageId} onClick={() => edit({ pageId: p.id, whatsappConfirmed: false })} title={p.name} detail={p.instagramUsername ? `Instagram @${p.instagramUsername} par bhi dikhega` : "Instagram account is Page se juda nahi hai"} />
+          <Choice key={p.id} on={p.id === input.pageId} onClick={() => edit({ pageId: p.id, whatsappConfirmed: false })} title={p.name} detail={p.instagramUsername ? `Instagram @${p.instagramUsername} juda hua hai` : "Instagram account is Page se juda nahi hai"} />
         ))}
         {connection.pages.length === 0 && <Problem>Koi Page nahi mila. Business settings me system user ko apna Page Full control ke saath dein.</Problem>}
       </div>
@@ -406,7 +408,7 @@ export default function AdWizard({ id }: { id: string }) {
   });
 
   const title: Record<AdStep, string> = {
-    goal: "Ad se kya chahiye?", page: "Kis Page se ad chalega?", creative: "Photo aur text", audience: "Ad kisko dikhe?", budget: "Kitna kharch karna hai?", review: "Aakhri check",
+    goal: "Naya ad", page: "Kis Page se ad chalega?", creative: "Photo aur text", audience: "Ad kisko dikhe?", budget: "Kitna kharch karna hai?", review: "Aakhri check",
   };
 
   if (!editable) {
@@ -466,7 +468,30 @@ export default function AdWizard({ id }: { id: string }) {
 
       <h1 ref={heading} tabIndex={-1} className="mb-4 mt-5 font-display text-2xl font-bold outline-none">{title[step]}</h1>
 
-      {step === "goal" && <div className="space-y-3">{GOALS.map((g) => <Choice key={g.id} on={input.goal === g.id} onClick={() => edit({ goal: g.id })} title={g.title} detail={g.detail} />)}</div>}
+      {step === "goal" && (
+        <div className="space-y-7">
+          <fieldset>
+            <legend className="text-lg font-bold">Ad kahan chalana hai?</legend>
+            <p className={`mb-3 ${hintClass}`}>Ek chunein ya dono. Budget wahi rahega, Meta use chuni hui jagah me baantega.</p>
+            <div className="grid grid-cols-2 gap-3">
+              {PLATFORMS.map(({ id, title }) => {
+                const picked = input.platforms || [];
+                const on = picked.includes(id);
+                return (
+                  <button key={id} type="button" aria-pressed={on} className={`${chip(on)} flex min-h-[56px] items-center gap-3 text-left`} onClick={() => edit({ platforms: on ? picked.filter((p) => p !== id) : [...picked, id] })}>
+                    <span aria-hidden className={`grid h-5 w-5 shrink-0 place-items-center rounded border-2 text-xs font-bold ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-400"}`}>{on && "✓"}</span>
+                    {title}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend className="mb-3 text-lg font-bold">Ad se kya chahiye?</legend>
+            <div className="space-y-3">{GOALS.map((g) => <Choice key={g.id} on={input.goal === g.id} onClick={() => edit({ goal: g.id })} title={g.title} detail={g.detail} />)}</div>
+          </fieldset>
+        </div>
+      )}
       {step === "page" && <PageStep input={input} edit={edit} info={info} refresh={refresh} />}
       {step === "creative" && <CreativeStep input={input} edit={edit} info={info} image={image} pageName={page?.name || ""} onImage={(picture, imageWidth, imageHeight) => { latest.current.image = picture; setImage(picture); edit({ imageWidth, imageHeight }); }} />}
       {step === "audience" && <AudienceStep input={input} edit={edit} info={info} />}
@@ -495,7 +520,7 @@ export default function AdWizard({ id }: { id: string }) {
           {index > 0 && <button type="button" className={ghostButton} onClick={() => go(adSteps[index - 1].id)}>Peeche</button>}
           {step === "review"
             ? <button type="button" className={`${primaryButton} flex-1`} disabled={!progress.ready || busy !== ""} onClick={() => void build()}>{busy === "build" ? "Meta par ban raha hai…" : progress.ready ? "Meta par ad banayein" : `${progress.total - progress.done} kaam baaki`}</button>
-            : <button type="button" className={`${primaryButton} flex-1`} disabled={step === "goal" && !input.goal} onClick={() => go(adSteps[index + 1].id)}>Aage</button>}
+            : <button type="button" className={`${primaryButton} flex-1`} disabled={step === "goal" && !(input.goal && input.platforms?.length)} onClick={() => go(adSteps[index + 1].id)}>{step !== "goal" ? "Aage" : !input.platforms?.length ? "Facebook ya Instagram chunein" : !input.goal ? "Maksad chunein" : "Aage"}</button>}
         </div>
       </div>
     </div>

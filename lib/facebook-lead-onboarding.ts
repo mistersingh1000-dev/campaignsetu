@@ -2,7 +2,7 @@ import { assertCrmCount, requireCrmAccess } from "./crm-plans";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { Firestore } from "firebase-admin/firestore";
 import { encryptCredential, decryptCredential } from "./credential-crypto";
-export const FACEBOOK_STATE_COOKIE = "campaignsetu_fb_lead_state";
+export const FACEBOOK_STATE_COOKIE = "las_fb_lead_state";
 export const REQUIRED_LEAD_PERMISSIONS = ["pages_show_list", "pages_read_engagement", "pages_manage_metadata", "leads_retrieval"];
 const ttl = 15 * 60 * 1000;
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");

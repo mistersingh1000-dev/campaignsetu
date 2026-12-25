@@ -19,7 +19,7 @@ export default function Footer() {
                 <Icon.inbox className="h-5 w-5 text-white" />
               </span>
               <span className="font-display text-[15px] font-bold">
-                Campaign<span className="gradient-text">Setu</span>
+                Las Media <span className="gradient-text">Agency</span>
               </span>
             </Link>
             <p className="muted mt-4 max-w-sm text-sm leading-relaxed">
@@ -48,9 +48,9 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-6 text-sm muted sm:flex-row" style={{ borderColor: "var(--line)" }}>
-          <p>© {new Date().getFullYear()} {site.name} · {site.agencyName}</p>
+          <p>© {new Date().getFullYear()} {site.name}</p>
           <p className="max-w-xl text-center text-xs sm:text-right">
-            CampaignSetu is not Meta, WhatsApp, or an official Meta/WhatsApp product and is not endorsed by Meta Platforms, Inc. WhatsApp and Meta are trademarks of their respective owners.
+            Las Media Agency is not Meta, WhatsApp, or an official Meta/WhatsApp product and is not endorsed by Meta Platforms, Inc. WhatsApp and Meta are trademarks of their respective owners.
           </p>
         </div>
       </div>

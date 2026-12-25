@@ -46,7 +46,7 @@ function setup(){
 function req(path,method,data,requestOrigin=origin){
  return new Request(origin+path,{method,headers:{"content-type":"application/json",...(requestOrigin?{origin:requestOrigin}:{})},body:data===undefined?undefined:JSON.stringify(data)});
 }
-test("CampaignSetu lead workflow: add, list, edit pipeline, schedule, mark follow-up, and tenant isolation",async()=>{
+test("Las Media Agency lead workflow: add, list, edit pipeline, schedule, mark follow-up, and tenant isolation",async()=>{
  const {db,owner,other,state,leads}=setup();
  const due="2030-06-01T09:30:00.000Z";
  const created=await leads.POST(req("/api/crm/leads","POST",{name:"Demo enquiry",phone:"+919876543210",followUpAt:due,notes:"Needs website",source:"Manual"}));

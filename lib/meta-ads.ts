@@ -138,6 +138,8 @@ export function targeting(d: AdDraftInput) {
   const countries = d.locations.filter((l) => l.type === "country").map((l) => l.key);
   return {
     geo_locations: { ...(cities.length ? { cities } : {}), ...(regions.length ? { regions } : {}), ...(countries.length ? { countries } : {}) },
+    // Only the places the customer picked, never Messenger, Threads or partner apps.
+    publisher_platforms: d.platforms,
     age_min: d.ageMin,
     age_max: d.ageMax,
     ...(d.gender === "all" ? {} : { genders: [d.gender === "male" ? 1 : 2] }),
@@ -184,7 +186,7 @@ export function leadFormPayload(d: AdDraftInput, name: string) {
 }
 
 export function creativePayload(d: AdDraftInput, name: string, imageHash: string, instagramId: string | null, formId: string | null) {
-  const identity = { page_id: d.pageId, ...(instagramId ? { instagram_user_id: instagramId } : {}) };
+  const identity = { page_id: d.pageId, ...(instagramId && d.platforms.includes("instagram") ? { instagram_user_id: instagramId } : {}) };
   if (d.goal === "engagement") {
     return { name, object_story_spec: { ...identity, photo_data: { image_hash: imageHash, caption: d.text } } };
   }

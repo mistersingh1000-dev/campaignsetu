@@ -1,6 +1,6 @@
-# CampaignSetu — WhatsApp Platform + Lead CRM
+# Las Media Agency — WhatsApp Platform + Lead CRM
 
-This is the **existing CampaignSetu repository**, not the separate Ludhiana Ad Service CRM project.
+This is the **existing Las Media Agency repository**, not the separate Ludhiana Ad Service CRM project.
 
 ## Implemented in source
 - Manual WhatsApp Cloud API connect: each customer pastes their own Meta app IDs, System User token and App Secret (guide at `/api-setup`).
@@ -20,7 +20,7 @@ The `/api/health` route is liveness only; a READY deployment is not proof of wor
 - Repository: https://github.com/mistersingh1000-dev/campaignsetu
 - Main site: https://lasmediaagency.online
 - Legacy URL: https://campaignsetu.vercel.app (retain pending verified Meta callback migration)
-- Separate Ads website: https://ads.lasmediaagency.online (not the CampaignSetu CRM)
+- Separate Ads website: https://ads.lasmediaagency.online (not the Las Media Agency CRM)
 - Vercel project: campaignsetu
 
 ## External production checks still required
@@ -31,7 +31,7 @@ See /api-setup (lib/manual-guide.ts), docs/facebook-customer-onboarding.md and d
 Never commit credentials or customer records. Preserve the current Firebase database and encryption key.
 
 ## WhatsApp enquiries in CRM
-On a genuine signed inbound message, CampaignSetu creates one CRM lead per
+On a genuine signed inbound message, Las Media Agency creates one CRM lead per
 workspace + WhatsApp sender. The lead has a Hot/Warm/Cold score, next action,
 source WhatsApp and first follow-up deadline. Replays and later messages cannot
 overwrite human-edited stages/notes. This does not grant marketing opt-in or
@@ -41,9 +41,9 @@ fails, Inbox/Contacts still function; the owner must review the quota.
 This remains subject to real Meta webhook delivery and end-to-end testing.
 
 ## New domain — Meta account-side checklist (2026-11-05)
-The CampaignSetu Vercel project already hosts `https://lasmediaagency.online`, with `www` redirected to the apex, and `NEXT_PUBLIC_SITE_URL=https://lasmediaagency.online`. Keep existing Firestore, `AUTH_SECRET` and credential encryption key. The Ads subdomain belongs to the separate Ads Vercel project.
+The Las Media Agency Vercel project already hosts `https://lasmediaagency.online`, with `www` redirected to the apex, and `NEXT_PUBLIC_SITE_URL=https://lasmediaagency.online`. Keep existing Firestore, `AUTH_SECRET` and credential encryption key. The Ads subdomain belongs to the separate Ads Vercel project.
 
-For CampaignSetu Meta App 28981912631492578, confirm these exact URLs **have actually been saved**:
+For Meta App 28981912631492578, confirm these exact URLs **have actually been saved**:
 - Website URL: `https://lasmediaagency.online/`
 - App domain: `lasmediaagency.online`
 - Privacy Policy: `https://lasmediaagency.online/privacy`
