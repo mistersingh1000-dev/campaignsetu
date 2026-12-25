@@ -8,3 +8,13 @@ export const AI_CREDIT_PACKS: AiCreditPack[] = [
 ];
 
 export const creditPack = (id: string) => AI_CREDIT_PACKS.find((p) => p.id === id);
+
+/**
+ * Server only. Credits are sold only when the owner has confirmed prices
+ * (AI_CREDITS_SALE_ENABLED=true) and the platform AI key is configured, so
+ * nobody can pay for credits that cannot be used yet.
+ */
+export function creditSalesOpen(): boolean {
+  const provider = process.env.AI_PLATFORM_PROVIDER;
+  return process.env.AI_CREDITS_SALE_ENABLED === "true" && Boolean(process.env.AI_PLATFORM_API_KEY) && ["gemini", "openai", "claude"].includes(String(provider));
+}

@@ -64,7 +64,7 @@ export default function AdminConversations() {
           </thead>
           <tbody>
             {conversations.map((conv) => (
-              <tr key={conv.id} className="border-b border-line hover:bg-white/[0.03]">
+              <tr key={conv.id} className="border-b border-line hover:bg-black/5 dark:hover:bg-white/[0.03]">
                 <td className="px-4 py-3 text-sm font-mono">{conv.userId}</td>
                 <td className="px-4 py-3 text-sm">{conv.contactName || conv.contactPhone}</td>
                 <td className="px-4 py-3 text-sm text-slate-400 truncate">{conv.lastMessage || "—"}</td>

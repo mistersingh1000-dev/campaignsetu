@@ -14,7 +14,7 @@ const LANGUAGES = [["hi_IN", "Hindi"], ["pa_IN", "Punjabi"], ["en_US", "English"
 export function SrtLanguage({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <label className="block text-sm font-medium">Captions ki bhasha
-      <select className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base dark:border-white/20 dark:bg-[#0d1424]" value={value} onChange={(e) => onChange(e.target.value)}>
+      <select className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base dark:border-white/20 dark:bg-surface" value={value} onChange={(e) => onChange(e.target.value)}>
         {LANGUAGES.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select>
     </label>
@@ -140,7 +140,7 @@ export default function NewPost() {
       </Section>
       {problems.filter((p) => !p.must).map((p) => <p key={p.text} className={hintClass}>{p.text}</p>)}
       {error && <Problem>{error}</Problem>}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-[#0d1424]">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-surface">
         <div className="mx-auto max-w-2xl px-4 py-3">
           {stops.length > 0 && !sending && <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">{stops[0]}</p>}
           <button type="button" className={`${primaryButton} w-full`} disabled={sending || stops.length > 0} onClick={() => void submit()}>{sending ? `Upload ho raha hai… ${Math.round(progress! * 100)}%` : later ? "Schedule karein" : "Abhi post karein"}</button>

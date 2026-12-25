@@ -30,7 +30,7 @@ function Kpi({ label, value, hint, icon, tone = "slate", href }: { label: string
     emerald: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300",
     sky: "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-300",
     amber: "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-300",
-    violet: "bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-300",
+    violet: "bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-300",
     slate: "bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300",
   };
   const body = (
@@ -222,7 +222,7 @@ export default function DashboardOverview() {
                         {l.intelligence.priority}
                       </span>
                     )}
-                    <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: (st?.color || "#64748b") + "22", color: st?.color || "#64748b" }}>
+                    <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: (st?.color || "#64748b") + "22", color: `color-mix(in srgb, ${st?.color || "#64748b"} 50%, var(--text))` }}>
                       {st?.label || l.stage}
                     </span>
                     <span className="hidden w-20 text-right text-sm font-semibold tabular-nums md:block">{l.value ? inr(l.value) : "—"}</span>

@@ -95,7 +95,7 @@ export function YoutubeSettings({ value, onChange, scheduled }: { value: Youtube
       <p className="font-semibold">YouTube settings</p>
       {scheduled ? <p className="text-sm text-slate-600 dark:text-slate-400">Video apne time tak private rahega, phir YouTube use public kar dega.</p> : (
         <label className="block text-sm font-medium">Kaun dekh sakta hai
-          <select className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base dark:border-white/20 dark:bg-[#0d1424]" value={value.visibility} onChange={(e) => onChange({ ...value, visibility: e.target.value as YoutubeChoice["visibility"] })}>
+          <select className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base dark:border-white/20 dark:bg-surface" value={value.visibility} onChange={(e) => onChange({ ...value, visibility: e.target.value as YoutubeChoice["visibility"] })}>
             <option value="public">Sab log (public)</option>
             <option value="unlisted">Jiske paas link ho (unlisted)</option>
             <option value="private">Sirf main (private)</option>

@@ -30,7 +30,7 @@ export default function BriefWizard({ steps, start, brief, edit, project, onProj
       <h1 ref={heading} tabIndex={-1} className="mt-3 font-display text-2xl font-bold outline-none">{step.title}</h1>
       {step.hint && <p className={`mt-1 ${hintClass}`}>{step.hint}</p>}
       <div className="mt-5"><BriefFields key={step.id} step={step} brief={brief} edit={edit} project={project} onProject={onProject} /></div>
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-[#0d1424]">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-surface pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10">
         <div className="mx-auto max-w-2xl px-4 py-3">
           {missing.length > 0 && <p className={`mb-2 ${hintClass}`}>Aage badhne ke liye: {missing.map((m) => m.label).join(", ")}</p>}
           <div className="flex gap-3">

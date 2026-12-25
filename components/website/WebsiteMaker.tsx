@@ -123,7 +123,7 @@ export default function WebsiteMaker({ id }: { id: string }) {
         <span role="status" className="text-sm text-slate-600 dark:text-slate-400">{state.saveState === "saved" ? "Saved" : state.saveState === "saving" ? "Save ho raha hai…" : "Save nahi hua, internet check karein"}</span>
       </div>
       <nav aria-label="Website ke hisse" className="mt-1 grid grid-cols-3 gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-white/10">
-        {TABS.map((t) => <button key={t.id} type="button" aria-current={current === t.id ? "step" : undefined} disabled={t.id === "live" && code.length === 0} onClick={() => go(t.id)} className={`min-h-[44px] rounded-lg px-1 text-sm font-semibold disabled:opacity-50 ${current === t.id ? "bg-white shadow-sm dark:bg-[#0d1424]" : ""}`}>{t.label}</button>)}
+        {TABS.map((t) => <button key={t.id} type="button" aria-current={current === t.id ? "step" : undefined} disabled={t.id === "live" && code.length === 0} onClick={() => go(t.id)} className={`min-h-[44px] rounded-lg px-1 text-sm font-semibold disabled:opacity-50 ${current === t.id ? "bg-surface shadow-sm" : ""}`}>{t.label}</button>)}
       </nav>
 
       {current === "questions" && (

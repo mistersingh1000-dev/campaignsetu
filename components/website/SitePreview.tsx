@@ -39,12 +39,12 @@ export default function SitePreview({ files, pictures }: { files: CodeFile[]; pi
   const bar = (
     <div className="flex flex-wrap items-center gap-2">
       {(["phone", "computer"] as const).map((d) => <button key={d} type="button" aria-pressed={device === d} onClick={() => setDevice(d)} className={`${choiceClass(device === d)} min-h-[44px] px-4 text-sm font-semibold`}>{d === "phone" ? "Phone" : "Computer"}</button>)}
-      {pages.length > 1 && <select aria-label="Page" className="min-h-[44px] min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-base dark:border-white/20 dark:bg-[#0d1424]" value={current} onChange={(e) => setPage(e.target.value)}>{pages.map((p) => <option key={p}>{p}</option>)}</select>}
+      {pages.length > 1 && <select aria-label="Page" className="min-h-[44px] min-w-0 rounded-xl border border-slate-300 bg-surface px-3 text-base dark:border-white/20" value={current} onChange={(e) => setPage(e.target.value)}>{pages.map((p) => <option key={p}>{p}</option>)}</select>}
       <button type="button" className={`${ghostButton} !min-h-[44px] ml-auto !text-sm`} onClick={() => setFull(!full)}>{full ? "Band karein" : "Badi karein"}</button>
     </div>
   );
   return (
-    <div className={full ? "fixed inset-0 z-[80] flex flex-col gap-2 bg-white p-2 dark:bg-[#0d1424]" : "space-y-3"}>
+    <div className={full ? "fixed inset-0 z-[80] flex flex-col gap-2 bg-surface p-2" : "space-y-3"}>
       {bar}
       <div ref={box} className={`overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-white/20 ${full ? "min-h-0 flex-1" : ""}`} style={full ? undefined : { height: 620 }}>
         <iframe

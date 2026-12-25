@@ -62,7 +62,7 @@ export default function MessageUsage() {
                 <span className="muted block text-xs">{current.billable[c] || 0} chargeable</span>
               </p>
             ))}
-            <p className="rounded-xl bg-indigo-500/10 p-4">
+            <p className="rounded-xl bg-emerald-500/10 p-4">
               <strong className="text-xl">{money(current.estimatedCharge)}</strong>
               <span className="block text-sm">Estimated charge</span>
             </p>

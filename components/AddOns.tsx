@@ -32,7 +32,7 @@ export default function AddOns() {
   const [busy, setBusy] = useState(""), [error, setError] = useState(""), [notice, setNotice] = useState("");
 
   const apply = (d: Summary) => { setS(d); setUrl(d.webhook.url); setEnabled(d.webhook.enabled); };
-  useEffect(() => { fetch("/api/dashboard/add-ons", { cache: "no-store" }).then((r) => r.json()).then(apply).catch(() => setError("Load nahi ho paya.")); }, []);
+  useEffect(() => { fetch("/api/dashboard/add-ons", { cache: "no-store" }).then(async (r) => { const d = await r.json(); if (!r.ok || !d?.webhook) throw Error(); apply(d); }).catch(() => setError("Load nahi ho paya. Dobara login karke try karein.")); }, []);
 
   async function act(action: string, ok: string) {
     setBusy(action); setError(""); setNotice("");
@@ -48,7 +48,7 @@ export default function AddOns() {
   if (!s) return <p className="p-6 text-sm">{error || "Loading…"}</p>;
   return (
     <div className="space-y-6">
-      <div className="rounded-[28px] bg-gradient-to-r from-[#0d9f67] to-[#10b981] p-7 text-white shadow-xl">
+      <div className="rounded-[28px] bg-gradient-to-r from-emerald-700 to-emerald-600 p-7 text-white shadow-xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">Add-ons & Connections</p>
         <h1 className="mt-2 text-3xl font-bold">Sab kuch ek jagah</h1>
         <p className="mt-2 max-w-3xl text-white/85">Meta ads ki leads, WhatsApp API, Messenger/Instagram DMs, AI chatbot aur aapke baahar ke tools (Zapier, Pabbly, Google Sheets) yahan se jodein.</p>

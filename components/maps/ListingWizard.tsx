@@ -280,7 +280,7 @@ export default function ListingWizard({ id }: { id: string }) {
           {listingSteps.map((s) => (
             <li key={s.id}>
               <button type="button" aria-label={`${s.label}${stepDone(s.id) ? ", pura" : ""}`} aria-current={s.id === step ? "step" : undefined} onClick={() => go(s.id)} className="flex min-h-[44px] w-full flex-col justify-center">
-                <span className={`block h-2 w-full rounded-full ${stepDone(s.id) ? "bg-emerald-600" : "bg-slate-300 dark:bg-white/20"} ${s.id === step ? "ring-2 ring-emerald-600 ring-offset-2 dark:ring-offset-[#070b14]" : ""}`} />
+                <span className={`block h-2 w-full rounded-full ${stepDone(s.id) ? "bg-emerald-600" : "bg-slate-300 dark:bg-white/20"} ${s.id === step ? "ring-2 ring-emerald-600 ring-offset-2 dark:ring-offset-page" : ""}`} />
               </button>
             </li>
           ))}
@@ -315,7 +315,7 @@ export default function ListingWizard({ id }: { id: string }) {
 
       {step !== "review" && here.length > 0 && input.kind && <div className="mt-6"><h2 className="mb-2 font-semibold">Is step me baaki</h2><Pending checks={here} /></div>}
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-[#0d1424]">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:left-[260px] dark:border-white/10 dark:bg-surface">
         <div className="mx-auto flex max-w-2xl gap-3 px-4 py-3">
           {index > 0 && <button type="button" className={`${ghostButton} ${step === "review" ? "flex-1" : ""}`} onClick={() => go(listingSteps[index - 1].id)}>Peeche</button>}
           {step !== "review" && <button type="button" className={`${primaryButton} flex-1`} disabled={step === "kind" && !input.kind} onClick={() => go(listingSteps[index + 1].id)}>Aage</button>}
