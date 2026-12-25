@@ -109,7 +109,7 @@ export default function GoLivePanel({ project, onChange, onZip }: { project: Mak
                 </button>
                 {open === s.id && (
                   <div className="space-y-4 px-4 pb-4">
-                    <ol className="list-decimal space-y-2 pl-5 text-[15px] leading-relaxed">{s.lines.map((l) => <li key={l} className="break-words">{l}</li>)}</ol>
+                    {s.lines.length === 1 ? <p className="text-[15px] leading-relaxed">{s.lines[0]}</p> : <ol className="list-decimal space-y-2 pl-5 text-[15px] leading-relaxed">{s.lines.map((l) => <li key={l} className="break-words">{l}</li>)}</ol>}
                     {s.note && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">{s.note}</p>}
                     {s.links && s.links.length > 0 && <ul className="space-y-1">{s.links.map((l) => <li key={l.url + l.label}><a href={l.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex min-h-[44px] items-center`}>{l.label} ↗</a></li>)}</ul>}
                     {s.tool === "domain" && <DomainTool project={project} plan={plan} change={change} />}

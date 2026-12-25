@@ -139,7 +139,7 @@ export default function WebsiteMaker({ id }: { id: string }) {
             : (
               <>
                 <div>
-                  <h1 className="font-display text-2xl font-bold">{again ? "Website dobara banayein" : `${project.name} ki website banayein`}</h1>
+                  <h1 className="font-display text-2xl font-bold">{again ? "Website dobara banayein" : `${websiteKind.title(project.brief) || "Aapke business"} ki website banayein`}</h1>
                   {again && <p className={`mt-1 ${hintClass}`}>Abhi wali website pichle version me rahegi. <button type="button" className={`${linkClass} min-h-[44px]`} onClick={() => setAgain(false)}>Abhi wali dekhein</button></p>}
                 </div>
                 <BuildPanel kind={websiteKind} state={{ ...state, build: (p, c) => { setAgain(false); return state.build(p, c); }, replaceCode: async (b) => { await state.replaceCode(b); setAgain(false); } }} button="Website banayein"

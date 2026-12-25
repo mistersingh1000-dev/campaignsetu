@@ -50,7 +50,7 @@ function FileRow({ project, file, onProject }: { project: MakerProject; file: Ma
       <div className="flex items-center gap-3">
         {file.mime.startsWith("image/")
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={fileUrl(project.id, file.id)} alt="" className="h-16 w-16 shrink-0 rounded-lg bg-slate-100 object-contain dark:bg-white/10" />
+          ? <img src={fileUrl(project.id, file.id)} alt="" className="h-16 w-16 shrink-0 rounded-lg bg-slate-100 object-contain" />
           : <span className="grid h-16 w-16 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs font-bold dark:bg-white/10">{file.mime === "text/plain" ? "TXT" : "PDF"}</span>}
         <span className="min-w-0 flex-1 break-words text-sm font-medium">{file.name}</span>
         <button type="button" disabled={busy} onClick={() => void run("DELETE")} className="min-h-[44px] shrink-0 px-2 text-sm font-semibold text-red-600 dark:text-red-300">Hatayein</button>

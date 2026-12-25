@@ -19,6 +19,7 @@ export function useMakerProject(id: string) {
   const waiting = useRef<Change>({});
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const here = useRef(true);
 
   const open = useCallback((d: Opened) => { setProject(d.project); setCode(d.code); }, []);
   const load = useCallback(async () => {
@@ -60,15 +61,17 @@ export function useMakerProject(id: string) {
   const setFiles = useCallback((p: MakerProject) => setProject((now) => (now ? { ...now, files: p.files } : now)), []);
 
   useEffect(() => {
+    here.current = true;
     const leave = () => { if (document.visibilityState === "hidden") void save().catch(() => {}); };
     document.addEventListener("visibilitychange", leave);
-    return () => { document.removeEventListener("visibilitychange", leave); void save().catch(() => {}); };
+    return () => { here.current = false; document.removeEventListener("visibilitychange", leave); void save().catch(() => {}); };
   }, [save]);
 
   /** Asks every few seconds until a build that this page is not connected to has finished. */
   const follow = useCallback(async () => {
     setWritten((w) => w ?? "");
-    for (;;) {
+    // The server gives up on a stuck build after 6 minutes, so 8 minutes always covers it.
+    for (let tries = 0; tries < 120 && here.current; tries++) {
       await new Promise((r) => setTimeout(r, 4000));
       const d = await makerApi<Opened>(`projects/${id}`).catch(() => null);
       if (d && d.project.status !== "building") {
@@ -77,6 +80,7 @@ export function useMakerProject(id: string) {
         return;
       }
     }
+    if (here.current) setError("Website ka haal pata nahi chala. Internet check karke page dobara kholein.");
   }, [id, open]);
 
   useEffect(() => {
