@@ -32,7 +32,7 @@ export default function AddOns() {
   const [busy, setBusy] = useState(""), [error, setError] = useState(""), [notice, setNotice] = useState("");
 
   const apply = (d: Summary) => { setS(d); setUrl(d.webhook.url); setEnabled(d.webhook.enabled); };
-  useEffect(() => { fetch("/api/dashboard/add-ons", { cache: "no-store" }).then((r) => r.json()).then(apply).catch(() => setError("Load nahi ho paya.")); }, []);
+  useEffect(() => { fetch("/api/dashboard/add-ons", { cache: "no-store" }).then(async (r) => { const d = await r.json(); if (!r.ok || !d?.webhook) throw Error(); apply(d); }).catch(() => setError("Load nahi ho paya. Dobara login karke try karein.")); }, []);
 
   async function act(action: string, ok: string) {
     setBusy(action); setError(""); setNotice("");

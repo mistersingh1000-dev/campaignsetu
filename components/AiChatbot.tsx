@@ -26,7 +26,7 @@ export default function AiChatbot() {
   const [busy, setBusy] = useState(""), [error, setError] = useState(""), [notice, setNotice] = useState("");
 
   const apply = (d: State) => { setS(d); setForm((f) => f || d.settings); };
-  useEffect(() => { fetch("/api/dashboard/ai-chatbot", { cache: "no-store" }).then((r) => r.json()).then(apply).catch(() => setError("Load nahi ho paya.")); }, []);
+  useEffect(() => { fetch("/api/dashboard/ai-chatbot", { cache: "no-store" }).then(async (r) => { const d = await r.json(); if (!r.ok || !d?.settings) throw Error(); apply(d); }).catch(() => setError("Load nahi ho paya.")); }, []);
 
   async function act(action: string, extra: Record<string, unknown> = {}, ok = "Saved.") {
     setBusy(action); setError(""); setNotice("");
