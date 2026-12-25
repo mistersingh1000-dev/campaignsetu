@@ -77,6 +77,9 @@ jobs:
       - name: Test Ad Maker checks, Meta publishing and lead alerts
         run: node --test tests/ad-maker.test.cjs
 
+      - name: Test Website Maker questions, AI build, uploads and publishing guide
+        run: node --test tests/website-maker.test.cjs
+
       - name: Test shared Google sign-in
         run: node --test tests/google-oauth.test.cjs
 

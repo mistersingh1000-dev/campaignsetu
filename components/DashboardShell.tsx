@@ -56,6 +56,7 @@ const groups: Group[] = [
       { label: "Google Ads", href: "/dashboard/google-ads", icon: "search" },
       { label: "YouTube Ads", href: "/dashboard/youtube-ads", icon: "play" },
       { label: "Google Maps", href: "/dashboard/google-maps", icon: "pin" },
+      { label: "Website Maker", href: "/dashboard/website-maker", icon: "globe" },
       { label: "App Maker", href: "/dashboard/app-maker", icon: "phone" },
       { label: "Social Media Manager", href: "/dashboard/social", icon: "send" },
       { label: "Media Library", href: "/dashboard/media", icon: "report" },
@@ -316,8 +317,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         <main className="min-h-[calc(100vh-3.5rem)]">{children}</main>
       </div>
 
-      {/* The ad, listing, app and post screens and the inbox keep their own controls at the bottom of the screen. */}
-      {!/^\/dashboard\/(ad-maker|google-ads|youtube-ads|google-maps|app-maker|social)\/.|^\/dashboard\/chat$/.test(pathname) && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-surface/95">
+      {/* The ad, listing, website, app and post screens and the inbox keep their own controls at the bottom of the screen. */}
+      {!/^\/dashboard\/(ad-maker|google-ads|youtube-ads|google-maps|website-maker|app-maker|social)\/.|^\/dashboard\/chat$/.test(pathname) && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-surface/95">
         <span className="px-2 text-slate-500">Design:</span>
         {(["1", "2"] as const).map((v) => (
           <button
