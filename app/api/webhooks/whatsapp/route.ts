@@ -17,7 +17,6 @@ import { whatsappMessageAlreadyProcessed } from "@/lib/webhook-idempotency";
 import { saveWhatsAppLead } from "@/lib/crm-db";
 import { recordMessageUsage } from "@/lib/message-usage";
 
-import { digestCoexistenceChange } from "@/lib/coexistence-sync";
 import { decryptCredential } from "@/lib/credential-crypto";
 import { hashVerifyToken, signedByAny } from "@/lib/manual-connect";
 
@@ -131,8 +130,6 @@ export async function POST(req: Request) {
             if (campaignId) campaignsToRefresh.add(campaignId);
           }
         }
-
-        if (await digestCoexistenceChange(db, owner, phoneNumberId, String(change.field || ""), value)) continue;
 
         for (const msg of value?.messages || []) {
           const from = msg?.from;

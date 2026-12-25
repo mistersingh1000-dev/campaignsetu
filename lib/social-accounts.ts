@@ -26,7 +26,8 @@ export function socialConfigStatus() {
   const site = Boolean(process.env.NEXT_PUBLIC_SITE_URL);
   const meta = Boolean(site && process.env.NEXT_PUBLIC_META_APP_ID && process.env.META_APP_SECRET);
   const twitter = Boolean(site && process.env.X_CLIENT_ID && process.env.X_CLIENT_SECRET);
-  const whatsapp = Boolean(process.env.NEXT_PUBLIC_META_APP_ID && process.env.NEXT_PUBLIC_META_CONFIG_ID);
+  // WhatsApp is connected manually with each customer's own Meta app credentials.
+  const whatsapp = true;
   return { facebook: meta, instagram: meta, twitter, whatsapp };
 }
 

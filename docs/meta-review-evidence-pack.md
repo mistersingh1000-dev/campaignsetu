@@ -49,13 +49,12 @@ The Meta Data handling and Reviewer instructions sections both passed validation
 
 ## Genuine WhatsApp review recording shot list
 
-1. Open Channels and the Business App coexistence connection entry point.
-2. Complete the actual Meta flow with an eligible, explicitly authorized Business App number. Keep the mobile app installed and signed in. Do not use standard registration as a workaround.
-3. If Meta says the business cannot onboard customers, record that blocker and stop the connection demonstration. Do not claim connection from Facebook login alone.
+1. Open Channels and the Manual API Connect form.
+2. Paste the Phone Number ID, WABA ID, System User token and App Secret from the customer's own Published Meta app.
+3. If Meta rejects the token or number, record that blocker and stop the connection demonstration.
 4. Once connection succeeds, verify displayed account/number and requested webhook subscriptions.
 5. Use a consenting second test number. Show inbound message in the panel, a mobile-sent echo once in the same thread, and a panel reply delivered to the recipient. Record timestamps and masked numbers.
 6. Show opted-in template workflow only with actual Meta-approved templates and consent. A lead form submission does not create WhatsApp marketing consent or open a reply window.
-7. Show optional history/contact consent and sync status. Historical imports must not fire chatbot replies or change opt-out records.
 
 ## Recording acceptance checklist
 

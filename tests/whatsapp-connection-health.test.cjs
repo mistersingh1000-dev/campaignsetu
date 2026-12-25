@@ -23,7 +23,7 @@ test("read-only Graph checks verify phone, unique inbox routing and WABA subscri
  const {db,email,route}=fixture(),original=global.fetch,app=process.env.NEXT_PUBLIC_META_APP_ID;
  const requested=[];
  process.env.NEXT_PUBLIC_META_APP_ID="123";
- db.map.set("users/"+email,{email,phone_number_id:"456",waba_id:"789",wa_registered:true,wa_coexistence:true});
+ db.map.set("users/"+email,{email,phone_number_id:"456",waba_id:"789",wa_registered:true});
  global.fetch=async(url,options)=>{
   requested.push({url,method:options?.method||"GET",auth:options?.headers?.Authorization});
   return new Response(JSON.stringify(String(url).includes("subscribed_apps")?{data:[{id:"123"}]}:{id:"456",display_phone_number:"+1 555 000 1234"}),{status:200});
@@ -32,7 +32,6 @@ test("read-only Graph checks verify phone, unique inbox routing and WABA subscri
   const r=await route.GET();assert.equal(r.status,200);
   assert.equal(r.body.connected,true);assert.equal(r.body.phone,"confirmed");
   assert.equal(r.body.routing,"unique");assert.equal(r.body.webhookApp,"confirmed");
-  assert.equal(r.body.coexistence,true);
   assert.equal(r.body.inboxDelivery,"requires_real_message_test");
   assert.equal(r.body.mobileEcho,"requires_real_message_test");
   assert.equal(requested.length,2);assert.ok(requested.every(x=>x.method==="GET"));

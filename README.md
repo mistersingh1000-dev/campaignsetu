@@ -3,7 +3,7 @@
 This is the **existing CampaignSetu repository**, not the separate Ludhiana Ad Service CRM project.
 
 ## Implemented in source
-- WhatsApp Business Platform Embedded Signup and Business App coexistence onboarding logic.
+- Manual WhatsApp Cloud API connect: each customer pastes their own Meta app IDs, System User token and App Secret (guide at `/api-setup`).
 - Customer chat inbox, contacts, webhook ingestion, delivery statuses and rule-based automated replies.
 - Facebook Lead Ads Page authorization, signed leadgen webhook ingestion and CRM pipeline.
 - Customer CRM plans, trials, support tickets, encrypted credentials and admin tools.
@@ -24,10 +24,10 @@ The `/api/health` route is liveness only; a READY deployment is not proof of wor
 - Vercel project: campaignsetu
 
 ## External production checks still required
-Meta App Review and publication, real customer WhatsApp coexistence onboarding, history/contact/mobile echo sync, real signed Facebook lead event, messaging delivery, and payment-provider approval/testing are not proven by source tests.
+Meta App Review and publication, a real customer manual API connect with a Published Meta app, real signed Facebook lead event, messaging delivery, and payment-provider approval/testing are not proven by source tests.
 Do not claim Meta approval or live customer delivery without evidence.
 
-See docs/META_APPROVAL_READINESS.md, docs/coexistence-reviewer-validation.md, docs/facebook-customer-onboarding.md and docs/meta-review-evidence-pack.md.
+See /api-setup (lib/manual-guide.ts), docs/facebook-customer-onboarding.md and docs/meta-review-evidence-pack.md.
 Never commit credentials or customer records. Preserve the current Firebase database and encryption key.
 
 ## WhatsApp enquiries in CRM
@@ -53,6 +53,6 @@ For CampaignSetu Meta App 28981912631492578, confirm these exact URLs **have act
 - WhatsApp callback URL: `https://lasmediaagency.online/api/webhooks/whatsapp` (use existing `WHATSAPP_WEBHOOK_TOKEN` privately in Meta)
 - Facebook Page leadgen callback URL: `https://lasmediaagency.online/api/webhooks/facebook-leads` (use existing `FACEBOOK_LEAD_WEBHOOK_TOKEN` privately in Meta)
 
-Meta verification, business/app permissions, actual webhook subscriptions, real signed delivery, customer number coexistence, and actual payment remain **unverified** by DNS/code deployment. Verify true Meta callback subscriptions and signed events before disabling old URLs. Reviewer demo, support and data-handling instructions must use the new canonical origin.
+Meta verification, business/app permissions, actual webhook subscriptions, real signed delivery, and actual payment remain **unverified** by DNS/code deployment. Verify true Meta callback subscriptions and signed events before disabling old URLs. Reviewer demo, support and data-handling instructions must use the new canonical origin.
 
 - Meta App Settings → Basic → User Data Deletion Instructions URL: `https://lasmediaagency.online/data-deletion` (public instructions; actual requests require support-side identity verification and manual processing). Do not claim that records are automatically removed when Meta access is revoked.

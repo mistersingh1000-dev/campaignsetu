@@ -143,7 +143,7 @@ export const faqs = [
   },
   {
     q: "Can I use an existing WhatsApp number?",
-    a: "It depends on the number's current WhatsApp setup and Meta's supported migration or coexistence options at the time you onboard it. Talk to support before deleting an existing account without confirming the migration path.",
+    a: "Yes, if the number is not active in the WhatsApp or WhatsApp Business app. A number already in the app must be removed from it before you add it to your Meta app; talk to support first if you are unsure.",
   },
   {
     q: "Can I send bulk or marketing messages?",
