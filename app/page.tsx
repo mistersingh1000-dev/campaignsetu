@@ -43,7 +43,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={160}>
               <p className="muted mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
-                WhatsApp API, CRM, Facebook and Instagram ads, Google Maps listing and social media posting work together in a single dashboard. Google and YouTube ads, websites, mobile apps and prompt engineering are being added to it.
+                WhatsApp API, CRM, Facebook and Instagram ads, Google Maps listing, social media posting and Android app building work together in a single dashboard. Google and YouTube ads, websites and prompt engineering are being added to it.
               </p>
             </Reveal>
             <Reveal delay={240}>

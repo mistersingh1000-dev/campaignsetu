@@ -296,7 +296,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard/lead-crm"
-              className="hidden items-center gap-1.5 rounded-lg bg-emerald px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg bg-emerald px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:inline-flex"
             >
               <span className="text-sm leading-none">+</span> New lead
             </Link>
