@@ -20,9 +20,15 @@ export type BriefOption = {
 
 export type FileKind = "logo" | "photo" | "sample" | "document";
 
+type Asked = { id: string; hint?: string; prompt: string; required?: boolean };
+type Choice<K> = Asked & { kind: K; label?: string; options: BriefOption[] };
+type Written<K> = Asked & { kind: K; label: string; placeholder?: string; max: number; input?: "tel" | "url" | "email" };
+
 export type BriefField =
-  | { id: string; kind: "one" | "many"; label?: string; hint?: string; options: BriefOption[]; prompt: string; required?: boolean }
-  | { id: string; kind: "text" | "area"; label: string; hint?: string; placeholder?: string; max: number; input?: "tel" | "url" | "email"; prompt: string; required?: boolean }
+  | Choice<"one">
+  | Choice<"many">
+  | Written<"text">
+  | Written<"area">
   | { id: string; kind: "files"; label: string; hint?: string; accepts: FileKind };
 
 export type BriefStep = { id: string; title: string; hint?: string; fields: BriefField[] };
