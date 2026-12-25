@@ -10,7 +10,7 @@ export const services: Service[] = [
   { title: "WhatsApp API & CRM", desc: "Leads, inbox, template campaigns and chatbot replies in one CRM.", icon: "whatsapp", live: true },
   { title: "Facebook & Meta Ads", desc: "Build a Meta ad from your phone by answering simple questions.", icon: "facebook", live: true },
   { title: "Instagram Ads", desc: "Reach customers on Instagram from the same Ad Maker.", icon: "spark", live: true },
-  { title: "Social Media Management", desc: "Publish or schedule posts on your Facebook Page and Instagram.", icon: "send", live: true },
+  { title: "Social Media Management", desc: "Publish or schedule posts, reels and stories on Facebook and Instagram.", icon: "send", live: true },
   { title: "Google Ads", desc: "Show up when people search for what you sell.", icon: "search", live: false },
   { title: "YouTube Ads", desc: "Promote your business with video ads on YouTube.", icon: "play", live: false },
   { title: "Google Maps Listing", desc: "Prepare your listing step by step and put your shop on Google Maps.", icon: "pin", live: true },

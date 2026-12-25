@@ -212,61 +212,6 @@ export async function completeTwitterAuth(db: Firestore, userId: string, code: s
   return { id: docId, username: user.username };
 }
 
-export async function publishToFacebook(account: StoredSocialAccount, payload: { text: string; mediaUrl?: string; mediaType?: string }) {
-  const token = decryptCredential(account.encryptedToken);
-  if (!token) throw Error("missing_facebook_token");
-  const version = process.env.WHATSAPP_API_VERSION || "v26.0";
-  const base = `https://graph.facebook.com/${version}/${account.accountId}`;
-  let endpoint = `${base}/feed`;
-  const body: Record<string, string> = { message: payload.text };
-  if (payload.mediaUrl && payload.mediaType === "image") {
-    endpoint = `${base}/photos`;
-    body.url = payload.mediaUrl;
-    body.caption = payload.text;
-  } else if (payload.mediaUrl && payload.mediaType === "video") {
-    endpoint = `${base}/videos`;
-    body.file_url = payload.mediaUrl;
-    body.description = payload.text;
-  }
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    cache: "no-store",
-  });
-  const data = await res.json();
-  if (!res.ok) throw Error(data?.error?.message || "facebook_publish_failed");
-  return data;
-}
-
-export async function publishToInstagram(account: StoredSocialAccount, payload: { text: string; mediaUrl?: string; mediaType?: string }) {
-  if (!payload.mediaUrl) throw Error("Instagram requires an image or video URL.");
-  const token = decryptCredential(account.encryptedToken);
-  if (!token) throw Error("missing_instagram_token");
-  const version = process.env.WHATSAPP_API_VERSION || "v26.0";
-  const base = `https://graph.facebook.com/${version}/${account.accountId}`;
-  const containerBody = payload.mediaType === "video"
-    ? { media_type: "REELS", video_url: payload.mediaUrl, caption: payload.text }
-    : { image_url: payload.mediaUrl, caption: payload.text };
-  const createRes = await fetch(`${base}/media`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify(containerBody),
-    cache: "no-store",
-  });
-  const createData = await createRes.json();
-  if (!createRes.ok || !createData.id) throw Error(createData?.error?.message || "instagram_container_failed");
-  const pubRes = await fetch(`${base}/media_publish`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ creation_id: createData.id }),
-    cache: "no-store",
-  });
-  const pubData = await pubRes.json();
-  if (!pubRes.ok) throw Error(pubData?.error?.message || "instagram_publish_failed");
-  return pubData;
-}
-
 export async function publishToTwitter(account: StoredSocialAccount, payload: { text: string }) {
   const token = decryptCredential(account.encryptedToken);
   if (!token) throw Error("missing_twitter_token");
