@@ -44,7 +44,6 @@ export default function ChannelsPage() {
 
       <div className="mt-8 rounded-3xl border p-6 md:p-8" style={{ borderColor: "var(--line)" }}>
         <h2 className="text-2xl font-bold">Already using WhatsApp Business App?</h2>
-        <span className="mt-3 inline-flex rounded-full bg-emerald/15 px-3 py-1 text-xs font-bold text-emerald">COEXISTENCE</span>
         <p className="muted mt-4 max-w-3xl text-sm leading-relaxed">Agar number abhi WhatsApp Business app me chal raha hai, to manual API par lane se pehle support se baat karein. Bina soche WhatsApp account delete na karein, purani chats chali jayengi.</p>
       </div>
 

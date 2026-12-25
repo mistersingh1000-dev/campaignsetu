@@ -17,8 +17,6 @@ type Health = {
   metaApiVersion: string;
   externalMetaChecks: string[];
   trialDays?: number;
-  providerMode?: boolean;
-  creditLineMode?: boolean;
 };
 
 type MetaReadiness = {
@@ -171,9 +169,9 @@ export default function SystemHealth() {
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-semibold">Provider-mode configuration</h2>
+        <h2 className="font-display text-xl font-semibold">Optional configuration</h2>
         <p className="muted mt-1 text-sm leading-relaxed">
-          Provider settings become required when one-click multi-client provider mode is enabled. Credit-line settings stay optional unless you explicitly enable provider billing.
+          These settings are optional. Customers connect WhatsApp with their own Meta app, so no platform provider setup is needed.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {optional.map((check) => <HealthCard key={check.id} check={check} />)}

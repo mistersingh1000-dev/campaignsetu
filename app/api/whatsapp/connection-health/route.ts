@@ -20,14 +20,14 @@ export async function GET() {
   if(!user) return NextResponse.json({error:"account_not_found"},{status:404});
   const connected=user.wa_registered===true&&Boolean(user.phone_number_id);
   const result:{
-    connected:boolean;coexistence:boolean;
+    connected:boolean;
     phone:"confirmed"|"unavailable"|"not_connected";
     routing:"unique"|"missing"|"ambiguous"|"not_checked";
     webhookApp:"confirmed"|"not_seen"|"unavailable"|"not_checked";
     inboxDelivery:"requires_real_message_test";mobileEcho:"requires_real_message_test";
     steps:string[];
   }={
-    connected,coexistence:(user as any).wa_coexistence===true,
+    connected,
     phone:connected?"unavailable":"not_connected",
     routing:"not_checked",webhookApp:"not_checked",
     inboxDelivery:"requires_real_message_test",

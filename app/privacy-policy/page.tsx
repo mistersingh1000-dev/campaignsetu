@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
               2. Meta Platform &amp; WhatsApp Business Data Usage
             </h2>
             <p>
-              When you connect your Facebook Page, Instagram Business Account, or WhatsApp Business Account (WABA) through Meta Embedded Signup or OAuth, we access and process only the data strictly required to operate your CRM features:
+              When you connect your Facebook Page, Instagram Business Account, or WhatsApp Business Account (WABA) by entering your own Meta app credentials (manual API connect) or through Facebook login, we access and process only the data strictly required to operate your CRM features:
             </p>
             <ul className="list-disc pl-6 mt-2 space-y-1 text-slate-300">
               <li>Business Portfolio IDs, Page IDs, Instagram Business IDs, and WhatsApp Business Account IDs.</li>

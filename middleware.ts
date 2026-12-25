@@ -28,8 +28,7 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith("/api/admin/") ||
     pathname.startsWith("/api/dashboard/") ||
     pathname.startsWith("/api/payments/") ||
-    pathname === "/api/orders" ||
-    pathname.startsWith("/api/embedded-signup/");
+    pathname === "/api/orders";
 
   // Public pages (including the Las Media Agency homepage) remain public.
   if (!isProtected) {
@@ -68,6 +67,5 @@ export const config = {
     "/api/dashboard/:path*",
     "/api/payments/:path*",
     "/api/orders",
-    "/api/embedded-signup/:path*",
   ],
 };
