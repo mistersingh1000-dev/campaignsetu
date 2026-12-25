@@ -40,7 +40,7 @@ export default function AiConnect({ onChange }: { onChange: (provider: AiProvide
         ))}
       </div>
       {connected && (ready ? (
-        <p className={hintClass}>{ai.name} juda hai (key …{ready.ending}). Kharcha aapke {ai.name} account se hota hai.{" "}
+        <p className={hintClass}>{ai.name} juda hai (key …{ready.ending}). Kharcha aapke {ai.name} account se hota hai. AI chatbot bhi yahi key use karta hai, hatane par wahan se bhi hat jayegi.{" "}
           <button type="button" disabled={busy} className={`${linkClass} min-h-[44px]`} onClick={() => void run(() => makerApi(`ai?provider=${chosen}`, "DELETE"))}>Hatayein</button>
         </p>
       ) : (

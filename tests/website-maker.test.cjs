@@ -25,7 +25,7 @@ const chunks=(s,n=50)=>s.match(new RegExp(`[\\s\\S]{1,${n}}`,'g'));
 const gemini=answer=>{const calls=[];const request=async(url,init={})=>{calls.push({url:String(url),body:init.body&&JSON.parse(init.body),headers:init.headers});if(!init.body)return new Response('{}');const text=typeof answer==='function'?answer(calls.length):answer;return text instanceof Response?text:sse([...chunks(text).map(t=>({candidates:[{content:{parts:[{text:t}]}}]})),{candidates:[{finishReason:'STOP'}]}]);};return {calls,request};};
 async function setup(server){
  const db=new DB();
- await store.saveAiKey(db,OWNER,'gemini',KEY,server.request);
+ await store.connectAi(db,OWNER,'gemini',KEY,server.request);
  const p=await store.createProject(db,OWNER,'website');
  await store.updateProject(db,OWNER,p.id,{brief:answers});
  return {db,id:p.id};
@@ -78,7 +78,7 @@ test('a website is built once, changed and undone, and the key stays encrypted',
  const server=gemini(n=>n===2?SITE:changed);
  const {db,id}=await setup(server);
  assert.ok(!JSON.stringify([...db.map]).includes(KEY));
- assert.deepEqual(await store.getAiKey(db,OWNER),{provider:'gemini',apiKey:KEY});
+ assert.deepEqual(await load('lib/ai-keys.ts').getAiKey(db,OWNER),{provider:'gemini',apiKey:KEY});
  let p=await store.addFile(db,OWNER,id,{kind:'photo',mime:'image/jpeg',name:'IMG.jpg',data:JPEG});
  assert.equal(p.files[0].path,'images/photo-1.jpg');
  const first=await store.startBuild(db,OWNER,id,{provider:'gemini'},server.request);

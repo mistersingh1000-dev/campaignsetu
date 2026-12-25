@@ -1,7 +1,7 @@
 import type { Firestore } from "firebase-admin/firestore";
-import { decryptCredential, encryptCredential } from "../credential-crypto";
+import { getAiKey, storeAiKey } from "../ai-keys";
 import { askAi, checkAiKey, AiError, type AiFile } from "./ai";
-import { AI_PROVIDERS, aiProvider, type AiProvider } from "./ai-providers";
+import { aiProvider } from "./ai-providers";
 import { cleanBrief, missingAnswers, oneLine, type Brief, type FileKind } from "./brief";
 import { CodeError, mergeCode, parseCode, type CodeFile } from "./code";
 import { isMakerKind, makerKind, type MakerFile, type MakerKindId } from "./kinds";
@@ -46,35 +46,15 @@ const LOCK_MS = 6 * 60 * 1000;
 const projects = (db: Firestore) => db.collection("maker_projects");
 const codes = (db: Firestore) => db.collection("maker_code");
 const parts = (db: Firestore) => db.collection("maker_file_parts");
-const keys = (db: Firestore) => db.collection("ai_connections");
-const keyId = (userId: string, provider: AiProvider) => `${userId}_${provider}`;
 
-/* AI accounts */
-
-export async function saveAiKey(db: Firestore, userId: string, provider: unknown, value: unknown, request: typeof fetch = fetch) {
+/** Checks a pasted key with its provider, then saves it for every AI feature. */
+export async function connectAi(db: Firestore, userId: string, provider: unknown, value: unknown, request: typeof fetch = fetch) {
   const ai = aiProvider(provider);
   if (!ai) throw new MakerError("AI chunein.");
   const key = String(value || "").trim();
   if (!/^[\x21-\x7e]{20,400}$/.test(key)) throw new MakerError("API key poori paste karein.");
   await checkAiKey(ai.id, key, request);
-  await keys(db).doc(keyId(userId, ai.id)).set({ userId, provider: ai.id, key: encryptCredential(key), ending: key.slice(-4), connectedAt: new Date().toISOString() });
-}
-
-export async function removeAiKey(db: Firestore, userId: string, provider: unknown) {
-  const ai = aiProvider(provider);
-  if (ai) await keys(db).doc(keyId(userId, ai.id)).delete();
-}
-
-export async function listAiKeys(db: Firestore, userId: string): Promise<{ provider: AiProvider; ending: string }[]> {
-  const found = await Promise.all(AI_PROVIDERS.map((p) => keys(db).doc(keyId(userId, p.id)).get()));
-  return found.flatMap((d) => { const data = d.data(); return data ? [{ provider: data.provider as AiProvider, ending: String(data.ending) }] : []; });
-}
-
-/** The key of the asked provider, or of the first one the customer has connected. For other features that use the same AI account. */
-export async function getAiKey(db: Firestore, userId: string, provider?: AiProvider): Promise<{ provider: AiProvider; apiKey: string } | null> {
-  const id = provider || (await listAiKeys(db, userId))[0]?.provider;
-  const apiKey = id ? decryptCredential((await keys(db).doc(keyId(userId, id)).get()).data()?.key) : null;
-  return id && apiKey ? { provider: id, apiKey } : null;
+  await storeAiKey(db, userId, ai.id, key);
 }
 
 /* Projects */
