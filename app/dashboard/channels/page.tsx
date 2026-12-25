@@ -12,7 +12,7 @@ export const metadata = {
 export default function ChannelsPage() {
   return (
     <section className="px-4 py-6 md:px-8 md:py-8">
-      <div className="rounded-[28px] bg-gradient-to-r from-[#0d9f67] to-[#10b981] p-7 text-white shadow-xl">
+      <div className="rounded-[28px] bg-gradient-to-r from-emerald-700 to-emerald-600 p-7 text-white shadow-xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">Channels</p>
         <h1 className="mt-2 text-3xl font-bold">WhatsApp Connection</h1>
         <p className="mt-2 text-white/85">Apne Meta app ki details paste karke WhatsApp API connect karein. Saare messages aur leads CRM me aayenge.</p>

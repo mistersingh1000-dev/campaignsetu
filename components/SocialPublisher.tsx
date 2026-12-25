@@ -121,7 +121,7 @@ export default function SocialPublisher() {
                     key={acc.id}
                     onClick={() => toggle(acc.id)}
                     className={`rounded-xl border px-3 py-2 text-sm font-semibold transition ${
-                      active ? "border-emerald bg-emerald/15 text-emerald" : "hover:bg-white/5"
+                      active ? "border-emerald bg-emerald/15 text-emerald" : "hover:bg-black/5 dark:hover:bg-white/5"
                     }`}
                     style={!active ? { borderColor: "var(--line)" } : undefined}
                   >
@@ -201,11 +201,11 @@ export default function SocialPublisher() {
           <button
             type="submit"
             disabled={submitting || accounts.length === 0 || !socialEnabled}
-            className="rounded-xl bg-[#16a66a] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            className="rounded-xl bg-emerald px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
           >
             {submitting ? "Processing..." : scheduleMode ? "Schedule Post" : "Publish Now"}
           </button>
-          <Link href="/dashboard/campaigns" className="rounded-xl border px-4 py-2.5 text-sm font-semibold hover:bg-white/5" style={{ borderColor: "var(--line)" }}>
+          <Link href="/dashboard/campaigns" className="rounded-xl border px-4 py-2.5 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5" style={{ borderColor: "var(--line)" }}>
             WhatsApp Template Broadcast →
           </Link>
         </div>

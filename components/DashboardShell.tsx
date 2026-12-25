@@ -161,9 +161,9 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   };
 
   const nav = (
-    <div className={`flex h-full flex-col ${light ? "border-r border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-[#0d1424] dark:text-slate-300" : "bg-[#0b1220] text-slate-300"}`}>
+    <div className={`flex h-full flex-col ${light ? "border-r border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-surface dark:text-slate-300" : "on-dark bg-[var(--sidebar)] text-slate-300"}`}>
       <div className="flex items-center gap-3 px-5 pb-4 pt-5">
-        <span className={`grid h-10 w-10 place-items-center rounded-xl text-white shadow-lg ${light ? "bg-gradient-to-br from-indigo-500 to-violet-600 shadow-indigo-500/30" : "bg-gradient-to-br from-[#25D366] to-[#0f9d58] shadow-emerald-900/40"}`}>
+        <span className={`grid h-10 w-10 place-items-center rounded-xl text-white shadow-lg ${light ? "bg-gradient-to-br from-emerald-500 to-emerald-700 shadow-emerald-500/30" : "bg-gradient-to-br from-[#25D366] to-[#0f9d58] shadow-emerald-900/40"}`}>
           <Icon.whatsapp className="h-5 w-5" />
         </span>
         <div className="min-w-0">
@@ -173,7 +173,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       </div>
 
       <div className="px-4">
-        <label className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${light ? "border-slate-200 bg-slate-50 focus-within:border-indigo-400 dark:border-white/10 dark:bg-white/5" : "border-white/10 bg-white/[0.04] focus-within:border-emerald/60"}`}>
+        <label className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${light ? "border-slate-200 bg-slate-50 focus-within:border-emerald-400 dark:border-white/10 dark:bg-white/5" : "border-white/10 bg-white/[0.04] focus-within:border-emerald/60"}`}>
           <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
@@ -185,7 +185,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onSearchKey}
             placeholder="Search menu…"
-            className={`w-full bg-transparent text-sm outline-none placeholder:text-slate-400 ${light ? "text-slate-900 dark:text-white" : "text-white"}`}
+            className={`w-full bg-transparent text-sm outline-none placeholder:text-slate-500 ${light ? "text-slate-900 dark:text-white" : "text-white"}`}
           />
           <kbd className="hidden rounded border border-white/10 px-1.5 text-[10px] text-slate-500 lg:block">Ctrl K</kbd>
         </label>
@@ -207,15 +207,15 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                   className={`group relative mb-0.5 flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium transition ${
                     light
                       ? active
-                        ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300"
+                        ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
                         : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white"
                       : active
                         ? "bg-white/[0.08] text-white"
                         : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
-                  {active && <span className={`absolute inset-y-1.5 left-0 w-[3px] rounded-r ${light ? "bg-indigo-600" : "bg-[#25D366]"}`} />}
-                  <I className={`h-[18px] w-[18px] shrink-0 ${active ? (light ? "text-indigo-600 dark:text-indigo-300" : "text-[#25D366]") : light ? "text-slate-400 group-hover:text-slate-600" : "text-slate-500 group-hover:text-slate-300"}`} />
+                  {active && <span className={`absolute inset-y-1.5 left-0 w-[3px] rounded-r ${light ? "bg-emerald-600" : "bg-[#25D366]"}`} />}
+                  <I className={`h-[18px] w-[18px] shrink-0 ${active ? (light ? "text-emerald-600 dark:text-emerald-300" : "text-[#25D366]") : light ? "text-slate-400 group-hover:text-slate-600" : "text-slate-500 group-hover:text-slate-300"}`} />
                   <span className="min-w-0 flex-1 truncate">{item.label}</span>
                 </Link>
               );
@@ -230,7 +230,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           <span className={`font-medium ${light ? "text-slate-700 dark:text-slate-300" : "text-slate-300"}`}>{me?.connected ? "WhatsApp connected" : "WhatsApp not connected"}</span>
         </div>
         {!me?.connected && (
-          <Link href="/dashboard/channels" className="mt-2 block text-xs font-semibold text-[#25D366] hover:underline">
+          <Link href="/dashboard/channels" className="mt-2 block text-xs font-semibold text-emerald hover:underline">
             Connect number →
           </Link>
         )}
@@ -238,7 +238,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
       <div className={`relative border-t p-3 ${light ? "border-slate-200 dark:border-white/10" : "border-white/10"}`}>
         {profileOpen && (
-          <div className="absolute bottom-[70px] left-3 right-3 overflow-hidden rounded-xl border border-white/10 bg-[#141d2e] py-1 shadow-2xl">
+          <div className="absolute bottom-[70px] left-3 right-3 overflow-hidden on-dark rounded-xl border border-white/10 bg-[var(--sidebar-menu)] py-1 shadow-2xl">
             <Link href="/dashboard/profile" className="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white/5">Profile</Link>
             <Link href="/dashboard/company" className="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white/5">Company profile</Link>
             <Link href="/dashboard/subscription" className="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white/5">Billing & plan</Link>
@@ -250,7 +250,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           aria-expanded={profileOpen}
           className={`flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left ${light ? "hover:bg-slate-50 dark:hover:bg-white/5" : "hover:bg-white/5"}`}
         >
-          <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs font-bold ${light ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200" : "bg-gradient-to-br from-emerald-400/30 to-sky-400/30 text-white"}`}>{initials}</span>
+          <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs font-bold ${light ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200" : "bg-gradient-to-br from-emerald-400/30 to-teal-400/30 text-white"}`}>{initials}</span>
           <span className="min-w-0 flex-1">
             <span className={`block truncate text-sm font-semibold ${light ? "text-slate-900 dark:text-white" : "text-white"}`}>{me?.name || "My account"}</span>
             <span className="block truncate text-xs text-slate-500">{me?.email || "Signed in"}</span>
@@ -264,7 +264,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   );
 
   return (
-    <div data-ui={ui} className="dash min-h-screen bg-[#f5f7fb] text-slate-900 dark:bg-[#070b14] dark:text-slate-100">
+    <div data-ui={ui} className="dash min-h-screen bg-page text-slate-900 dark:text-slate-100">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] lg:block">{nav}</aside>
 
       {open && (
@@ -275,7 +275,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       )}
 
       <div className="lg:pl-[260px]">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md md:px-6 dark:border-white/10 dark:bg-[#0b1220]/85">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md md:px-6 dark:border-white/10 dark:bg-surface/85">
           <div className="flex min-w-0 items-center gap-3">
             <button
               onClick={() => setOpen(true)}
@@ -293,7 +293,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard/lead-crm"
-              className="hidden items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700 sm:inline-flex dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+              className="hidden items-center gap-1.5 rounded-lg bg-emerald px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:inline-flex"
             >
               <span className="text-sm leading-none">+</span> New lead
             </Link>
@@ -313,15 +313,15 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         <main className="min-h-[calc(100vh-3.5rem)]">{children}</main>
       </div>
 
-      {/* The ad and listing steps keep their own buttons at the bottom of the screen. */}
-      {!/^\/dashboard\/(ad-maker|google-ads|youtube-ads|google-maps)\//.test(pathname) && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-[#0d1424]/95">
+      {/* The ad and listing steps and the inbox keep their own controls at the bottom of the screen. */}
+      {!/^\/dashboard\/(ad-maker|google-ads|youtube-ads|google-maps)\/|^\/dashboard\/chat$/.test(pathname) && <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 text-xs font-semibold shadow-xl backdrop-blur lg:left-[calc(50%+130px)] dark:border-white/10 dark:bg-surface/95">
         <span className="px-2 text-slate-500">Design:</span>
         {(["1", "2"] as const).map((v) => (
           <button
             key={v}
             onClick={() => chooseUi(v)}
             aria-pressed={ui === v}
-            className={`rounded-full px-3 py-1.5 transition ${ui === v ? (v === "2" ? "bg-indigo-600 text-white" : "bg-[#16a34a] text-white") : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"}`}
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${ui === v ? "bg-emerald text-white" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"}`}
           >
             CRM {v}
           </button>

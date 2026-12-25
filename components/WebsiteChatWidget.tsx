@@ -68,15 +68,15 @@ export default function WebsiteChatWidget() {
 
   return (
     <div className="fixed bottom-5 right-5 z-[60]">
-      {open && <section className="mb-3 flex h-[min(520px,75vh)] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-[var(--surface)] shadow-2xl">
+      {open && <section className="mb-3 flex h-[min(520px,75vh)] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
         <header className="flex items-center justify-between bg-emerald p-4 text-black">
           <div><p className="font-semibold">Las Media Agency Support</p><p className="text-xs opacity-75">Send us a message</p></div>
           <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full px-2 py-1 text-xl">×</button>
         </header>
         <div className="flex-1 space-y-3 overflow-y-auto p-3">
-          {messages.length === 0 && <p className="rounded-xl bg-white/5 p-3 text-sm muted">Hi! How can we help? Leave your question and our team will reply here.</p>}
+          {messages.length === 0 && <p className="rounded-xl bg-black/5 dark:bg-white/5 p-3 text-sm muted">Hi! How can we help? Leave your question and our team will reply here.</p>}
           {messages.map((m) => <div key={m.id} className={m.sender === "visitor" ? "flex justify-end" : "flex justify-start"}>
-            <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${m.sender === "visitor" ? "bg-emerald text-black" : "bg-white/10"}`}>
+            <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${m.sender === "visitor" ? "bg-emerald text-black" : "bg-black/10 dark:bg-white/10"}`}>
               <p className="whitespace-pre-wrap break-words">{m.text}</p>
               <p className="mt-1 text-right text-[10px] opacity-60">{new Date(m.createdAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</p>
             </div>

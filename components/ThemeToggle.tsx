@@ -1,29 +1,27 @@
 "use client";
 import { useEffect, useState } from "react";
+import { chooseTheme } from "@/lib/theme";
 import { Icon } from "./Icons";
 
 export default function ThemeToggle() {
   const [dark, setDark] = useState(true);
 
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setDark(isDark);
+    const root = document.documentElement;
+    const read = () => setDark(root.classList.contains("dark"));
+    read();
+    // The clock can also change the theme, so follow the class itself.
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
-  const toggle = () => {
-    const root = document.documentElement;
-    const next = !root.classList.contains("dark");
-    root.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {}
-    setDark(next);
-  };
+  const toggle = () => chooseTheme(!document.documentElement.classList.contains("dark"));
 
   return (
     <button
       onClick={toggle}
-      aria-label="Toggle dark mode"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       className="grid h-10 w-10 place-items-center rounded-full border transition-colors hover:border-emerald/50"
       style={{ borderColor: "var(--line)" }}
     >

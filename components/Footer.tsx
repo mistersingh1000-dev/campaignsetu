@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#2ee06f] to-[#075E54] shadow-glow">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 shadow-glow">
                 <Icon.inbox className="h-5 w-5 text-white" />
               </span>
               <span className="font-display text-[15px] font-bold">

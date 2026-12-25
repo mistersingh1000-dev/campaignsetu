@@ -49,7 +49,7 @@ export default function HeroChat() {
       {/* glow */}
       <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-radial-glow blur-2xl" />
       {/* phone */}
-      <div className="overflow-hidden rounded-[2.4rem] border border-white/10 bg-[#0b141a] shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)]">
+      <div className="on-dark overflow-hidden rounded-[2.4rem] border border-white/10 bg-[#0b141a] shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)]">
         {/* chat header */}
         <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
           <div className="grid h-9 w-9 place-items-center rounded-full bg-white/15 font-display text-sm font-bold">
@@ -92,12 +92,12 @@ export default function HeroChat() {
                     </span>
                   )}
                   {m.text}
-                  <span className="ml-2 inline-flex items-center gap-1 align-bottom text-[10px] text-white/55">
+                  <span className="ml-2 inline-flex items-center gap-1 align-bottom text-[10px] text-white/75">
                     {m.time}
                     {m.side === "out" && (
                       <Icon.doubleTick
                         className="h-3.5 w-3.5"
-                        style={{ color: isRead ? "#34B7F1" : "rgba(255,255,255,.55)" }}
+                        style={{ color: isRead ? "#34B7F1" : "rgba(255,255,255,.75)" }}
                       />
                     )}
                   </span>
@@ -109,7 +109,7 @@ export default function HeroChat() {
 
         {/* input bar */}
         <div className="flex items-center gap-2 bg-[#0b141a] px-3 py-3">
-          <div className="flex-1 rounded-full bg-[#202c33] px-4 py-2 text-xs text-white/40">
+          <div className="flex-1 rounded-full bg-[#202c33] px-4 py-2 text-xs text-white/60">
             Type a message
           </div>
           <span className="grid h-9 w-9 place-items-center rounded-full bg-[#25D366]">

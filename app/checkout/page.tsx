@@ -219,7 +219,7 @@ function Checkout() {
         </div>
 
         }
-        {onlineAvailable && <div className="my-8 flex items-center gap-4"><div className="h-px flex-1 bg-white/10" /><span className="muted text-xs">OR MANUAL UPI</span><div className="h-px flex-1 bg-white/10" /></div>}
+        {onlineAvailable && <div className="my-8 flex items-center gap-4"><div className="h-px flex-1 bg-black/10 dark:bg-white/10" /><span className="muted text-xs">OR MANUAL UPI</span><div className="h-px flex-1 bg-black/10 dark:bg-white/10" /></div>}
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="card p-6">

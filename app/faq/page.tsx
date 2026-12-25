@@ -23,14 +23,14 @@ export default function FaqPage() {
       />
 
       <section className="container-px pt-12 pb-4">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+          <h2 className="text-2xl font-bold tracking-tight">
             How to Connect Facebook and Instagram for Automation
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm muted">
             Follow these steps to connect your Facebook Pages and Instagram Business account to Las Media Agency:
           </p>
-          <ol className="mt-5 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-700">
+          <ol className="mt-5 list-decimal space-y-3 pl-5 text-sm leading-6 muted">
             <li>
               <strong>Log in:</strong> Sign in at{" "}
               <Link href="/login" className="font-medium text-emerald-600 underline">
